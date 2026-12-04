@@ -93,7 +93,7 @@ export function ResumeSidebar({
                 key={section.key}
                 onClick={() => onSectionChange(section.key)}
                 className={cn(
-                  'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 w-full text-left',
+                  'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 w-full text-left',
                   'hover:bg-accent hover:text-accent-foreground',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isActive
@@ -124,7 +124,7 @@ export function ResumeSidebar({
           <button
             onClick={onPreviewClick}
             className={cn(
-              'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 w-full text-left',
+              'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 w-full text-left',
               'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
               collapsed && 'justify-center px-0'
             )}
@@ -139,7 +139,7 @@ export function ResumeSidebar({
         <button
           onClick={onToggleCollapse}
           className={cn(
-            'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 w-full text-left mt-0.5',
+            'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 w-full text-left mt-0.5',
             'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
             collapsed && 'justify-center px-0'
           )}

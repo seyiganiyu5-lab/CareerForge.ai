@@ -24,9 +24,9 @@ export default function ArticleCard({ article }: ArticleCardProps) {
       transition={{ duration: 0.3 }}
     >
       <Link href={`/help/article/${article.slug}`}>
-        <div className="rounded-xl border border-border bg-card p-5 hover:-translate-y-1 hover:shadow-md transition-all duration-200 group h-full">
+        <div className="rounded-xl border border-border bg-card p-5 transition-colors duration-200 group h-full">
           {category && (
-            <span className="inline-block text-xs font-medium text-brand bg-brand/10 rounded-full px-2.5 py-0.5 mb-3 font-body">
+            <span className="inline-block text-xs font-medium text-muted-foreground mb-3 font-body">
               {category[locale]}
             </span>
           )}

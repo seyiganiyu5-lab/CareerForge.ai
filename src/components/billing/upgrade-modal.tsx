@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { motion, type Variants } from 'framer-motion';
-import { Sparkles, Lock } from 'lucide-react';
+import { PenLine, Lock, ScanSearch, Files } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -82,7 +82,7 @@ export function UpgradeModal({ open, onOpenChange, featureName, onClose }: Upgra
               {featureName ? (
                 <Lock className="size-7 text-brand" aria-hidden="true" />
               ) : (
-                <Sparkles className="size-7 text-brand" aria-hidden="true" />
+                <PenLine className="size-7 text-brand" aria-hidden="true" />
               )}
             </motion.div>
 
@@ -111,16 +111,16 @@ export function UpgradeModal({ open, onOpenChange, featureName, onClose }: Upgra
             {/* Feature highlights */}
             <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3" role="list" aria-label={t('proFeaturesAria')}>
               {[
-                { label: t('highlightAiTools'), icon: '🤖' },
-                { label: t('highlightAts'), icon: '✅' },
-                { label: t('highlightUnlimited'), icon: '📄' },
+                { label: t('highlightAiTools'), icon: PenLine },
+                { label: t('highlightAts'), icon: ScanSearch },
+                { label: t('highlightUnlimited'), icon: Files },
               ].map((feature) => (
                 <div
                   key={feature.label}
                   role="listitem"
                   className="flex items-center gap-2 rounded-lg border bg-muted/50 px-3 py-2"
                 >
-                  <span className="text-base" aria-hidden="true">{feature.icon}</span>
+                  <feature.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   <span className="font-body text-xs font-medium text-foreground">
                     {feature.label}
                   </span>
@@ -136,7 +136,7 @@ export function UpgradeModal({ open, onOpenChange, featureName, onClose }: Upgra
               size="lg"
               aria-label={t('upgradeNowAria')}
             >
-              <Sparkles className="size-4" aria-hidden="true" />
+              <PenLine className="size-4" aria-hidden="true" />
               {t('upgradeNow')}
             </Button>
             <Button

@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { History, Clock, RotateCcw, Trash2, ChevronRight, Sparkles, X, Check } from 'lucide-react';
+import { History, Clock, RotateCcw, Trash2, ChevronRight, PenLine, X, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -140,12 +140,12 @@ export function AiHistoryPanel({ resumeId, onRestore }: AiHistoryPanelProps) {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: -320, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="absolute bottom-4 left-4 top-4 z-30 w-80 rounded-xl border border-border/60 bg-background/95 backdrop-blur-sm shadow-xl flex flex-col overflow-hidden"
+            className="absolute bottom-4 left-4 top-4 z-30 w-80 rounded-xl border border-border/60 bg-background/95 backdrop-blur-sm shadow-md flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-border/60">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-primary" />
+                <PenLine className="h-4 w-4 text-primary" />
                 <h2 className="text-sm font-semibold font-heading">
                   {t('historyTitle')}
                 </h2>
@@ -202,7 +202,7 @@ export function AiHistoryPanel({ resumeId, onRestore }: AiHistoryPanelProps) {
                 ) : history.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-12 text-center">
                     <div className="rounded-full bg-muted/50 p-3 mb-3">
-                      <Sparkles className="h-5 w-5 text-muted-foreground" />
+                      <PenLine className="h-5 w-5 text-muted-foreground" />
                     </div>
                     <p className="text-sm font-medium text-muted-foreground font-body">
                       {t('historyEmpty')}

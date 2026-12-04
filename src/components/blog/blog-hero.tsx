@@ -43,7 +43,7 @@ export default function BlogHero({ searchQuery, onSearch }: BlogHeroProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl md:text-5xl font-heading font-bold mb-4 bg-gradient-to-r from-brand to-violet bg-clip-text text-transparent"
+          className="text-4xl md:text-5xl font-heading font-semibold mb-4 text-foreground"
         >
           {t.title}
         </motion.h1>

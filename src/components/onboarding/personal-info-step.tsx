@@ -76,7 +76,7 @@ export default function PersonalInfoStep({ onNext, onBack, initialData }: Person
   return (
     <div>
       <div className="text-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-bold font-heading text-foreground">
+        <h2 className="text-xl sm:text-2xl font-semibold font-heading text-foreground">
           {t('title')}
         </h2>
         <p className="text-sm text-muted-foreground font-body mt-1">

@@ -159,7 +159,7 @@ export default function OrgPaymentsDialog({
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-lg bg-muted/40 p-3">
               <div className="flex-1 text-sm font-body">
                 <p className="text-muted-foreground">{t('total')}</p>
-                <p className="font-heading text-xl font-bold text-foreground">{valid ? money(total, currency) : '—'}</p>
+                <p className="font-heading text-xl font-semibold text-foreground">{valid ? money(total, currency) : '—'}</p>
                 {valid && <p className="text-xs text-muted-foreground">{t('totalHint', { seats: seatsN, period: t(`periods.${monthsN}`), price: money(Math.round(unitN * 100), currency) })}</p>}
               </div>
               <div className="flex gap-2">

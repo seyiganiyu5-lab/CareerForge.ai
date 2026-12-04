@@ -60,7 +60,7 @@ export function AwardsForm({ resumeData, setResumeData }: AwardsFormProps) {
         )}
 
         {items.map((item) => (
-          <Card key={item.id} className="relative py-4 transition-shadow hover:shadow-md">
+          <Card key={item.id} className="relative py-4 transition-shadow">
             <CardContent>
               <div className="flex items-center gap-4">
                 <div className="flex-1 grid grid-cols-1 gap-4 @lg:grid-cols-3">

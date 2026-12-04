@@ -53,7 +53,7 @@ export default function CareerLevelStep({ onNext, onBack, initialValue }: Career
   return (
     <div>
       <div className="text-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-bold font-heading text-foreground">
+        <h2 className="text-xl sm:text-2xl font-semibold font-heading text-foreground">
           {t('title')}
         </h2>
         <p className="text-sm text-muted-foreground font-body mt-1">
@@ -76,13 +76,12 @@ export default function CareerLevelStep({ onNext, onBack, initialValue }: Career
               key={key}
               type="button"
               variants={staggerItem}
-              whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setSelected(key)}
               className={cn(
-                'relative flex items-start gap-3.5 rounded-xl border-2 p-4 text-left transition-all duration-200 cursor-pointer group',
+                'relative flex items-start gap-3.5 rounded-xl border-2 p-4 text-left transition-colors duration-200 cursor-pointer group',
                 isSelected
-                  ? 'border-brand bg-brand/5 shadow-md shadow-brand/10'
+                  ? 'border-brand bg-brand/5 shadow-md'
                   : 'border-border/60 bg-card hover:border-border hover:bg-accent/50',
               )}
             >

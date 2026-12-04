@@ -6,11 +6,11 @@ export const helpCategories: HelpCategory[] = [
     icon: 'Rocket',
     articleCount: 2,
     en: {
-      title: 'Getting Started',
+      title: 'Getting started',
       description: 'Learn the basics and set up your Hassify account in minutes.',
     },
     fr: {
-      title: 'Prise en Main',
+      title: 'Prise en main',
       description: "Apprenez les bases et configurez votre compte Hassify en quelques minutes.",
     },
   },
@@ -19,11 +19,11 @@ export const helpCategories: HelpCategory[] = [
     icon: 'User',
     articleCount: 2,
     en: {
-      title: 'Account & Profile',
+      title: 'Account & profile',
       description: 'Manage your account settings, personal information, and preferences.',
     },
     fr: {
-      title: 'Compte & Profil',
+      title: 'Compte & profil',
       description: 'Gérez vos paramètres de compte, vos informations personnelles et vos préférences.',
     },
   },
@@ -32,7 +32,7 @@ export const helpCategories: HelpCategory[] = [
     icon: 'FileText',
     articleCount: 3,
     en: {
-      title: 'Resume Builder',
+      title: 'Resume builder',
       description: 'Create professional resumes with our AI-powered resume builder.',
     },
     fr: {
@@ -45,11 +45,11 @@ export const helpCategories: HelpCategory[] = [
     icon: 'Mail',
     articleCount: 2,
     en: {
-      title: 'AI Cover Letter',
+      title: 'AI cover letter',
       description: 'Generate tailored cover letters that match your resume and job targets.',
     },
     fr: {
-      title: 'Lettre de Motivation IA',
+      title: 'Lettre de motivation IA',
       description: 'Générez des lettres de motivation sur mesure qui correspondent à votre CV et à vos objectifs professionnels.',
     },
   },
@@ -58,7 +58,7 @@ export const helpCategories: HelpCategory[] = [
     icon: 'Star',
     articleCount: 2,
     en: {
-      title: 'Resume Review',
+      title: 'Resume review',
       description: 'Get AI-powered feedback and scoring to improve your resume quality.',
     },
     fr: {
@@ -71,7 +71,7 @@ export const helpCategories: HelpCategory[] = [
     icon: 'ShieldCheck',
     articleCount: 2,
     en: {
-      title: 'ATS Optimization',
+      title: 'ATS optimization',
       description: 'Ensure your resume passes Applicant Tracking Systems used by employers.',
     },
     fr: {
@@ -97,11 +97,11 @@ export const helpCategories: HelpCategory[] = [
     icon: 'ListChecks',
     articleCount: 1,
     en: {
-      title: 'Job Tracker',
+      title: 'Job tracker',
       description: 'Keep track of all your job applications and their statuses in one place.',
     },
     fr: {
-      title: 'Suivi de Candidatures',
+      title: 'Suivi de candidatures',
       description: 'Suivez toutes vos candidatures et leurs statuts au même endroit.',
     },
   },
@@ -110,11 +110,11 @@ export const helpCategories: HelpCategory[] = [
     icon: 'CreditCard',
     articleCount: 2,
     en: {
-      title: 'Billing & Subscription',
+      title: 'Billing & subscription',
       description: 'Manage your subscription plan, payments, and billing information.',
     },
     fr: {
-      title: 'Facturation & Abonnement',
+      title: 'Facturation & abonnement',
       description: 'Gérez votre plan d\'abonnement, vos paiements et vos informations de facturation.',
     },
   },
@@ -149,11 +149,11 @@ export const helpCategories: HelpCategory[] = [
     icon: 'Wrench',
     articleCount: 2,
     en: {
-      title: 'Technical Issues',
+      title: 'Technical issues',
       description: 'Troubleshoot common technical problems and find browser compatibility info.',
     },
     fr: {
-      title: 'Problèmes Techniques',
+      title: 'Problèmes techniques',
       description: 'Résolvez les problèmes techniques courants et trouvez des informations sur la compatibilité des navigateurs.',
     },
   },
@@ -166,7 +166,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'getting-started',
     author: 'Hassify Team',
     en: {
-      title: 'How to Create Your First Resume',
+      title: 'How to create your first resume',
       description: 'A step-by-step guide to building a professional resume from scratch using Hassify.',
       readingTime: '4 min read',
       lastUpdated: '2025-01-15',
@@ -198,7 +198,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Comment Créer Votre Premier CV',
+      title: 'Comment créer votre premier CV',
       description: 'Un guide étape par étape pour créer un CV professionnel à partir de zéro avec Hassify.',
       readingTime: '4 min de lecture',
       lastUpdated: '2025-01-15',
@@ -235,7 +235,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'getting-started',
     author: 'Hassify Team',
     en: {
-      title: 'Getting Started Guide',
+      title: 'Getting started guide',
       description: 'Everything you need to know to get the most out of Hassify from day one.',
       readingTime: '5 min read',
       lastUpdated: '2025-01-15',
@@ -272,7 +272,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Guide de Prise en Main',
+      title: 'Guide de prise en main',
       description: 'Tout ce que vous devez savoir pour tirer le meilleur parti de Hassify dès le premier jour.',
       readingTime: '5 min de lecture',
       lastUpdated: '2025-01-15',
@@ -316,7 +316,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'account-profile',
     author: 'Hassify Team',
     en: {
-      title: 'Edit Your Profile',
+      title: 'Edit your profile',
       description: 'Learn how to update your personal information, profile picture, and account preferences.',
       readingTime: '3 min read',
       lastUpdated: '2025-01-15',
@@ -348,7 +348,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Modifier Votre Profil',
+      title: 'Modifier votre profil',
       description: 'Apprenez à mettre à jour vos informations personnelles, votre photo de profil et vos préférences de compte.',
       readingTime: '3 min de lecture',
       lastUpdated: '2025-01-15',
@@ -385,7 +385,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'account-profile',
     author: 'Hassify Team',
     en: {
-      title: 'Delete Your Account',
+      title: 'Delete your account',
       description: 'Understand the account deletion process and what happens to your data when you leave.',
       readingTime: '3 min read',
       lastUpdated: '2025-01-15',
@@ -412,7 +412,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Supprimer Votre Compte',
+      title: 'Supprimer votre compte',
       description: 'Comprenez le processus de suppression de compte et ce qui arrive à vos données lorsque vous partez.',
       readingTime: '3 min de lecture',
       lastUpdated: '2025-01-15',
@@ -446,7 +446,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'resume-builder',
     author: 'Hassify Team',
     en: {
-      title: 'AI Resume Builder Guide',
+      title: 'AI resume builder guide',
       description: 'Master the AI-powered resume builder to create compelling, job-winning resumes.',
       readingTime: '5 min read',
       lastUpdated: '2025-01-15',
@@ -478,7 +478,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Guide du Créateur de CV IA',
+      title: 'Guide du créateur de CV IA',
       description: 'Maîtrisez le créateur de CV alimenté par l\'IA pour créer des CV convaincants et gagnants.',
       readingTime: '5 min de lecture',
       lastUpdated: '2025-01-15',
@@ -515,7 +515,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'resume-builder',
     author: 'Hassify Team',
     en: {
-      title: 'Customize Resume Sections',
+      title: 'Customize resume sections',
       description: 'Learn how to add, remove, reorder, and fine-tune every section of your resume.',
       readingTime: '4 min read',
       lastUpdated: '2025-01-15',
@@ -542,7 +542,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Personnaliser les Sections du CV',
+      title: 'Personnaliser les sections du CV',
       description: 'Apprenez à ajouter, supprimer, réorganiser et affiner chaque section de votre CV.',
       readingTime: '4 min de lecture',
       lastUpdated: '2025-01-15',
@@ -574,7 +574,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'resume-builder',
     author: 'Hassify Team',
     en: {
-      title: 'Export Your Resume as PDF',
+      title: 'Export your resume as PDF',
       description: 'How to download your finished resume in PDF format for job applications.',
       readingTime: '2 min read',
       lastUpdated: '2025-01-15',
@@ -601,7 +601,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Exporter Votre CV en PDF',
+      title: 'Exporter votre CV en PDF',
       description: 'Comment télécharger votre CV terminé au format PDF pour vos candidatures.',
       readingTime: '2 min de lecture',
       lastUpdated: '2025-01-15',
@@ -635,7 +635,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'ai-cover-letter',
     author: 'Hassify Team',
     en: {
-      title: 'Generate a Cover Letter with AI',
+      title: 'Generate a cover letter with AI',
       description: 'Create a personalized, job-specific cover letter in seconds using our AI generator.',
       readingTime: '4 min read',
       lastUpdated: '2025-01-15',
@@ -662,7 +662,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Générer une Lettre de Motivation avec l\'IA',
+      title: 'Générer une lettre de motivation avec l\'IA',
       description: 'Créez une lettre de motivation personnalisée et spécifique à un emploi en quelques secondes.',
       readingTime: '4 min de lecture',
       lastUpdated: '2025-01-15',
@@ -694,7 +694,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'ai-cover-letter',
     author: 'Hassify Team',
     en: {
-      title: 'Customize Your Cover Letter',
+      title: 'Customize your cover letter',
       description: 'Edit and personalize your AI-generated cover letter to make it truly your own.',
       readingTime: '3 min read',
       lastUpdated: '2025-01-15',
@@ -721,7 +721,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Personnaliser Votre Lettre de Motivation',
+      title: 'Personnaliser votre lettre de motivation',
       description: 'Modifiez et personnalisez votre lettre de motivation générée par l\'IA pour la rendre véritablement vôtre.',
       readingTime: '3 min de lecture',
       lastUpdated: '2025-01-15',
@@ -755,7 +755,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'resume-review',
     author: 'Hassify Team',
     en: {
-      title: 'AI Resume Review',
+      title: 'AI resume review',
       description: 'Get detailed AI-powered feedback on your resume with actionable improvement suggestions.',
       readingTime: '4 min read',
       lastUpdated: '2025-01-15',
@@ -814,7 +814,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'resume-review',
     author: 'Hassify Team',
     en: {
-      title: 'Improve Your Resume Score',
+      title: 'Improve your resume score',
       description: 'Proven strategies to boost your resume review score and stand out to employers.',
       readingTime: '4 min read',
       lastUpdated: '2025-01-15',
@@ -846,7 +846,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Améliorer le Score de Votre CV',
+      title: 'Améliorer le score de votre CV',
       description: 'Des stratégies éprouvées pour booster le score de revue de votre CV et vous démarquer.',
       readingTime: '4 min de lecture',
       lastUpdated: '2025-01-15',
@@ -885,7 +885,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'ats-optimization',
     author: 'Hassify Team',
     en: {
-      title: 'What Is ATS?',
+      title: 'What is ATS?',
       description: 'Understand Applicant Tracking Systems and why ATS-friendly resumes get more interviews.',
       readingTime: '4 min read',
       lastUpdated: '2025-01-15',
@@ -944,7 +944,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'ats-optimization',
     author: 'Hassify Team',
     en: {
-      title: 'Optimize Your Resume for ATS',
+      title: 'Optimize your resume for ATS',
       description: 'Step-by-step instructions to make your resume ATS-friendly and increase your match rate.',
       readingTime: '4 min read',
       lastUpdated: '2025-01-15',
@@ -971,7 +971,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Optimiser Votre CV pour l\'ATS',
+      title: 'Optimiser votre CV pour l\'ATS',
       description: 'Instructions étape par étape pour rendre votre CV compatible ATS et augmenter votre taux de correspondance.',
       readingTime: '4 min de lecture',
       lastUpdated: '2025-01-15',
@@ -1005,7 +1005,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'templates',
     author: 'Hassify Team',
     en: {
-      title: 'Choose the Right Template',
+      title: 'Choose the right template',
       description: 'Find the perfect resume template for your industry, experience level, and career goals.',
       readingTime: '3 min read',
       lastUpdated: '2025-01-15',
@@ -1032,7 +1032,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Choisir le Bon Modèle',
+      title: 'Choisir le bon modèle',
       description: 'Trouvez le modèle de CV parfait pour votre industrie, votre niveau d\'expérience et vos objectifs de carrière.',
       readingTime: '3 min de lecture',
       lastUpdated: '2025-01-15',
@@ -1064,7 +1064,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'templates',
     author: 'Hassify Team',
     en: {
-      title: 'Customize Your Template',
+      title: 'Customize your template',
       description: 'Personalize colors, fonts, and layout options to make your resume uniquely yours.',
       readingTime: '3 min read',
       lastUpdated: '2025-01-15',
@@ -1091,7 +1091,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Personnaliser Votre Modèle',
+      title: 'Personnaliser votre modèle',
       description: 'Personnalisez les couleurs, les polices et les options de mise en page pour rendre votre CV unique.',
       readingTime: '3 min de lecture',
       lastUpdated: '2025-01-15',
@@ -1125,7 +1125,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'job-tracker',
     author: 'Hassify Team',
     en: {
-      title: 'Track Your Job Applications',
+      title: 'Track your job applications',
       description: 'Use the Job Tracker to organize and monitor all your job applications in one place.',
       readingTime: '3 min read',
       lastUpdated: '2025-01-15',
@@ -1152,7 +1152,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Suivre Vos Candidatures',
+      title: 'Suivre vos candidatures',
       description: 'Utilisez le Suivi de Candidatures pour organiser et surveiller toutes vos candidatures au même endroit.',
       readingTime: '3 min de lecture',
       lastUpdated: '2025-01-15',
@@ -1186,7 +1186,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'billing-subscription',
     author: 'Hassify Team',
     en: {
-      title: 'Subscription Plans',
+      title: 'Subscription plans',
       description: 'Compare our Free and Premium plans to find the best fit for your job search needs.',
       readingTime: '3 min read',
       lastUpdated: '2025-01-15',
@@ -1245,7 +1245,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'billing-subscription',
     author: 'Hassify Team',
     en: {
-      title: 'Cancel Your Subscription',
+      title: 'Cancel your subscription',
       description: 'How to cancel your Premium plan and what happens to your data and access.',
       readingTime: '2 min read',
       lastUpdated: '2025-01-15',
@@ -1267,7 +1267,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Annuler Votre Abonnement',
+      title: 'Annuler votre abonnement',
       description: 'Comment annuler votre plan Premium et ce qui arrive à vos données et votre accès.',
       readingTime: '2 min de lecture',
       lastUpdated: '2025-01-15',
@@ -1296,7 +1296,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'security',
     author: 'Hassify Team',
     en: {
-      title: 'Account Security',
+      title: 'Account security',
       description: 'Learn about the security measures that protect your Hassify account and data.',
       readingTime: '3 min read',
       lastUpdated: '2025-01-15',
@@ -1323,7 +1323,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Sécurité du Compte',
+      title: 'Sécurité du compte',
       description: 'Découvrez les mesures de sécurité qui protègent votre compte et vos données Hassify.',
       readingTime: '3 min de lecture',
       lastUpdated: '2025-01-15',
@@ -1355,7 +1355,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'security',
     author: 'Hassify Team',
     en: {
-      title: 'Two-Factor Authentication',
+      title: 'Two-Factor authentication',
       description: 'Add an extra layer of security to your account with two-factor authentication (2FA).',
       readingTime: '3 min read',
       lastUpdated: '2025-01-15',
@@ -1382,7 +1382,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Authentification à Deux Facteurs',
+      title: 'Authentification à deux facteurs',
       description: 'Ajoutez une couche de sécurité supplémentaire à votre compte avec l\'authentification à deux facteurs (2FA).',
       readingTime: '3 min de lecture',
       lastUpdated: '2025-01-15',
@@ -1416,7 +1416,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'privacy',
     author: 'Hassify Team',
     en: {
-      title: 'Data Privacy',
+      title: 'Data privacy',
       description: 'How we collect, use, store, and protect your personal information on Hassify.',
       readingTime: '4 min read',
       lastUpdated: '2025-01-15',
@@ -1448,7 +1448,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Confidentialité des Données',
+      title: 'Confidentialité des données',
       description: 'Comment nous collectons, utilisons, stockons et protégeons vos informations personnelles sur Hassify.',
       readingTime: '4 min de lecture',
       lastUpdated: '2025-01-15',
@@ -1487,7 +1487,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'technical-issues',
     author: 'Hassify Team',
     en: {
-      title: 'Change the Interface Language',
+      title: 'Change the interface language',
       description: 'How to switch between English and French on Hassify.',
       readingTime: '2 min read',
       lastUpdated: '2025-01-15',
@@ -1514,7 +1514,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Changer la Langue de l\'Interface',
+      title: 'Changer la langue de l\'Interface',
       description: 'Comment basculer entre l\'anglais et le français sur Hassify.',
       readingTime: '2 min de lecture',
       lastUpdated: '2025-01-15',
@@ -1546,7 +1546,7 @@ export const helpArticles: HelpArticle[] = [
     category: 'technical-issues',
     author: 'Hassify Team',
     en: {
-      title: 'Browser Compatibility',
+      title: 'Browser compatibility',
       description: 'Which browsers and devices are supported by Hassify for the best experience.',
       readingTime: '2 min read',
       lastUpdated: '2025-01-15',
@@ -1573,7 +1573,7 @@ export const helpArticles: HelpArticle[] = [
       },
     },
     fr: {
-      title: 'Compatibilité des Navigateurs',
+      title: 'Compatibilité des navigateurs',
       description: 'Quels navigateurs et appareils sont pris en charge par Hassify pour la meilleure expérience.',
       readingTime: '2 min de lecture',
       lastUpdated: '2025-01-15',

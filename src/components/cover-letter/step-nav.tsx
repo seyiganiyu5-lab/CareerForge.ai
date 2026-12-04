@@ -58,7 +58,7 @@ export function StepNav({ activeStep, onStepChange, isMobile }: StepNavProps) {
                 onClick={() => onStepChange(index)}
                 className={`group flex items-center ${
                   isMobile ? 'flex-col gap-0.5 px-1 py-1 min-w-[44px]' : 'gap-2 px-2.5 py-1.5'
-                } rounded-xl transition-all duration-200 ${
+                } rounded-xl transition-colors duration-200 ${
                   isActive
                     ? 'bg-brand/10 text-brand shadow-sm'
                     : isCompleted
@@ -67,9 +67,9 @@ export function StepNav({ activeStep, onStepChange, isMobile }: StepNavProps) {
                 }`}
               >
                 <div
-                  className={`flex items-center justify-center rounded-full transition-all duration-300 shrink-0 ${
+                  className={`flex items-center justify-center rounded-full transition-colors duration-300 shrink-0 ${
                     isActive
-                      ? 'w-7 h-7 bg-brand text-white shadow-md shadow-brand/30'
+                      ? 'w-7 h-7 bg-brand text-white shadow-md'
                       : isCompleted
                       ? 'w-6 h-6 bg-brand/20 text-brand'
                       : 'w-6 h-6 bg-muted text-muted-foreground group-hover:bg-muted-foreground/10'
@@ -109,7 +109,7 @@ export function StepNav({ activeStep, onStepChange, isMobile }: StepNavProps) {
               {index < STEPS.length - 1 && !isMobile && (
                 <div className="w-4 lg:w-5 xl:w-6 h-px mx-0.5 shrink-0">
                   <div
-                    className={`h-full transition-all duration-300 ${
+                    className={`h-full transition-colors duration-300 ${
                       index < activeStep ? 'bg-brand/40' : 'bg-border'
                     }`}
                   />

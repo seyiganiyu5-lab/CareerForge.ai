@@ -28,7 +28,7 @@ interface AiSuggestionsPanelProps {
 const SUGGESTION_CONFIG: Record<string, { labelKey: string; icon: typeof Lightbulb; color: string }> = {
   interview_tips: { labelKey: 'tipInterview', icon: Lightbulb, color: 'text-amber-600' },
   resume_improvements: { labelKey: 'tipResume', icon: FileText, color: 'text-blue-600' },
-  cover_letter_tips: { labelKey: 'tipCoverLetter', icon: BookOpen, color: 'text-violet-600' },
+  cover_letter_tips: { labelKey: 'tipCoverLetter', icon: BookOpen, color: 'text-brand' },
   follow_up_advice: { labelKey: 'tipFollowUp', icon: Clock, color: 'text-emerald-600' },
   negotiation_tips: { labelKey: 'tipNegotiation', icon: TrendingUp, color: 'text-orange-600' },
 };

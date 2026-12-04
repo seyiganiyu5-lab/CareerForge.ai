@@ -79,7 +79,7 @@ export default function SubscriptionCard() {
             </CardTitle>
             <Badge
               variant="outline"
-              className={`font-body text-[11px] font-semibold uppercase tracking-wider ${PLAN_BADGE_STYLES[planName] ?? 'bg-muted text-muted-foreground'}`}
+              className={`font-body text-[11px] font-semibold ${PLAN_BADGE_STYLES[planName] ?? 'bg-muted text-muted-foreground'}`}
             >
               {planDisplayName}
             </Badge>

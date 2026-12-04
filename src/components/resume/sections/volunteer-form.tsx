@@ -1,6 +1,6 @@
 'use client';
 
-import { Plus, Trash2, Sparkles } from 'lucide-react';
+import { Plus, Trash2, PenLine } from 'lucide-react';
 import type { ResumeData } from '@/types/resume';
 import { createVolunteerExperience } from '@/lib/resume/defaults';
 import { Card, CardContent } from '@/components/ui/card';
@@ -62,7 +62,7 @@ export function VolunteerForm({ resumeData, setResumeData, onAiAssist }: Volunte
         )}
 
         {items.map((item) => (
-          <Card key={item.id} className="relative py-4 transition-shadow hover:shadow-md">
+          <Card key={item.id} className="relative py-4 transition-shadow">
             <CardContent className="space-y-4">
               <div className="flex items-start justify-end">
                 <Button
@@ -113,7 +113,7 @@ export function VolunteerForm({ resumeData, setResumeData, onAiAssist }: Volunte
                   })}
                   aria-label={t('aiAssist')}
                 >
-                  <Sparkles className="size-4" />
+                  <PenLine className="size-4" />
                 </Button>
               </div>
                 <Textarea

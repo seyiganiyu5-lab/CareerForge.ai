@@ -5,25 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from '@/i18n/provider';
 import { useAuth } from '@/lib/auth/context';
 import { useUsage } from '@/lib/usage/context';
-import {
-  LayoutDashboard,
-  FileText,
-  Mail,
-  Sparkles,
-  ShieldCheck,
-  Briefcase,
-  LayoutTemplate,
-  User,
-  CreditCard,
-  Settings,
-  HelpCircle,
-  LogOut,
-  ChevronLeft,
-  ChevronRight,
-  Inbox,
-  Building2,
-  History,
-} from 'lucide-react';
+import { LayoutDashboard, FileText, Mail, FileSearch, ShieldCheck, Briefcase, LayoutTemplate, User, CreditCard, Settings, HelpCircle, LogOut, ChevronLeft, ChevronRight, Inbox, Building2, History } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -49,7 +31,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'dashboard', icon: LayoutDashboard, href: '/home', section: 'main' },
   { key: 'resumeBuilder', icon: FileText, href: '/resume-builder', section: 'main' },
   { key: 'coverLetters', icon: Mail, href: '/cover-letters', section: 'main' },
-  { key: 'resumeReview', icon: Sparkles, href: '/resume-review', section: 'main', isPremium: true },
+  { key: 'resumeReview', icon: FileSearch, href: '/resume-review', section: 'main', isPremium: true },
   { key: 'atsChecker', icon: ShieldCheck, href: '/ats-checker', section: 'main' },
   { key: 'jobTracker', icon: Briefcase, href: '/job-tracker', section: 'main', isPremium: true },
   { key: 'templates', icon: LayoutTemplate, href: '/templates', section: 'resources' },
@@ -106,7 +88,7 @@ const NavItemComponent = React.memo(function NavItemComponent({
       href={item.key === 'logout' ? '#' : item.href}
       onClick={handleClick}
       className={cn(
-        'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 group',
+        'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-200 group',
         'hover:bg-accent hover:text-accent-foreground',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         isActive
@@ -184,10 +166,10 @@ export default function Sidebar({ collapsed, onToggle, pathname }: SidebarProps)
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 h-16 shrink-0">
         <Link href="/home" className="flex items-center gap-2.5 shrink-0">
-          <LogoMark className="w-9 h-9 shrink-0" />
+          <LogoMark className="w-7 h-7 shrink-0" />
           {!collapsed && (
-            <span className="font-heading text-lg font-bold text-foreground whitespace-nowrap overflow-hidden">
-              Hass<span className="text-brand">ify</span>
+            <span className="font-heading text-lg font-semibold text-foreground whitespace-nowrap overflow-hidden">
+              Hassify
             </span>
           )}
         </Link>
@@ -241,7 +223,7 @@ export default function Sidebar({ collapsed, onToggle, pathname }: SidebarProps)
         <button
           onClick={onToggle}
           className={cn(
-            'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 w-full',
+            'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-200 w-full',
             'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
             collapsed && 'justify-center px-2'

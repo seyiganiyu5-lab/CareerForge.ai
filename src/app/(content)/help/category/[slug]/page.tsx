@@ -29,14 +29,14 @@ export default function CategoryPage() {
   if (!category) {
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
-        <h1 className="text-2xl font-heading font-bold text-foreground mb-4">
+        <h1 className="text-2xl font-display text-foreground mb-4">
           {locale === 'fr' ? 'Catégorie non trouvée' : 'Category Not Found'}
         </h1>
         <Link
           href="/help"
           className="text-brand hover:underline font-body"
         >
-          ← {locale === 'fr' ? 'Retour au Centre d\'Aide' : 'Back to Help Center'}
+          ← {locale === 'fr' ? 'Retour au centre d\'aide' : 'Back to help center'}
         </Link>
       </div>
     );
@@ -54,7 +54,7 @@ export default function CategoryPage() {
           </HomeLink>
           <ChevronRight className="h-3.5 w-3.5" />
           <Link href="/help" className="hover:text-foreground transition-colors">
-            {locale === 'fr' ? 'Centre d\'Aide' : 'Help Center'}
+            {locale === 'fr' ? 'Centre d\'aide' : 'Help center'}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <span className="text-foreground">{local.title}</span>
@@ -73,7 +73,7 @@ export default function CategoryPage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-2"
+            className="text-3xl md:text-4xl font-display text-foreground mb-2"
           >
             {local.title}
           </motion.h1>

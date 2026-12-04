@@ -2,13 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Sparkles,
-  Loader2,
-  Briefcase,
-  Building2,
-  FileText,
-} from 'lucide-react';
+import { PenLine, Loader2, Briefcase, Building2, FileText } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -112,11 +106,11 @@ export function AIGenerateDialog({ open, onOpenChange, onGenerate, isGenerating 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg p-0 gap-0 overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-r from-brand/10 via-brand/5 to-transparent px-6 pt-6 pb-4">
+        <div className="bg-secondary px-6 pt-6 pb-4">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2.5 text-lg font-heading">
-              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-brand text-white shadow-md shadow-brand/30">
-                <Sparkles className="w-4 h-4" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-brand text-white shadow-md">
+                <PenLine className="w-4 h-4" />
               </div>
               {t('generateWithAI')}
             </DialogTitle>
@@ -241,7 +235,7 @@ export function AIGenerateDialog({ open, onOpenChange, onGenerate, isGenerating 
           <Button
             onClick={handleGenerate}
             disabled={!isValid || isGenerating}
-            className="bg-brand hover:bg-brand/90 text-white text-sm shadow-md shadow-brand/20 min-w-[160px]"
+            className="bg-brand hover:bg-brand/90 text-white text-sm shadow-md min-w-[160px]"
           >
             {isGenerating ? (
               <motion.div
@@ -254,7 +248,7 @@ export function AIGenerateDialog({ open, onOpenChange, onGenerate, isGenerating 
               </motion.div>
             ) : (
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4" />
+                <PenLine className="w-4 h-4" />
                 {t('generateCoverLetter')}
               </div>
             )}

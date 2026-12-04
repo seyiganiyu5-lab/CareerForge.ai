@@ -84,16 +84,15 @@ function ResumeCard({
 
   return (
     <motion.div
-      whileHover={{ y: -2 }}
       transition={{ duration: 0.2 }}
-      className="group relative flex flex-col rounded-xl border border-border/60 bg-card p-5 shadow-sm hover:shadow-md hover:border-border transition-all cursor-pointer"
+      className="group relative flex flex-col rounded-xl border border-border/60 bg-card p-5 shadow-sm hover:border-border transition-colors cursor-pointer"
       onClick={onEdit}
     >
       {/* Header row */}
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex items-center justify-center size-10 rounded-lg bg-brand/10 shrink-0">
-            <FileText className="size-5 text-brand" />
+          <div className="flex items-center justify-center size-10 rounded-lg bg-secondary shrink-0">
+            <FileText className="size-5 text-muted-foreground" strokeWidth={1.5} />
           </div>
           <div className="min-w-0">
             <h3 className="font-heading text-sm font-semibold text-foreground truncate">
@@ -247,7 +246,7 @@ export default function ResumeBuilderPage() {
       <div className="border-b border-border/50 bg-card/50 backdrop-blur-sm px-6 py-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="font-heading text-xl font-bold text-foreground">
+            <h1 className="font-heading text-xl font-semibold text-foreground">
               {t('title')}
             </h1>
             <p className="text-sm text-muted-foreground font-body mt-1">
@@ -369,7 +368,7 @@ export default function ResumeBuilderPage() {
 
             {duplicating && (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20">
-                <div className="flex items-center gap-2 bg-card border border-border rounded-lg px-4 py-3 shadow-lg">
+                <div className="flex items-center gap-2 bg-card border border-border rounded-lg px-4 py-3 shadow-sm">
                   <Loader2 className="size-4 animate-spin text-brand" />
                   <span className="text-sm font-body">{tc('duplicating')}</span>
                 </div>

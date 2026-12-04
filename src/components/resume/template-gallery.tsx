@@ -47,10 +47,11 @@ function AtsStars({ rating }: { rating: number }) {
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
-          className="size-3"
+          className="size-3 text-foreground"
           style={{
-            fill: i < rating ? '#f59e0b' : 'none',
-            stroke: i < rating ? '#f59e0b' : '#d1d5db',
+            fill: i < rating ? 'currentColor' : 'none',
+            stroke: 'currentColor',
+            opacity: i < rating ? 0.8 : 0.3,
             strokeWidth: 1.5,
           }}
         />
@@ -91,9 +92,8 @@ function TemplateCard({
 
   return (
     <motion.div
-      whileHover={{ y: -3 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="group relative flex flex-col rounded-xl border border-border/60 bg-card overflow-hidden shadow-sm hover:shadow-lg hover:border-border transition-all"
+      className="group relative flex flex-col rounded-xl border border-border/60 bg-card overflow-hidden shadow-sm hover:border-border transition-colors"
     >
       {/* Thumbnail area */}
       <div className="relative bg-white overflow-hidden" style={{ height: '380px' }}>
@@ -119,24 +119,24 @@ function TemplateCard({
         {/* Top-right badge */}
         <div className="absolute top-2.5 right-2.5 z-10">
           {isLocked ? (
-            <Badge className="bg-black/70 text-white text-[10px] border-0 font-body gap-1 backdrop-blur-sm shadow-sm">
+            <Badge className="bg-black/70 text-white text-[10px] border-0 font-body gap-1">
               <Lock className="size-2.5" />
               {tc('pro')}
             </Badge>
           ) : isCurrent ? (
-            <Badge className="bg-emerald-600 text-white text-[10px] border-0 font-body gap-1 shadow-sm">
+            <Badge className="bg-foreground text-background text-[10px] border-0 font-body gap-1">
               <Check className="size-2.5" />
               {t('active')}
             </Badge>
           ) : (
-            <Badge className="bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400 text-[10px] border-0 font-body shadow-sm">
+            <Badge className="bg-white text-gray-700 ring-1 ring-black/10 text-[10px] border-0 font-body">
               {t('free')}
             </Badge>
           )}
         </div>
 
         {/* Bottom slide-out action bar */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 flex items-center justify-center gap-2 bg-gray-900/90 backdrop-blur-md px-4 py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-200">
+        <div className="absolute bottom-0 left-0 right-0 z-10 flex items-center justify-center gap-2 bg-gray-900/90 px-4 py-3 translate-y-full group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform duration-200">
           <Button
             size="sm"
             variant="ghost"
@@ -150,7 +150,7 @@ function TemplateCard({
             <Button
               size="sm"
               onClick={onUpgradeRequest}
-              className="bg-amber-500 hover:bg-amber-600 text-white font-body text-xs gap-1.5 h-8"
+              className="bg-white text-gray-900 hover:bg-gray-100 font-body text-xs gap-1.5 h-8 font-medium"
             >
               <Zap className="size-3.5" />
               {tc('upgrade')}

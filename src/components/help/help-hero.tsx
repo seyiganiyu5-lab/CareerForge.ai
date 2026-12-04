@@ -11,13 +11,13 @@ interface HelpHeroProps {
 
 const heroContent = {
   en: {
-    title: 'Help Center',
+    title: 'Help center',
     subtitle: 'Find answers to common questions, guides, and tips to get the most out of Hassify.',
     searchPlaceholder: 'Search for help articles...',
     popular: 'Popular:',
   },
   fr: {
-    title: 'Centre d\'Aide',
+    title: 'Centre d\'aide',
     subtitle: 'Trouvez des réponses aux questions fréquentes, des guides et des conseils pour tirer le meilleur parti de Hassify.',
     searchPlaceholder: 'Rechercher des articles d\'aide...',
     popular: 'Populaire :',
@@ -42,19 +42,15 @@ export default function HelpHero({ onSearch, searchQuery }: HelpHeroProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="relative overflow-hidden py-16 md:py-24"
+      className="py-16 md:py-24 border-b border-border"
     >
-      {/* Background decoration */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-brand/5 blur-3xl" />
-      </div>
 
       <div className="max-w-3xl mx-auto text-center px-4">
         <motion.h1
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4"
+          className="text-4xl md:text-5xl font-display text-foreground mb-4"
         >
           {t.title}
         </motion.h1>
@@ -99,7 +95,7 @@ export default function HelpHero({ onSearch, searchQuery }: HelpHeroProps) {
             <button
               key={chip.query}
               onClick={() => onSearch(chip.query)}
-              className="rounded-full bg-secondary text-secondary-foreground text-sm px-3 py-1 hover:bg-secondary/80 transition-colors font-body"
+              className="rounded-md border border-border text-muted-foreground text-sm px-3 py-1 hover:text-foreground hover:border-foreground/20 transition-colors font-body"
             >
               {chip.label[locale]}
             </button>

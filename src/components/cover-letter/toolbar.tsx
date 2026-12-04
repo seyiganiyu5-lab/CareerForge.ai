@@ -167,7 +167,7 @@ export function Toolbar({
                     <div className="flex items-center gap-2">
                       <span>{labels.template(tpl.name)}</span>
                       {tpl.tier === 'pro' && (
-                        <Badge className="text-[8px] px-1 py-0 h-3 bg-violet-100 text-violet-700">{tc('pro')}</Badge>
+                        <Badge className="text-[8px] px-1 py-0 h-3 bg-brand/10 text-brand">{tc('pro')}</Badge>
                       )}
                     </div>
                   </SelectItem>

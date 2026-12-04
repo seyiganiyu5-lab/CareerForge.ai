@@ -2,31 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect, type ElementType } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
-import {
-  Sparkles,
-  Send,
-  Copy,
-  Check,
-  RotateCcw,
-  Replace,
-  ArrowDownToLine,
-  Wand2,
-  ChevronDown,
-  Loader2,
-  X,
-  History,
-  Lightbulb,
-  Type,
-  AlignLeft,
-  Shrink,
-  Expand,
-  GraduationCap,
-  Briefcase,
-  Wrench,
-  Target,
-  Search,
-  ShieldCheck,
-} from 'lucide-react';
+import { PenLine, Send, Copy, Check, RotateCcw, Replace, ArrowDownToLine, Wand2, ChevronDown, Loader2, X, History, Lightbulb, Type, AlignLeft, Shrink, Expand, GraduationCap, Briefcase, Wrench, Target, Search, ShieldCheck } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -361,11 +337,11 @@ export function AiAssistPanel({
           {/* =========================================================== */}
           <div className="relative flex items-center justify-between border-b border-border px-5 py-4">
             {/* Gradient accent line */}
-            <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-brand via-violet to-emerald" />
+            <div className="absolute inset-x-0 top-0 h-[3px] bg-brand" />
 
             <div className="flex items-center gap-3">
-              <div className="flex size-9 items-center justify-center rounded-lg bg-brand/10">
-                <Sparkles className="size-5 text-brand" />
+              <div className="flex size-9 items-center justify-center rounded-lg bg-secondary">
+                <PenLine className="size-5 text-muted-foreground" strokeWidth={1.5} />
               </div>
               <div>
                 <SheetTitle className="font-heading text-base font-semibold text-foreground">
@@ -425,7 +401,7 @@ export function AiAssistPanel({
 
             {/* --- Quick actions grid --- */}
             <div className="px-5 pt-4 pb-2">
-              <p className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground font-body">
+              <p className="mb-3 text-xs font-medium text-muted-foreground font-body">
                 {t('quickActions') || 'Quick Actions'}
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -436,7 +412,6 @@ export function AiAssistPanel({
                       <motion.button
                         key={item.action}
                         type="button"
-                        whileHover={{ scale: 1.03 }}
                         whileTap={{ scale: 0.97 }}
                         onClick={() => handleActionClick(item.action)}
                         disabled={isSending}
@@ -455,7 +430,7 @@ export function AiAssistPanel({
 
             {/* --- Custom prompt --- */}
             <div className="px-5 pt-4 pb-2">
-              <p className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground font-body">
+              <p className="mb-3 text-xs font-medium text-muted-foreground font-body">
                 {t('customPrompt') || 'Or ask AI anything'}
               </p>
               <div className="relative">
@@ -502,7 +477,7 @@ export function AiAssistPanel({
 
             {/* --- Results --- */}
             <div className="px-5 pt-4 pb-6">
-              <p className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground font-body">
+              <p className="mb-3 text-xs font-medium text-muted-foreground font-body">
                 {t('results') || 'Results'}
               </p>
 
@@ -514,8 +489,8 @@ export function AiAssistPanel({
                     exit={{ opacity: 0 }}
                     className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border py-10 text-center"
                   >
-                    <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-brand/10">
-                      <Sparkles className="size-5 text-brand" />
+                    <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-secondary">
+                      <PenLine className="size-5 text-muted-foreground" strokeWidth={1.5} />
                     </div>
                     <p className="text-sm font-medium text-muted-foreground font-body">
                       {t('noResults') || 'No suggestions yet'}
@@ -575,10 +550,10 @@ export function AiAssistPanel({
 
                     {/* ---- Success state ---- */}
                     {!result.loading && !result.error && result.text && (
-                      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+                      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow">
                         {/* Left accent border */}
                         <div className="flex">
-                          <div className="w-1 shrink-0 bg-gradient-to-b from-brand to-violet" />
+                          <div className="w-1 shrink-0 bg-brand" />
 
                           <div className="flex flex-1 flex-col">
                             {/* Result text */}

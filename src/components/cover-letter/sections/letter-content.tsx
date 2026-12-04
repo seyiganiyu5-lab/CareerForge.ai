@@ -2,18 +2,8 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Sparkles,
-  ChevronDown,
-  ChevronUp,
-  CheckCircle2,
-  MessageSquare,
-  Wand2,
-  Loader2,
-  ChevronRight,
-} from 'lucide-react';
+import { PenLine, ChevronDown, ChevronUp, CheckCircle2, MessageSquare, Wand2, Loader2, ChevronRight } from 'lucide-react';
 import { SectionCard, AIActionButton } from './section-card';
-import { PenLine } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -45,7 +35,7 @@ const CONTENT_FIELDS = [
 ] as const;
 
 const AI_ACTIONS: { action: AIEditAction; labelKey: string; icon: React.ElementType }[] = [
-  { action: 'rewrite', labelKey: 'aiRewrite', icon: Sparkles },
+  { action: 'rewrite', labelKey: 'aiRewrite', icon: PenLine },
   { action: 'expand', labelKey: 'aiExpand', icon: ChevronDown },
   { action: 'shorten', labelKey: 'aiShorten', icon: ChevronUp },
   { action: 'improve_grammar', labelKey: 'aiFixGrammar', icon: CheckCircle2 },
@@ -95,7 +85,7 @@ export function LetterContentSection({
             <motion.div
               key={key}
               layout
-              className={`rounded-lg border transition-all duration-200 ${
+              className={`rounded-lg border transition-colors duration-200 ${
                 isExpanded
                   ? 'border-brand/30 bg-brand/3 shadow-sm'
                   : 'border-border/30 bg-muted/20'
@@ -132,7 +122,7 @@ export function LetterContentSection({
                           onClick={(e) => e.stopPropagation()}
                           disabled={aiLoading}
                         >
-                          <Sparkles className="w-3 h-3" />
+                          <PenLine className="w-3 h-3" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-44">

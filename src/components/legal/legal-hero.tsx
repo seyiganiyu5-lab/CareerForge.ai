@@ -15,7 +15,7 @@ export default function LegalHero({ title, lastUpdated }: LegalHeroProps) {
       transition={{ duration: 0.5, ease: 'easeOut' }}
       className="pt-10 pb-10 sm:pt-14 sm:pb-14 text-center"
     >
-      <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight gradient-text">
+      <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight">
         {title}
       </h1>
       <p className="mt-4 text-sm text-muted-foreground font-body">

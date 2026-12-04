@@ -119,7 +119,7 @@ function VerifyEmailContent() {
 
           {/* Continue Button */}
           <Link href="/onboarding" className="w-full pt-2">
-            <Button className="w-full h-11 bg-brand hover:bg-brand/90 text-white font-body font-medium text-sm transition-all">
+            <Button className="w-full h-11 bg-brand hover:bg-brand/90 text-white font-body font-medium text-sm transition-colors">
               {t('success.continueButton')}
             </Button>
           </Link>

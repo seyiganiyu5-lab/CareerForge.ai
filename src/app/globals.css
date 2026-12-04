@@ -9,8 +9,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-inter);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-mono-face);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -52,85 +52,91 @@
   --color-emerald-light: var(--emerald-light);
 }
 
+/*
+ * Hassify, "ink and paper": warm paper neutrals carry every screen, one ink
+ * blue marks the action or number that matters. Semantic colours only carry
+ * meaning (green offer, amber interview, red error).
+ */
 :root {
-  --radius: 0.75rem;
-  --background: #FFFFFF;
-  --foreground: #0F172A;
-  --card: #FFFFFF;
-  --card-foreground: #0F172A;
-  --popover: #FFFFFF;
-  --popover-foreground: #0F172A;
-  --primary: #2563EB;
+  --radius: 0.625rem;
+  --background: #F7F4EE;
+  --foreground: #1F1B16;
+  --card: #FDFBF7;
+  --card-foreground: #1F1B16;
+  --popover: #FDFBF7;
+  --popover-foreground: #1F1B16;
+  --primary: #2443B5;
   --primary-foreground: #FFFFFF;
-  --secondary: #F8FAFC;
-  --secondary-foreground: #0F172A;
-  --muted: #F8FAFC;
-  --muted-foreground: #64748B;
-  --accent: #F8FAFC;
-  --accent-foreground: #0F172A;
-  --destructive: #EF4444;
-  --border: #E2E8F0;
-  --input: #E2E8F0;
-  --ring: #2563EB;
-  --chart-1: #2563EB;
-  --chart-2: #7C3AED;
-  --chart-3: #10B981;
-  --chart-4: #F59E0B;
-  --chart-5: #EF4444;
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #0F172A;
-  --sidebar-primary: #2563EB;
+  --secondary: #EFE9DF;
+  --secondary-foreground: #1F1B16;
+  --muted: #EFE9DF;
+  --muted-foreground: #6B6257;
+  --accent: #EFE9DF;
+  --accent-foreground: #1F1B16;
+  --destructive: #C93A2F;
+  --border: #E4DDD1;
+  --input: #DAD2C4;
+  --ring: #2443B5;
+  --chart-1: #2443B5;
+  --chart-2: #8C8377;
+  --chart-3: #15803D;
+  --chart-4: #B45309;
+  --chart-5: #C93A2F;
+  --sidebar: #FBF8F3;
+  --sidebar-foreground: #1F1B16;
+  --sidebar-primary: #2443B5;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F8FAFC;
-  --sidebar-accent-foreground: #0F172A;
-  --sidebar-border: #E2E8F0;
-  --sidebar-ring: #2563EB;
-  --brand: #2563EB;
-  --brand-light: #DBEAFE;
-  --violet: #7C3AED;
-  --violet-light: #EDE9FE;
-  --emerald: #10B981;
-  --emerald-light: #D1FAE5;
+  --sidebar-accent: #EFE9DF;
+  --sidebar-accent-foreground: #1F1B16;
+  --sidebar-border: #E4DDD1;
+  --sidebar-ring: #2443B5;
+  --brand: #2443B5;
+  --brand-light: #E3E7F6;
+  /* Former second brand colour: now the same ink, so no hue-to-hue gradients */
+  --violet: #2443B5;
+  --violet-light: #E3E7F6;
+  --emerald: #15803D;
+  --emerald-light: #E2EFE4;
 }
 
 .dark {
-  --background: #0F172A;
-  --foreground: #F1F5F9;
-  --card: #1E293B;
-  --card-foreground: #F1F5F9;
-  --popover: #1E293B;
-  --popover-foreground: #F1F5F9;
-  --primary: #3B82F6;
-  --primary-foreground: #FFFFFF;
-  --secondary: #1E293B;
-  --secondary-foreground: #F1F5F9;
-  --muted: #1E293B;
-  --muted-foreground: #94A3B8;
-  --accent: #1E293B;
-  --accent-foreground: #F1F5F9;
-  --destructive: #EF4444;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.1);
-  --ring: #3B82F6;
-  --chart-1: #3B82F6;
-  --chart-2: #8B5CF6;
-  --chart-3: #34D399;
-  --chart-4: #FBBF24;
-  --chart-5: #F87171;
-  --sidebar: #0F172A;
-  --sidebar-foreground: #F1F5F9;
-  --sidebar-primary: #3B82F6;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #1E293B;
-  --sidebar-accent-foreground: #F1F5F9;
-  --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #3B82F6;
-  --brand: #3B82F6;
-  --brand-light: #1E3A5F;
-  --violet: #8B5CF6;
-  --violet-light: #2D1B69;
-  --emerald: #34D399;
-  --emerald-light: #0D3D2E;
+  --background: #161513;
+  --foreground: #EFE9DE;
+  --card: #1C1A18;
+  --card-foreground: #EFE9DE;
+  --popover: #1C1A18;
+  --popover-foreground: #EFE9DE;
+  --primary: #8FA4F0;
+  --primary-foreground: #161513;
+  --secondary: #262421;
+  --secondary-foreground: #EFE9DE;
+  --muted: #262421;
+  --muted-foreground: #A39C90;
+  --accent: #262421;
+  --accent-foreground: #EFE9DE;
+  --destructive: #E5675C;
+  --border: rgba(239, 233, 222, 0.10);
+  --input: rgba(239, 233, 222, 0.14);
+  --ring: #8FA4F0;
+  --chart-1: #8FA4F0;
+  --chart-2: #8A847A;
+  --chart-3: #4CC38A;
+  --chart-4: #E3A24A;
+  --chart-5: #E5675C;
+  --sidebar: #12110F;
+  --sidebar-foreground: #EFE9DE;
+  --sidebar-primary: #8FA4F0;
+  --sidebar-primary-foreground: #161513;
+  --sidebar-accent: #262421;
+  --sidebar-accent-foreground: #EFE9DE;
+  --sidebar-border: rgba(239, 233, 222, 0.08);
+  --sidebar-ring: #8FA4F0;
+  --brand: #8FA4F0;
+  --brand-light: #232838;
+  --violet: #8FA4F0;
+  --violet-light: #232838;
+  --emerald: #4CC38A;
+  --emerald-light: #17281F;
 }
 
 @layer base {
@@ -153,77 +159,19 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #94A3B8;
+  background: #C9C0B2;
   border-radius: 3px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #475569;
+  background: #4A4640;
 }
 
-/* Glass effect utility */
-.glass {
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  background-color: rgba(255, 255, 255, 0.72);
+/* Former glass, gradient text, glow and float effects: now plain surfaces */
+.glass, .glass-subtle {
+  background-color: var(--background);
 }
-.dark .glass {
-  background-color: rgba(15, 23, 42, 0.72);
-}
-
-.glass-subtle {
-  backdrop-filter: blur(12px) saturate(150%);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  background-color: rgba(255, 255, 255, 0.5);
-}
-.dark .glass-subtle {
-  background-color: rgba(15, 23, 42, 0.5);
-}
-
-/* Gradient text utility */
 .gradient-text {
-  background: linear-gradient(135deg, #2563EB 0%, #7C3AED 50%, #10B981 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.dark .gradient-text {
-  background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #34D399 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Hero gradient background */
-.hero-gradient {
-  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.15), transparent);
-}
-.dark .hero-gradient {
-  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.12), transparent);
-}
-
-/* Floating animation */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-.animate-float-delayed {
-  animation: float 6s ease-in-out 2s infinite;
-}
-.animate-float-slow {
-  animation: float 8s ease-in-out 1s infinite;
-}
-
-/* Pulse glow */
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.2); }
-  50% { box-shadow: 0 0 40px rgba(37, 99, 235, 0.4); }
-}
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
+  color: var(--foreground);
 }
 
 /* Fade-in and slide-up animations (replaces framer-motion) */
@@ -260,24 +208,17 @@
   100% { opacity: 1; }
 }
 
-/* Grid pattern background */
-.grid-pattern {
-  background-image:
-    linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-.dark .grid-pattern {
-  background-image:
-    linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-/* Font family utilities (defined as CSS classes instead of @theme to avoid Turbopack CSS parser issues) */
+/* Font family utilities (CSS classes instead of @theme to avoid Turbopack CSS parser issues) */
 .font-heading {
-  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+/* Editorial serif: large page titles and landing headlines only */
+.font-display {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 .font-body {
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
 }

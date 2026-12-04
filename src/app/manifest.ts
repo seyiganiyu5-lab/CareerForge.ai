@@ -7,12 +7,12 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'Hassify',
     start_url: '/home',
     display: 'standalone',
-    background_color: '#0B1220',
-    theme_color: '#2563EB',
+    background_color: '#F7F4EE',
+    theme_color: '#2443B5',
     icons: [
-      { src: '/brand/hassify-icon-192.png?v=ascent', sizes: '192x192', type: 'image/png' },
-      { src: '/brand/hassify-icon-512.png?v=ascent', sizes: '512x512', type: 'image/png' },
-      { src: '/logo.svg?v=ascent', sizes: 'any', type: 'image/svg+xml' },
+      { src: '/brand/hassify-icon-192.png?v=ink', sizes: '192x192', type: 'image/png' },
+      { src: '/brand/hassify-icon-512.png?v=ink', sizes: '512x512', type: 'image/png' },
+      { src: '/logo.svg?v=ink', sizes: 'any', type: 'image/svg+xml' },
     ],
   };
 }

@@ -16,7 +16,7 @@ export default function NewsletterSection() {
         transition={{ duration: 0.5 }}
         className="max-w-xl mx-auto px-4 text-center"
       >
-        <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-3">
+        <h2 className="text-2xl md:text-3xl font-display text-foreground mb-3">
           {t('title')}
         </h2>
         <p className="text-muted-foreground font-body mb-8">

@@ -58,35 +58,12 @@ function getInitials(name: string): string {
     .toUpperCase();
 }
 
-function getAuthorColor(name: string): string {
-  const colors = [
-    'bg-violet text-white',
-    'bg-emerald text-white',
-    'bg-brand text-white',
-    'bg-cyan-500 text-white',
-    'bg-amber-500 text-white',
-  ];
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) {
-    hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return colors[Math.abs(hash) % colors.length];
+function getAuthorColor(_name: string): string {
+  return 'bg-secondary text-foreground';
 }
 
-function getCategoryColor(slug: string): string {
-  const map: Record<string, string> = {
-    'career-advice': 'bg-violet/10 text-violet',
-    'resume-tips': 'bg-emerald/10 text-emerald',
-    'cover-letters': 'bg-brand/10 text-brand',
-    'interview-prep': 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-    'ai-technology': 'bg-brand/10 text-brand',
-    'job-search': 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
-    'remote-work': 'bg-teal-500/10 text-teal-600 dark:text-teal-400',
-    'career-growth': 'bg-violet/10 text-violet',
-    'product-updates': 'bg-brand/10 text-brand',
-    announcements: 'bg-rose-500/10 text-rose-600 dark:text-rose-400',
-  };
-  return map[slug] || 'bg-secondary text-muted-foreground';
+function getCategoryColor(_slug: string): string {
+  return 'text-muted-foreground';
 }
 
 export default function BlogArticlePage() {
@@ -135,7 +112,7 @@ export default function BlogArticlePage() {
   if (!post) {
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
-        <h1 className="text-2xl font-heading font-bold text-foreground mb-4">
+        <h1 className="text-2xl font-display text-foreground mb-4">
           {t.articleNotFound}
         </h1>
         <Link
@@ -221,19 +198,11 @@ export default function BlogArticlePage() {
 
           {/* Article Content */}
           <article className="min-w-0">
-            {/* Featured Image Placeholder */}
-            <div className="h-64 md:h-80 rounded-2xl bg-gradient-to-br from-secondary to-secondary/60 mb-8 relative overflow-hidden">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-20 h-20 rounded-2xl bg-brand/10 flex items-center justify-center">
-                  <div className="w-10 h-10 rounded-xl bg-brand/15" />
-                </div>
-              </div>
-            </div>
 
             {/* Category Badge */}
             {categoryLocal && (
               <span
-                className={`inline-block text-xs font-medium rounded-full px-2.5 py-0.5 mb-4 font-body ${categoryColorClass}`}
+                className={`inline-block text-xs font-medium mb-4 font-body ${categoryColorClass}`}
               >
                 {categoryLocal}
               </span>
@@ -244,7 +213,7 @@ export default function BlogArticlePage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-5 leading-tight"
+              className="text-3xl md:text-[2.75rem] font-display text-foreground mb-5 leading-tight"
             >
               {local.title}
             </motion.h1>
@@ -384,7 +353,7 @@ export default function BlogArticlePage() {
             {/* Related Posts */}
             {relatedPosts.length > 0 && (
               <section className="mb-12 pt-12">
-                <h2 className="text-2xl font-heading font-bold text-foreground mb-6">
+                <h2 className="text-2xl font-heading font-semibold text-foreground mb-6">
                   {t.relatedArticles}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

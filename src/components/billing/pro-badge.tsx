@@ -16,7 +16,7 @@ export function ProBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded bg-brand/15 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-brand font-body',
+        'inline-flex items-center rounded border border-border px-1.5 py-0.5 text-[10px] font-medium leading-none text-muted-foreground font-body',
         className,
       )}
     >

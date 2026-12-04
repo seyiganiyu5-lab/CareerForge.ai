@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from '@/i18n/provider';
-import { Send, UserCheck, Trophy, XCircle, ArrowRight, Briefcase } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ProBadge, useFeatureLocked } from '@/components/billing/pro-badge';
 
@@ -18,11 +18,12 @@ interface JobStats {
 
 const EMPTY_STATS: JobStats = { total: 0, applied: 0, offersReceived: 0, accepted: 0, rejected: 0 };
 
+// The dot carries the status meaning; everything else stays neutral
 const STAT_STYLES = [
-  { key: 'applied', icon: Send, color: 'text-sky-600 dark:text-sky-400', bg: 'bg-sky-500/10' },
-  { key: 'interview', icon: UserCheck, color: 'text-violet', bg: 'bg-violet/10' },
-  { key: 'offer', icon: Trophy, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-500/10' },
-  { key: 'rejected', icon: XCircle, color: 'text-rose-500', bg: 'bg-rose-500/10' },
+  { key: 'applied', dot: 'bg-muted-foreground/60' },
+  { key: 'interview', dot: 'bg-amber-600 dark:bg-amber-400' },
+  { key: 'offer', dot: 'bg-emerald' },
+  { key: 'rejected', dot: 'bg-destructive' },
 ] as const;
 
 function statValue(key: (typeof STAT_STYLES)[number]['key'], stats: JobStats): number {
@@ -56,10 +57,7 @@ export default function JobTrackerPreview() {
     <section aria-label={t('title')}>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center shrink-0">
-            <Briefcase className="w-4 h-4 text-brand" />
-          </div>
-          <h2 className="text-lg font-semibold font-heading text-foreground">
+          <h2 className="text-base font-medium font-heading text-foreground">
             {t('title')}
           </h2>
           {locked && <ProBadge />}
@@ -73,29 +71,22 @@ export default function JobTrackerPreview() {
         </Link>
       </div>
       <div
-        className="rounded-xl border border-border/50 bg-card shadow-sm overflow-hidden opacity-0 animate-[slideUpLg_0.5s_ease-out_0.3s_forwards]"
+        className="rounded-xl border border-border bg-card overflow-hidden"
       >
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-border/50">
-          {STAT_STYLES.map((stat, i) => {
-            const Icon = stat.icon;
-            return (
-              <div
-                key={stat.key}
-                style={{ animationDelay: `${350 + i * 60}ms`, animationFillMode: 'both' }}
-                className="bg-card p-4 opacity-0 animate-[scaleIn_0.3s_ease-out_forwards]"
-              >
-                <div className={cn('flex items-center justify-center w-8 h-8 rounded-lg mb-2', stat.bg)}>
-                  <Icon className={cn('w-4 h-4', stat.color)} />
-                </div>
-                <p className="text-2xl font-bold font-heading text-foreground">
-                  {shown ? statValue(stat.key, shown) : <span className="inline-block w-6 h-6 rounded bg-muted animate-pulse align-middle" />}
-                </p>
-                <p className="text-xs text-muted-foreground mt-0.5 font-body">{t(stat.key)}</p>
-              </div>
-            );
-          })}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-border">
+          {STAT_STYLES.map((stat) => (
+            <div key={stat.key} className="bg-card p-5">
+              <p className="flex items-center gap-2 text-sm text-muted-foreground font-body">
+                <span className={cn('w-2 h-2 rounded-full shrink-0', stat.dot)} />
+                {t(stat.key)}
+              </p>
+              <p className="mt-2 text-3xl font-medium font-mono tabular-nums text-foreground">
+                {shown ? statValue(stat.key, shown) : <span className="inline-block w-6 h-7 rounded bg-muted animate-pulse align-middle" />}
+              </p>
+            </div>
+          ))}
         </div>
-        <div className="px-4 py-3 border-t border-border/50 flex items-center justify-between">
+        <div className="px-5 py-3 border-t border-border flex items-center justify-between">
           <p className="text-xs text-muted-foreground font-body">
             {t('totalApplications')}: <span className="font-medium text-foreground">{shown ? shown.total : '–'}</span>
           </p>

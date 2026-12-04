@@ -2,10 +2,7 @@
 
 import { memo } from 'react';
 import { motion } from 'framer-motion';
-import {
-  GripVertical, MapPin, DollarSign, ExternalLink,
-  Edit, Copy, Archive, Trash2, Sparkles, Clock,
-} from 'lucide-react';
+import { GripVertical, MapPin, DollarSign, ExternalLink, Edit, Copy, Archive, Trash2, PenLine, Clock } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -71,7 +68,7 @@ function JobCardInner({
         draggable
         onDragStart={(e) => onDragStart?.(e, application.id)}
         className={
-          `p-3 cursor-grab active:cursor-grabbing border-l-4 ${borderColor} transition-all hover:shadow-md ` +
+          `p-3 cursor-grab active:cursor-grabbing border-l-4 ${borderColor} transition-colors ` +
           (isDragging ? 'opacity-50 scale-95 rotate-2' : '')
         }
       >
@@ -106,7 +103,7 @@ function JobCardInner({
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => onAiSuggest(application.id)}>
-                <Sparkles className="w-4 h-4 mr-2" /> {t('aiSuggestions')}
+                <PenLine className="w-4 h-4 mr-2" /> {t('aiSuggestions')}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem

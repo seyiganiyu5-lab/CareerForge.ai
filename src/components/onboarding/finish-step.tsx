@@ -134,7 +134,7 @@ export default function FinishStep() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: mounted ? 1.1 : 0 }}
-        className="text-2xl sm:text-3xl font-bold font-heading text-foreground mb-3 relative z-10"
+        className="text-2xl sm:text-3xl font-semibold font-heading text-foreground mb-3 relative z-10"
       >
         {t('title')}
       </motion.h1>
@@ -159,7 +159,7 @@ export default function FinishStep() {
         <Button
           onClick={() => router.push('/home')}
           size="lg"
-          className="bg-brand hover:bg-brand/90 text-white font-body font-semibold h-12 px-8 text-base rounded-xl shadow-lg shadow-brand/25 hover:shadow-brand/40 transition-all duration-300"
+          className="bg-brand hover:bg-brand/90 text-white font-body font-semibold h-12 px-8 text-base rounded-xl shadow-sm transition-colors duration-300"
         >
           {t('goToDashboard')}
         </Button>

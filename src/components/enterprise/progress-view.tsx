@@ -50,7 +50,7 @@ const STAGE_COLOR: Record<Stage, string> = {
   cv_ready: 'bg-sky-500',
   applying: 'bg-brand',
   interviewing: 'bg-amber-500',
-  offer: 'bg-violet-500',
+  offer: 'bg-brand',
   hired: 'bg-emerald-500',
 };
 
@@ -145,7 +145,7 @@ export default function ProgressView({ organizationName }: { organizationName: s
           <Card key={key} className="py-4">
             <CardContent className="px-4">
               <p className="flex items-center gap-1.5 text-xs text-muted-foreground font-body"><Icon className="w-3.5 h-3.5" /> {t(`stats.${key}`)}</p>
-              <p className="mt-1 font-heading text-2xl font-bold text-foreground">{value}</p>
+              <p className="mt-1 font-heading text-2xl font-semibold text-foreground">{value}</p>
               <p className="text-xs text-muted-foreground font-body truncate">{sub}</p>
             </CardContent>
           </Card>

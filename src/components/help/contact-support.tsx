@@ -7,14 +7,14 @@ import { useLocale } from '@/i18n/provider';
 const content = {
   en: {
     title: 'Need more help?',
-    description: "Our support team is here to assist you with any questions or issues that aren't covered in our Help Center.",
-    email: 'Email Support',
+    description: "Our support team is here to assist you with any questions or issues that aren't covered in our help center.",
+    email: 'Email support',
     ticket: 'Open Ticket',
   },
   fr: {
     title: 'Besoin d\'aide supplémentaire ?',
-    description: "Notre équipe de support est là pour vous aider avec toutes les questions ou problèmes non couverts dans notre Centre d'Aide.",
-    email: 'Support par Email',
+    description: "Notre équipe de support est là pour vous aider avec toutes les questions ou problèmes non couverts dans notre centre d'aide.",
+    email: 'Support par email',
     ticket: 'Ouvrir un Ticket',
   },
 };
@@ -31,8 +31,8 @@ export default function ContactSupport() {
       transition={{ duration: 0.5 }}
       className="py-16"
     >
-      <div className="rounded-2xl bg-gradient-to-br from-brand/10 via-brand/5 to-transparent border border-brand/20 p-8 md:p-12 text-center">
-        <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-3">
+      <div className="rounded-2xl bg-secondary border border-border p-8 md:p-12 text-center">
+        <h2 className="text-2xl md:text-3xl font-display text-foreground mb-3">
           {t.title}
         </h2>
         <p className="text-muted-foreground max-w-lg mx-auto mb-8 font-body">

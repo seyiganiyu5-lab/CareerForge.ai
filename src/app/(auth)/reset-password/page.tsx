@@ -225,7 +225,7 @@ function ResetPasswordContent() {
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full h-11 bg-brand hover:bg-brand/90 text-white font-body font-medium text-sm transition-all"
+                      className="w-full h-11 bg-brand hover:bg-brand/90 text-white font-body font-medium text-sm transition-colors"
                     >
                       {isSubmitting ? (
                         <>
@@ -296,7 +296,7 @@ function ResetPasswordContent() {
             {/* Sign In Button */}
             <Link href="/login" className="w-full pt-2">
               <Button
-                className="w-full h-11 bg-brand hover:bg-brand/90 text-white font-body font-medium text-sm transition-all"
+                className="w-full h-11 bg-brand hover:bg-brand/90 text-white font-body font-medium text-sm transition-colors"
               >
                 {t('success.signInButton')}
               </Button>

@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useTranslations } from '@/i18n/provider';
 import { useUsage } from '@/lib/usage/context';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 type Tip = { key: string; href: string };
 
@@ -40,20 +40,17 @@ export default function AIInsights() {
 
   return (
     <section
-      className="rounded-xl border border-border/50 border-l-4 border-l-brand bg-card shadow-sm p-5 md:p-6 opacity-0 animate-[slideUpLg_0.5s_ease-out_0.35s_forwards]"
+      className="rounded-xl border border-border bg-card p-5 md:p-6"
       aria-label={t('title')}
     >
       <div className="flex items-start gap-4">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-brand/10 shrink-0 mt-0.5">
-          <Sparkles className="w-5 h-5 text-brand" />
-        </div>
         <div className="flex-1 min-w-0">
-          <h2 className="text-base font-semibold font-heading text-foreground mb-2">
+          <h2 className="text-sm font-medium text-muted-foreground font-body mb-2">
             {t('title')}
           </h2>
           <p
             key={index}
-            className="text-sm text-muted-foreground font-body leading-relaxed mb-4 animate-[slideInRight_0.4s_ease-out_forwards]"
+            className="text-base text-foreground font-body leading-relaxed mb-4 animate-[fadeIn_0.3s_ease-out_forwards]"
           >
             {t(tip.key)}
           </p>
@@ -64,7 +61,7 @@ export default function AIInsights() {
                 <button
                   key={i}
                   onClick={() => setIndex(i)}
-                  className={`w-1.5 h-1.5 rounded-full transition-all ${
+                  className={`w-1.5 h-1.5 rounded-full transition-colors ${
                     i === index % tips.length ? 'bg-brand w-4' : 'bg-border'
                   }`}
                   aria-label={`Tip ${i + 1}`}

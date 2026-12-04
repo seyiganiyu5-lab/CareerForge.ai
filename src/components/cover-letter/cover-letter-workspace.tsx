@@ -515,7 +515,7 @@ function AIPlaceholder({ onStartGenerate, locked }: { onStartGenerate: () => voi
       transition={{ duration: 0.4 }}
       className="flex flex-col items-center py-6 sm:py-8 lg:py-10 px-4 sm:px-6"
     >
-      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-brand to-brand/80 flex items-center justify-center shadow-lg shadow-brand/20 mb-4 sm:mb-5">
+      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-brand flex items-center justify-center shadow-sm mb-4 sm:mb-5">
         <PenLine className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
       </div>
       <h3 className="text-base sm:text-lg font-heading font-semibold text-foreground mb-2 text-center">
@@ -527,7 +527,7 @@ function AIPlaceholder({ onStartGenerate, locked }: { onStartGenerate: () => voi
       {/* CTA Button — always visible above the fold */}
       <button
         onClick={onStartGenerate}
-        className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand text-white font-medium text-sm shadow-lg shadow-brand/25 hover:shadow-xl hover:shadow-brand/30 hover:bg-brand/90 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+        className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand text-white font-medium text-sm shadow-sm hover:bg-brand/90 transition-colors duration-200 active:scale-[0.98]"
       >
         <PenLine className="w-4 h-4" />
         {t('startGenerating')}

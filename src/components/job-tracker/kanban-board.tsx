@@ -92,7 +92,7 @@ export function KanbanBoard({
                   {labels.status(status.key, status.label)}
                 </span>
                 <span className={
-                  'ml-auto text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center ' +
+                  'ml-auto text-[10px] font-semibold rounded-full w-5 h-5 flex items-center justify-center ' +
                   (columnApps.length > 0 ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground')
                 }>
                   {columnApps.length}

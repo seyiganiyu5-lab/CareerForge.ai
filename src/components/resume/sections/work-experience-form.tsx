@@ -1,6 +1,6 @@
 'use client';
 
-import { Plus, Trash2, Sparkles } from 'lucide-react';
+import { Plus, Trash2, PenLine } from 'lucide-react';
 import type { ResumeData } from '@/types/resume';
 import { EMPLOYMENT_TYPES } from '@/types/resume';
 import { createWorkExperience } from '@/lib/resume/defaults';
@@ -80,7 +80,7 @@ export function WorkExperienceForm({ resumeData, setResumeData, onAiAssist }: Wo
         )}
 
         {items.map((item) => (
-          <Card key={item.id} className="relative py-4 transition-shadow hover:shadow-md">
+          <Card key={item.id} className="relative py-4 transition-shadow">
             <CardContent className="space-y-4">
               <div className="flex items-start justify-end">
                 <Button
@@ -196,7 +196,7 @@ export function WorkExperienceForm({ resumeData, setResumeData, onAiAssist }: Wo
                   })}
                   aria-label={t('aiAssist')}
                 >
-                  <Sparkles className="size-4" />
+                  <PenLine className="size-4" />
                 </Button>
               </div>
                 <Textarea

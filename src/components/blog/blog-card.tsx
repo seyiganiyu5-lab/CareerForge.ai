@@ -13,20 +13,8 @@ interface BlogCardProps {
   index?: number;
 }
 
-function getCategoryColor(slug: string): string {
-  const map: Record<string, string> = {
-    'career-advice': 'bg-violet/10 text-violet',
-    'resume-tips': 'bg-emerald/10 text-emerald',
-    'cover-letters': 'bg-brand/10 text-brand',
-    'interview-prep': 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-    'ai-technology': 'bg-brand/10 text-brand',
-    'job-search': 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
-    'remote-work': 'bg-teal-500/10 text-teal-600 dark:text-teal-400',
-    'career-growth': 'bg-violet/10 text-violet',
-    'product-updates': 'bg-brand/10 text-brand',
-    announcements: 'bg-rose-500/10 text-rose-600 dark:text-rose-400',
-  };
-  return map[slug] || 'bg-secondary text-muted-foreground';
+function getCategoryColor(_slug: string): string {
+  return 'text-muted-foreground';
 }
 
 function getInitials(name: string): string {
@@ -37,19 +25,8 @@ function getInitials(name: string): string {
     .toUpperCase();
 }
 
-function getAuthorColor(name: string): string {
-  const colors = [
-    'bg-violet text-white',
-    'bg-emerald text-white',
-    'bg-brand text-white',
-    'bg-cyan-500 text-white',
-    'bg-amber-500 text-white',
-  ];
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) {
-    hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return colors[Math.abs(hash) % colors.length];
+function getAuthorColor(_name: string): string {
+  return 'bg-secondary text-foreground';
 }
 
 export default function BlogCard({ post, index = 0 }: BlogCardProps) {
@@ -67,14 +44,12 @@ export default function BlogCard({ post, index = 0 }: BlogCardProps) {
       transition={{ duration: 0.3, delay: index * 0.05 }}
     >
       <Link href={`/blog/${post.slug}`}>
-        <div className="rounded-2xl border border-border bg-card overflow-hidden hover:scale-[1.02] hover:shadow-lg transition-all duration-200 group h-full flex flex-col">
+        <div className="rounded-2xl border border-border bg-card overflow-hidden transition-colors duration-200 group h-full flex flex-col">
           {/* Featured Image Placeholder */}
-          <div className="h-48 bg-gradient-to-br from-secondary to-secondary/60 relative overflow-hidden">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-16 h-16 rounded-full bg-brand/10 flex items-center justify-center">
-                <div className="w-8 h-8 rounded-full bg-brand/20" />
-              </div>
-            </div>
+          <div className="h-48 bg-secondary relative overflow-hidden">
+            <span aria-hidden="true" className="absolute left-5 bottom-5 font-display text-2xl text-foreground/70">
+              {category ? getLocalized(category, locale) : ''}
+            </span>
           </div>
 
           {/* Content */}
@@ -82,7 +57,7 @@ export default function BlogCard({ post, index = 0 }: BlogCardProps) {
             {/* Category Badge */}
             {category && (
               <span
-                className={`inline-block self-start text-xs font-medium rounded-full px-2.5 py-0.5 mb-3 font-body ${categoryColorClass}`}
+                className={`inline-block self-start text-xs font-medium mb-3 font-body ${categoryColorClass}`}
               >
                 {getLocalized(category, locale)}
               </span>
