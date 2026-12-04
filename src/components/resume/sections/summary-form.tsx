@@ -1,6 +1,6 @@
 'use client';
 
-import { Sparkles } from 'lucide-react';
+import { PenLine } from 'lucide-react';
 import type { ResumeData } from '@/types/resume';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
@@ -44,7 +44,7 @@ export function SummaryForm({ resumeData, setResumeData, onAiAssist }: SummaryFo
             })}
             aria-label={t('aiAssist')}
           >
-            <Sparkles className="size-4" />
+            <PenLine className="size-4" />
           </Button>
         </div>
         <Textarea

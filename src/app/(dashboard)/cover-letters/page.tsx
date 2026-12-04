@@ -3,20 +3,7 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { FadeInUp, ScaleIn, StaggerItem } from '@/lib/motion';
-import {
-  Mail,
-  Sparkles,
-  FileText,
-  Plus,
-  MoreVertical,
-  Pencil,
-  Trash2,
-  Copy,
-  Loader2,
-  Search,
-  SlidersHorizontal,
-  Eye,
-} from 'lucide-react';
+import { Mail, PenLine, FileText, Plus, MoreVertical, Pencil, Trash2, Copy, Loader2, Search, SlidersHorizontal, Eye } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 import { Card, CardContent } from '@/components/ui/card';
@@ -160,12 +147,9 @@ export default function CoverLettersPage() {
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Page Header */}
       <FadeInUp delay={0} duration={0.45} className="flex items-start justify-between gap-4">
-        <div className="flex items-start gap-4">
-          <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-brand/10 text-brand shrink-0">
-            <Mail className="w-6 h-6" />
-          </div>
+        <div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight font-heading">
+            <h1 className="text-2xl sm:text-3xl tracking-tight font-display">
               {t('title')}
             </h1>
             <p className="text-muted-foreground mt-1 font-body">
@@ -213,11 +197,11 @@ export default function CoverLettersPage() {
               key={letter.id}
               duration={0.3}
             >
-              <Card className="group hover:shadow-md transition-all duration-200 cursor-pointer" onClick={() => handleEdit(letter.id)}>
+              <Card className="group transition-colors duration-200 cursor-pointer" onClick={() => handleEdit(letter.id)}>
                 <CardContent className="p-5">
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-brand/10 text-brand shrink-0">
+                      <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-secondary text-muted-foreground shrink-0">
                         <FileText className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
@@ -280,7 +264,7 @@ export default function CoverLettersPage() {
               </p>
               {!search && (
                 <Button onClick={handleCreate} disabled={creating} className="mt-6 gap-2 bg-brand hover:bg-brand/90 text-white font-body">
-                  {creating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                  {creating ? <Loader2 className="w-4 h-4 animate-spin" /> : <PenLine className="w-4 h-4" />}
                   {t('createFirst')}
                 </Button>
               )}

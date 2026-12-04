@@ -31,19 +31,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import {
-  CheckCircle2,
-  XCircle,
-  CreditCard,
-  ArrowRight,
-  AlertTriangle,
-  Crown,
-  Sparkles,
-  Building2,
-  Receipt,
-  Loader2,
-  FileText,
-} from 'lucide-react';
+import { CheckCircle2, XCircle, CreditCard, ArrowRight, AlertTriangle, Crown, Leaf, Building2, Receipt, Loader2, FileText } from 'lucide-react';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -150,7 +138,7 @@ function getFeatureLimitText(feature: PlanFeature): string {
 }
 
 const PLAN_ICONS: Record<string, React.ReactNode> = {
-  free: <Sparkles className="w-5 h-5" />,
+  free: <Leaf className="w-5 h-5" />,
   pro: <Crown className="w-5 h-5" />,
   enterprise: <Building2 className="w-5 h-5" />,
 };
@@ -412,7 +400,7 @@ export default function BillingPage() {
     >
       {/* Page Header */}
       <FadeInUp duration={0.5}>
-        <h1 className="text-2xl md:text-3xl font-bold font-heading text-foreground">
+        <h1 className="text-2xl md:text-3xl font-display text-foreground">
           {t('title')}
         </h1>
         <p className="text-muted-foreground mt-1 text-sm font-body">
@@ -706,9 +694,9 @@ export default function BillingPage() {
                 key={plan.id}
                 delay={0.16 + 0.08 * idx}
                 duration={0.45}
-                className={`relative rounded-2xl border bg-card flex flex-col overflow-hidden transition-shadow hover:shadow-md ${
+                className={`relative rounded-2xl border bg-card flex flex-col overflow-hidden transition-shadow ${
                   isPro
-                    ? 'border-brand shadow-lg lg:scale-[1.02]'
+                    ? 'border-brand shadow-sm lg:scale-[1.02]'
                     : isCurrentPlan
                       ? 'border-brand/50'
                       : 'border-border'
@@ -728,7 +716,7 @@ export default function BillingPage() {
                       <span className={PLAN_COLORS[planName] || 'text-foreground'}>
                         {PLAN_ICONS[planName] || <CreditCard className="w-5 h-5" />}
                       </span>
-                      <h3 className="text-lg font-bold font-heading text-foreground">
+                      <h3 className="text-lg font-semibold font-heading text-foreground">
                         {planLabel(plan.name, plan.display_name)}
                       </h3>
                     </div>
@@ -840,19 +828,19 @@ export default function BillingPage() {
                 <table className="w-full text-sm font-body">
                   <thead>
                     <tr className="border-b border-border">
-                      <th className="text-left py-3 px-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                      <th className="text-left py-3 px-3 text-xs font-medium text-muted-foreground">
                         {t('colDate')}
                       </th>
-                      <th className="text-left py-3 px-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                      <th className="text-left py-3 px-3 text-xs font-medium text-muted-foreground">
                         {t('colPlan')}
                       </th>
-                      <th className="text-left py-3 px-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                      <th className="text-left py-3 px-3 text-xs font-medium text-muted-foreground">
                         {t('colAmount')}
                       </th>
-                      <th className="text-left py-3 px-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                      <th className="text-left py-3 px-3 text-xs font-medium text-muted-foreground">
                         {t('colStatus')}
                       </th>
-                      <th className="text-left py-3 px-3 text-xs font-medium text-muted-foreground uppercase tracking-wider hidden md:table-cell">
+                      <th className="text-left py-3 px-3 text-xs font-medium text-muted-foreground hidden md:table-cell">
                         {t('colMethod')}
                       </th>
                     </tr>

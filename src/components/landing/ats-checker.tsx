@@ -10,6 +10,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import SectionIntro from './section-intro';
 
 function ScoreCircleWithT({ score, t }: { score: number; t: (key: string) => string }) {
   const radius = 70;
@@ -41,7 +42,8 @@ function ScoreCircleWithT({ score, t }: { score: number; t: (key: string) => str
           cy={radius}
           r={normalizedRadius}
           fill="none"
-          stroke="url(#atsScoreGradient)"
+          stroke="currentColor"
+          className="text-brand"
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={circumference}
@@ -50,16 +52,10 @@ function ScoreCircleWithT({ score, t }: { score: number; t: (key: string) => str
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 1.5, ease: 'easeOut', delay: 0.3 }}
         />
-        <defs>
-          <linearGradient id="atsScoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#10B981" />
-            <stop offset="100%" stopColor="#2563EB" />
-          </linearGradient>
-        </defs>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <motion.span
-          className="font-heading text-4xl md:text-5xl font-bold text-foreground"
+          className="font-mono text-4xl md:text-5xl font-medium tabular-nums text-foreground"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -70,7 +66,7 @@ function ScoreCircleWithT({ score, t }: { score: number; t: (key: string) => str
         <span className="text-xs text-muted-foreground font-body mt-0.5">
           {t('atsScore')}
         </span>
-        <span className="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full bg-emerald/10 text-emerald text-xs font-semibold font-body">
+        <span className="mt-1 text-xs font-medium text-emerald font-body">
           {t('excellent')}
         </span>
       </div>
@@ -107,33 +103,16 @@ export default function AtsChecker() {
       icon: AlertTriangle,
       label: tm('missingSkills'),
       status: tm('needsWork'),
-      statusColor: 'text-amber-500',
-      dotColor: 'bg-amber-500',
+      statusColor: 'text-amber-700 dark:text-amber-400',
+      dotColor: 'bg-amber-600',
       indicator: '3 missing',
     },
   ];
 
   return (
-    <section id="ats-checker" className="relative py-20 md:py-28 bg-background grid-pattern">
+    <section id="ats-checker" className="py-20 md:py-28 border-t border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
-          <span className="inline-flex items-center gap-1.5 bg-gradient-to-r from-brand to-violet text-white rounded-full px-4 py-1.5 text-sm font-medium font-body shadow-lg shadow-brand/20">
-            {t('badge')}
-          </span>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mt-6 text-foreground">
-            {t('title')}
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mt-4 text-base md:text-lg leading-relaxed font-body">
-            {t('description')}
-          </p>
-        </motion.div>
+        <SectionIntro label={t('badge')} title={t('title')} description={t('description')} className="mb-12" />
 
         {/* Dashboard Card */}
         <motion.div
@@ -141,7 +120,7 @@ export default function AtsChecker() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="max-w-4xl mx-auto rounded-2xl border border-border bg-card p-6 md:p-8 shadow-xl"
+          className="rounded-xl border border-border bg-card p-6 md:p-8"
         >
           <div className="md:grid md:grid-cols-2 gap-8">
             {/* Left — ATS Score Circle */}
@@ -159,10 +138,6 @@ export default function AtsChecker() {
                 return (
                   <motion.div
                     key={metric.label}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: '-100px' }}
-                    transition={{ duration: 0.3, delay: index * 0.1 }}
                     className="flex items-center justify-between gap-4"
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -173,7 +148,7 @@ export default function AtsChecker() {
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
                       {metric.indicator ? (
-                        <span className="text-xs font-semibold text-amber-500 font-body bg-amber-500/10 px-2 py-0.5 rounded-full">
+                        <span className="text-xs font-medium text-muted-foreground font-mono tabular-nums">
                           {metric.indicator}
                         </span>
                       ) : (
@@ -186,7 +161,7 @@ export default function AtsChecker() {
                       )}
                       <div className="flex items-center gap-1.5">
                         <span className={`w-1.5 h-1.5 rounded-full ${metric.dotColor}`} />
-                        <span className={`text-xs font-semibold ${metric.statusColor} font-body`}>
+                        <span className={`text-xs font-medium ${metric.statusColor} font-body`}>
                           {metric.status}
                         </span>
                       </div>
@@ -206,7 +181,7 @@ export default function AtsChecker() {
             className="mt-8 rounded-xl border border-border bg-secondary/50 p-5"
           >
             <div className="flex items-center gap-2 mb-4">
-              <Lightbulb className="w-4 h-4 text-amber-500" />
+              <Lightbulb className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
               <h4 className="font-heading font-semibold text-sm text-foreground">
                 {tm('suggestions')}
               </h4>
@@ -215,10 +190,6 @@ export default function AtsChecker() {
               {tipsKeys.map((key, index) => (
                 <motion.li
                   key={key}
-                  initial={{ opacity: 0, x: 10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: '-100px' }}
-                  transition={{ duration: 0.3, delay: 0.5 + index * 0.08 }}
                   className="flex items-start gap-2.5"
                 >
                   <ArrowRight className="w-4 h-4 text-brand mt-0.5 shrink-0" />

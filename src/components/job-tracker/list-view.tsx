@@ -2,10 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  ArrowUpDown, ArrowUp, ArrowDown, Edit, Copy, Archive, Trash2,
-  Sparkles, ExternalLink, Calendar,
-} from 'lucide-react';
+import { ArrowUpDown, ArrowUp, ArrowDown, Edit, Copy, Archive, Trash2, PenLine, ExternalLink, Calendar } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -183,7 +180,7 @@ export function ListView({ applications, onEdit, onDuplicate, onArchive, onDelet
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={(e) => { e.stopPropagation(); onAiSuggest(app.id); }}>
-                              <Sparkles className="w-4 h-4 mr-2" /> {t('aiSuggestions')}
+                              <PenLine className="w-4 h-4 mr-2" /> {t('aiSuggestions')}
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem

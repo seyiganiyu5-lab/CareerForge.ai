@@ -50,7 +50,7 @@ export function CustomizationSection({
               <button
                 key={tpl.id}
                 onClick={() => onTemplateChange(tpl.id as CoverLetterTemplateId)}
-                className={`relative flex items-center gap-2 p-2.5 rounded-lg border text-left transition-all duration-200 ${
+                className={`relative flex items-center gap-2 p-2.5 rounded-lg border text-left transition-colors duration-200 ${
                   templateId === tpl.id
                     ? 'border-brand bg-brand/5 ring-1 ring-brand/30 shadow-sm'
                     : 'border-border/40 bg-muted/20 hover:border-border hover:bg-muted/40'
@@ -61,7 +61,7 @@ export function CustomizationSection({
                   <div className="text-[10px] text-muted-foreground mt-0.5">{labels.tag(tpl.tags[0])}</div>
                 </div>
                 {tpl.tier === 'pro' && (
-                  <Badge className="text-[8px] px-1 py-0 h-3.5 bg-violet-100 text-violet-700 shrink-0">
+                  <Badge className="text-[8px] px-1 py-0 h-3.5 bg-brand/10 text-brand shrink-0">
                     {tc('pro')}
                   </Badge>
                 )}
@@ -80,7 +80,7 @@ export function CustomizationSection({
               <button
                 key={c.value}
                 onClick={() => onChange({ accentColor: c.value })}
-                className={`w-7 h-7 rounded-full border-2 transition-all duration-200 hover:scale-110 ${
+                className={`w-7 h-7 rounded-full border-2 transition-colors duration-200 ${
                   customization.accentColor === c.value
                     ? 'border-foreground ring-2 ring-foreground/20 scale-110'
                     : 'border-transparent'

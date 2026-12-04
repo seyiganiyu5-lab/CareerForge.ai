@@ -20,7 +20,7 @@ export default function SocialButton({ onClick, loading, className }: SocialButt
       type="button"
       variant="outline"
       className={cn(
-        'w-full h-11 gap-3 font-body text-sm font-medium border-border/60 hover:bg-accent transition-all',
+        'w-full h-11 gap-3 font-body text-sm font-medium border-border/60 hover:bg-accent transition-colors',
         className
       )}
       onClick={onClick}

@@ -26,7 +26,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   const homeHref = useHomeHref();
 
   return (
-    <div className="min-h-screen flex flex-col bg-background hero-gradient">
+    <div className="min-h-screen flex flex-col bg-background">
       {/* Top Bar */}
       <header className="w-full px-4 sm:px-6 lg:px-8 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
@@ -48,9 +48,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               className="flex items-center gap-2 cursor-pointer"
               onClick={() => router.push(homeHref)}
             >
-            <LogoMark className="w-9 h-9 shrink-0" />
-            <span className="font-heading text-lg font-bold text-foreground">
-              Hass<span className="text-brand">ify</span>
+            <LogoMark className="w-7 h-7 shrink-0" />
+            <span className="font-heading text-lg font-semibold text-foreground">
+              Hassify
             </span>
             </motion.div>
           </div>
@@ -97,7 +97,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       {/* Footer */}
       <footer className="py-6 text-center">
         <p className="text-sm text-muted-foreground font-body">
-          {tLegal('copyright')}
+          {tLegal('copyright', { year: new Date().getFullYear() })}
         </p>
       </footer>
     </div>

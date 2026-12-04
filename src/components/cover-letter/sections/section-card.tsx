@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Sparkles, Loader2 } from 'lucide-react';
+import { ChevronDown, PenLine, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
   Tooltip,
@@ -59,7 +59,7 @@ export function SectionCard({
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-brand/10 text-brand shrink-0">
+              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-secondary text-muted-foreground shrink-0">
                 {icon}
               </div>
               <div className="min-w-0">
@@ -79,7 +79,7 @@ export function SectionCard({
                       className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium text-brand bg-brand/8 hover:bg-brand/15 transition-colors"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <Sparkles className="w-3 h-3" />
+                      <PenLine className="w-3 h-3" />
                       <span className="hidden sm:inline">{t('aiShort')}</span>
                       {aiLoading && loadingSection === title && (
                         <Loader2 className="w-3 h-3 animate-spin" />

@@ -27,9 +27,9 @@ const NAV_LINKS = [
 function Logo() {
   return (
     <div className="flex items-center gap-2">
-      <LogoMark className="w-9 h-9 shrink-0" />
-      <span className="font-heading text-lg font-bold text-foreground">
-        Hass<span className="text-brand">ify</span>
+      <LogoMark className="w-7 h-7 shrink-0" />
+      <span className="font-heading text-lg font-semibold text-foreground">
+        Hassify
       </span>
     </div>
   );
@@ -80,7 +80,7 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+        'fixed top-0 left-0 right-0 z-50 transition-colors duration-300',
         scrolled
           ? 'glass border-b border-border/50 shadow-sm'
           : 'bg-transparent'
@@ -90,7 +90,6 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-18">
           {/* Logo */}
           <motion.div
-            whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="cursor-pointer"
             onClick={() => handleNavClick('home')}
@@ -254,7 +253,7 @@ export default function Navbar() {
                     <>
                       {/* Who is signed in */}
                       <div className="flex items-center gap-3 rounded-lg border border-border p-3">
-                        <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-semibold text-brand font-body">
+                        <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-medium text-foreground font-body">
                           {initials}
                         </div>
                         <div className="min-w-0">

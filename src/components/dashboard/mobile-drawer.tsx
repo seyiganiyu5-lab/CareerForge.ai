@@ -4,11 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useTranslations } from '@/i18n/provider';
 import { useAuth } from '@/lib/auth/context';
-import {
-  LayoutDashboard, FileText, FolderOpen, Mail, Sparkles,
-  ShieldCheck, Briefcase, LayoutTemplate, User, CreditCard,
-  Settings, HelpCircle, LogOut, Inbox, Building2, History,
-} from 'lucide-react';
+import { LayoutDashboard, FileText, FolderOpen, Mail, FileSearch, ShieldCheck, Briefcase, LayoutTemplate, User, CreditCard, Settings, HelpCircle, LogOut, Inbox, Building2, History } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -33,7 +29,7 @@ const DRAWER_ITEMS: DrawerItem[] = [
   { key: 'resumeBuilder', icon: FileText, href: '/resume-builder' },
   { key: 'myResumes', icon: FolderOpen, href: '/my-resumes' },
   { key: 'coverLetters', icon: Mail, href: '/cover-letters' },
-  { key: 'resumeReview', icon: Sparkles, href: '/resume-review', proFeature: 'AI_RESUME_REVIEW' },
+  { key: 'resumeReview', icon: FileSearch, href: '/resume-review', proFeature: 'AI_RESUME_REVIEW' },
   { key: 'atsChecker', icon: ShieldCheck, href: '/ats-checker' },
   { key: 'jobTracker', icon: Briefcase, href: '/job-tracker', proFeature: 'JOB_TRACKER' },
   { key: 'templates', icon: LayoutTemplate, href: '/templates' },
@@ -68,9 +64,9 @@ export default function MobileDrawer({ open, onClose, pathname }: MobileDrawerPr
       <SheetContent side="left" className="w-[280px] p-0">
         <SheetHeader className="px-4 pt-4 pb-2">
           <SheetTitle className="flex items-center gap-2.5">
-            <LogoMark className="w-9 h-9 shrink-0" />
-            <span className="font-heading text-lg font-bold text-foreground">
-              Hass<span className="text-brand">ify</span>
+            <LogoMark className="w-7 h-7 shrink-0" />
+            <span className="font-heading text-lg font-semibold text-foreground">
+              Hassify
             </span>
           </SheetTitle>
         </SheetHeader>

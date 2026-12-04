@@ -45,7 +45,6 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import {
-  Settings,
   Sun,
   Moon,
   Monitor,
@@ -278,8 +277,7 @@ export default function SettingsPage() {
     <FadeInUp className="space-y-6 max-w-3xl mx-auto" duration={0.4}>
       {/* ── Page Header ──────────────────────────────────────────────────── */}
       <FadeInUp className="space-y-1" delay={0}>
-        <h1 className="text-2xl font-bold font-heading flex items-center gap-2">
-          <Settings className="size-6 text-brand" />
+        <h1 className="text-2xl font-display">
           {t('title')}
         </h1>
         <p className="text-muted-foreground font-body">
@@ -312,7 +310,7 @@ export default function SettingsPage() {
                     disabled={themeUpdating}
                     className={`
                       relative flex flex-col items-center justify-center gap-2 rounded-lg border-2 p-4
-                      transition-all duration-200 cursor-pointer
+                      transition-colors duration-200 cursor-pointer
                       font-body
                       ${
                         isActive

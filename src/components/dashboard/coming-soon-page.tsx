@@ -45,7 +45,7 @@ export default function ComingSoonPage({ featureKey, icon: Icon = Construction }
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.2 }}
-        className="text-2xl font-bold font-heading text-foreground mb-2"
+        className="text-2xl font-semibold font-heading text-foreground mb-2"
       >
         {t(`${featureKey}.title`)}
       </motion.h1>

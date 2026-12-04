@@ -1,48 +1,29 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { useTranslations } from '@/i18n/provider';
-import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { useTranslations } from '@/i18n/provider';
+import { Button } from '@/components/ui/button';
 
 export default function CTA() {
   const t = useTranslations('cta');
 
   return (
-    <section className="relative overflow-hidden py-20 md:py-28 bg-gradient-to-r from-brand via-violet to-brand">
-      {/* Decorative blurred circles */}
-      <div className="absolute top-10 left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-        >
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-3xl mx-auto">
-            {t('title')}
-          </h2>
-          <p className="text-white/80 text-lg mt-6 max-w-2xl mx-auto font-body">
-            {t('description')}
-          </p>
-          <div className="mt-10 flex flex-col items-center gap-4">
+    <section className="border-t border-border bg-card py-20 md:py-28">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <div>
+          <h2 className="font-display text-3xl md:text-5xl md:leading-[1.05] text-foreground max-w-2xl">{t('title')}</h2>
+          <p className="mt-5 max-w-xl text-lg text-muted-foreground font-body">{t('description')}</p>
+        </div>
+        <div className="flex flex-col items-start gap-3 lg:items-end">
+          <Button size="lg" className="h-12 gap-2 rounded-[10px] bg-brand px-5 text-base font-medium text-white hover:bg-brand/90 font-body" asChild>
             <Link href="/signup">
-              <motion.span
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 bg-white text-brand font-semibold rounded-xl px-8 py-3.5 hover:bg-white/90 shadow-lg transition-colors font-body"
-              >
-                {t('button')}
-                <ArrowRight className="w-4 h-4" />
-              </motion.span>
+              {t('button')}
+              <ArrowRight className="h-4 w-4" />
             </Link>
-            <p className="text-white/60 text-sm font-body">
-              {t('note')}
-            </p>
-          </div>
-        </motion.div>
+          </Button>
+          <p className="text-sm text-muted-foreground font-body">{t('note')}</p>
+        </div>
       </div>
     </section>
   );

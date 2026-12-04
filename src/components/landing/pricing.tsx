@@ -45,7 +45,7 @@ export default function Pricing() {
   const ctaKey = (name: string) => (['free', 'pro', 'enterprise'].includes(name) ? name : 'pro');
 
   return (
-    <section id="pricing" className="py-20 md:py-28">
+    <section id="pricing" className="py-20 md:py-28 border-t border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -54,10 +54,10 @@ export default function Pricing() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <span className="inline-block bg-gradient-to-r from-brand to-violet text-white rounded-full px-4 py-1.5 text-sm font-medium font-body">
+<p className="text-sm font-medium text-brand font-body">
             {t('badge')}
-          </span>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-6">
+          </p>
+          <h2 className="font-display text-3xl md:text-[2.75rem] md:leading-[1.08] text-foreground mt-3">
             {t('title')}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mt-4 font-body">
@@ -78,7 +78,7 @@ export default function Pricing() {
               <motion.span
                 layoutId="pricing-toggle-indicator"
                 className="block h-6 w-6 rounded-full bg-brand shadow-sm"
-                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                 style={{ marginLeft: isYearly ? 'auto' : 0 }}
               />
             </button>
@@ -121,7 +121,7 @@ export default function Pricing() {
                 variants={cardVariants}
                 className={`relative rounded-2xl border bg-card p-6 md:p-8 flex flex-col ${
                   isPro
-                    ? 'border-brand shadow-lg lg:scale-105'
+                    ? 'border-brand shadow-sm lg:scale-105'
                     : 'border-border'
                 }`}
               >
@@ -133,7 +133,7 @@ export default function Pricing() {
 
                 <div className="flex items-center gap-2">
                   <PlanIcon name={plan.name} />
-                  <h3 className="font-heading font-bold text-xl text-foreground">{planText.name(plan)}</h3>
+                  <h3 className="font-heading font-semibold text-xl text-foreground">{planText.name(plan)}</h3>
                 </div>
                 <p className="text-muted-foreground text-sm mt-1 font-body">{planText.description(plan)}</p>
 

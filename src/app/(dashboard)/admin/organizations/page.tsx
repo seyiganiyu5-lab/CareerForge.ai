@@ -180,7 +180,7 @@ function AdminOrganizations() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-foreground">{t('title')}</h1>
+          <h1 className="font-display text-2xl text-foreground">{t('title')}</h1>
           <p className="text-muted-foreground font-body mt-1">{t('subtitle')}</p>
         </div>
         <Button className="bg-brand hover:bg-brand/90 text-white font-body gap-2" onClick={() => setForm({ ...EMPTY })}>

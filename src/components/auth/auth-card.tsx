@@ -17,9 +17,9 @@ export default function AuthCard({ children, title, subtitle, className }: AuthC
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
     >
-      <Card className={className || 'border-border/50 shadow-lg bg-card/80 backdrop-blur-sm'}>
+      <Card className={className || 'border-border/50 shadow-sm bg-card/80 backdrop-blur-sm'}>
         <CardHeader className="text-center space-y-2 pb-2">
-          <CardTitle className="text-2xl font-bold font-heading">
+          <CardTitle className="text-2xl font-semibold font-heading">
             {title}
           </CardTitle>
           <CardDescription className="text-sm text-muted-foreground font-body">

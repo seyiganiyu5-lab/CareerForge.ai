@@ -13,7 +13,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
@@ -63,7 +62,7 @@ function StatsCards({ stats, collapsed, onToggle }: {
     { label: t('totalApplications'), value: stats.total, icon: FileText, color: 'text-brand', bgColor: 'bg-brand/10' },
     { label: t('interviewsScheduled'), value: stats.interviewsScheduled, icon: TrendingUp, color: 'text-amber-600', bgColor: 'bg-amber-100 dark:bg-amber-900/40' },
     { label: t('offersReceived'), value: stats.offersReceived, icon: Award, color: 'text-emerald-600', bgColor: 'bg-emerald-100 dark:bg-emerald-900/40' },
-    { label: t('responseRate'), value: `${stats.responseRate}%`, icon: Percent, color: 'text-violet-600', bgColor: 'bg-violet-100 dark:bg-violet-900/40' },
+    { label: t('responseRate'), value: `${stats.responseRate}%`, icon: Percent, color: 'text-brand', bgColor: 'bg-brand/10 dark:bg-brand/15' },
     { label: t('acceptanceRate'), value: `${stats.acceptanceRate}%`, icon: Award, color: 'text-green-600', bgColor: 'bg-green-100 dark:bg-green-900/40' },
   ];
 
@@ -94,7 +93,7 @@ function StatsCards({ stats, collapsed, onToggle }: {
                       </div>
                       <div className="min-w-0">
                         <p className="text-[10px] text-muted-foreground font-body leading-tight">{card.label}</p>
-                        <p className="text-lg font-bold font-heading leading-tight">{card.value}</p>
+                        <p className="text-lg font-semibold font-heading leading-tight">{card.value}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -248,17 +247,14 @@ function JobTrackerContent() {
     <div className="space-y-4 p-4 md:p-6">
       {/* Header */}
       <FadeInUp duration={0.4} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-lg bg-brand/10 flex items-center justify-center">
-            <Briefcase className="w-5 h-5 text-brand" />
-          </div>
+        <div>
           <div>
-            <h1 className="text-2xl font-bold font-heading text-foreground flex items-center gap-2">
+            <h1 className="text-2xl font-display text-foreground flex items-center gap-2">
               {t('title')}
               {totalCount > 0 && (
-                <Badge variant="secondary" className="text-xs font-body">
+                <span className="text-base font-mono tabular-nums text-muted-foreground">
                   {totalCount}
-                </Badge>
+                </span>
               )}
             </h1>
             <p className="text-muted-foreground text-sm font-body hidden sm:block">

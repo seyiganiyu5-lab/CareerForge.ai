@@ -12,14 +12,14 @@ import ContactSupport from '@/components/help/contact-support';
 
 const sectionTitles = {
   en: {
-    categories: 'Browse by Category',
-    popularArticles: 'Popular Articles',
+    categories: 'Browse by category',
+    popularArticles: 'Popular articles',
     searchResults: 'Search Results',
     noResults: 'No articles found matching your search. Try different keywords.',
   },
   fr: {
-    categories: 'Parcourir par Catégorie',
-    popularArticles: 'Articles Populaires',
+    categories: 'Parcourir par catégorie',
+    popularArticles: 'Articles populaires',
     searchResults: 'Résultats de Recherche',
     noResults: 'Aucun article trouvé correspondant à votre recherche. Essayez d\'autres mots-clés.',
   },
@@ -56,7 +56,7 @@ export default function HelpPage() {
             animate={{ opacity: 1 }}
             className="pb-16"
           >
-            <h2 className="text-2xl font-heading font-bold text-foreground mb-6">
+            <h2 className="text-2xl font-heading font-semibold text-foreground mb-6">
               {t.searchResults}
               <span className="text-muted-foreground font-normal text-base ml-2">
                 ({filteredArticles.length})
@@ -77,14 +77,14 @@ export default function HelpPage() {
         ) : (
           <>
             <section className="mb-16">
-              <h2 className="text-2xl font-heading font-bold text-foreground mb-6">
+              <h2 className="text-2xl font-heading font-semibold text-foreground mb-6">
                 {t.categories}
               </h2>
               <CategoryGrid />
             </section>
 
             <section className="mb-16">
-              <h2 className="text-2xl font-heading font-bold text-foreground mb-6">
+              <h2 className="text-2xl font-heading font-semibold text-foreground mb-6">
                 {t.popularArticles}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

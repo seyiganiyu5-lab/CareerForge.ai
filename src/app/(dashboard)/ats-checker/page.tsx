@@ -3,24 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from '@/i18n/provider';
-import {
-  ShieldCheck,
-  FileText,
-  Upload,
-  ChevronRight,
-  AlertTriangle,
-  CheckCircle2,
-  XCircle,
-  Lightbulb,
-  Target,
-  TrendingUp,
-  Star,
-  Zap,
-  Loader2,
-  Sparkles,
-  ArrowLeft,
-  Briefcase,
-} from 'lucide-react';
+import { FileText, Upload, ChevronRight, AlertTriangle, CheckCircle2, XCircle, Lightbulb, Target, TrendingUp, Star, Zap, Loader2, FileSearch, ArrowLeft, Briefcase } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
@@ -100,7 +83,7 @@ function ScoreRing({ score, size = 160 }: { score: number; size?: number }) {
       </svg>
       <div className="absolute flex flex-col items-center">
         <motion.span
-          className={cn('text-4xl font-bold font-heading', color)}
+          className={cn('text-4xl font-semibold font-heading', color)}
           initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.6 }}
         >
@@ -266,14 +249,11 @@ export default function AtsCheckerPage() {
   return (
     <div className="min-h-[calc(100vh-64px)] pb-8">
       {/* Header */}
-      <div className="border-b border-border/50 bg-card/50 backdrop-blur-sm">
+      <div className="border-b border-border">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5 text-emerald-500" />
-            </div>
+          <div className="mb-2">
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold font-heading text-foreground">
+              <h1 className="text-xl sm:text-2xl font-display text-foreground">
                 {t('title')}
               </h1>
               <p className="text-sm text-muted-foreground font-body">
@@ -304,7 +284,7 @@ export default function AtsCheckerPage() {
                         key={mode}
                         onClick={() => setInputMode(mode)}
                         className={cn(
-                          'px-4 py-1.5 rounded-md text-sm font-medium font-body transition-all',
+                          'px-4 py-1.5 rounded-md text-sm font-medium font-body transition-colors',
                           inputMode === mode
                             ? 'bg-background text-foreground shadow-sm'
                             : 'text-muted-foreground hover:text-foreground'
@@ -399,7 +379,7 @@ export default function AtsCheckerPage() {
                   onClick={handleAnalyze}
                   disabled={analyzing}
                   size="lg"
-                  className="gap-2 px-8 font-body bg-emerald-600 hover:bg-emerald-700 text-white"
+                  className="gap-2 px-8 font-body"
                 >
                   {analyzing ? (
                     <>
@@ -446,7 +426,7 @@ export default function AtsCheckerPage() {
                     <ScoreRing score={result.score} />
                     <div className="flex-1 text-center sm:text-left space-y-4">
                       <div>
-                        <h2 className="text-lg font-bold font-heading text-foreground">
+                        <h2 className="text-lg font-semibold font-heading text-foreground">
                           {t('scoreTitle')}
                         </h2>
                         <p className="text-sm text-muted-foreground font-body mt-1">
@@ -461,7 +441,7 @@ export default function AtsCheckerPage() {
                       </div>
                       {result.isPremium && (
                         <Badge className="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-medium border-0">
-                          <Sparkles className="w-3 h-3 mr-1" />
+                          <FileSearch className="w-3 h-3 mr-1" />
                           {t('proAnalysis')}
                         </Badge>
                       )}
@@ -645,8 +625,8 @@ export default function AtsCheckerPage() {
               {!result.isPremium && (
                 <Card className="border-dashed border-2 border-brand/30 bg-brand/5">
                   <CardContent className="pt-6 pb-6 flex flex-col sm:flex-row items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center shrink-0">
-                      <Sparkles className="w-6 h-6 text-brand" />
+                    <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center shrink-0">
+                      <FileSearch className="w-6 h-6 text-muted-foreground" strokeWidth={1.5} />
                     </div>
                     <div className="flex-1 text-center sm:text-left">
                       <h3 className="font-semibold font-heading text-foreground">

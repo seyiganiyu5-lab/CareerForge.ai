@@ -2,35 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback, type ElementType } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Pencil,
-  MoreVertical,
-  PencilLine,
-  Copy,
-  Trash2,
-  Loader2,
-  CheckCircle2,
-  AlertCircle,
-  Eye,
-  PenLine,
-  Download,
-  FileDown,
-  User,
-  AlignLeft,
-  Briefcase,
-  GraduationCap,
-  Wrench,
-  FolderGit2,
-  Award,
-  Globe,
-  Trophy,
-  Heart,
-  Users,
-  FileText,
-  LayoutTemplate,
-  Settings2,
-  Sparkles,
-} from 'lucide-react';
+import { Pencil, MoreVertical, PencilLine, Copy, Trash2, Loader2, CheckCircle2, AlertCircle, Eye, PenLine, Download, FileDown, User, AlignLeft, Briefcase, GraduationCap, Wrench, FolderGit2, Award, Globe, Trophy, Heart, Users, FileText, LayoutTemplate, Settings2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useIsMobile } from '@/hooks/use-breakpoints';
 import { useResume } from '@/hooks/use-resume';
@@ -421,7 +393,7 @@ function MobileSectionNav({ activeSection, onSectionChange }: { activeSection: S
             <button
               key={section.key}
               onClick={() => onSectionChange(section.key)}
-              className={`flex items-center justify-center rounded-lg p-2 transition-all duration-200 ${
+              className={`flex items-center justify-center rounded-lg p-2 transition-colors duration-200 ${
                 activeSection === section.key ? 'bg-brand/10 text-brand' : 'text-muted-foreground hover:bg-accent'
               }`}
               title={t(`section_${section.key}`)}

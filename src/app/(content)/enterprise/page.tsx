@@ -79,16 +79,15 @@ export default function EnterprisePage() {
   return (
     <div className="bg-background">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border/50">
-        <div className="absolute inset-0 bg-gradient-to-br from-brand/10 via-violet/5 to-transparent pointer-events-none" />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
-          <span className="inline-block bg-gradient-to-r from-brand to-violet text-white rounded-full px-4 py-1.5 text-sm font-medium font-body">
+      <section className="border-b border-border">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
+          <p className="text-sm font-medium text-brand font-body">
             {t('badge')}
-          </span>
-          <h1 className="font-heading text-3xl md:text-5xl font-bold text-foreground mt-6 max-w-3xl mx-auto">{t('title')}</h1>
+          </p>
+          <h1 className="font-display text-3xl md:text-5xl text-foreground mt-4 max-w-3xl mx-auto">{t('title')}</h1>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto font-body md:text-lg">{t('subtitle')}</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <Button asChild className="bg-brand hover:bg-brand/90 text-white font-body gap-2">
+            <Button asChild className="font-body gap-2">
               <a href="#contact">{t('ctaPrimary')} <ArrowRight className="w-4 h-4" /></a>
             </Button>
             <Button asChild variant="outline" className="font-body">
@@ -96,7 +95,7 @@ export default function EnterprisePage() {
             </Button>
           </div>
           <p className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground font-body">
-            <Info className="w-4 h-4 text-brand shrink-0" /> {t('rollout')}
+            <Info className="w-4 h-4 text-muted-foreground shrink-0" strokeWidth={1.5} /> {t('rollout')}
           </p>
         </div>
       </section>
@@ -104,13 +103,11 @@ export default function EnterprisePage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Who it's for */}
         <section className="py-16">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center">{t('whoTitle')}</h2>
+          <h2 className="font-display text-2xl md:text-3xl text-foreground text-center">{t('whoTitle')}</h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {WHO.map(({ key, icon: Icon }) => (
               <div key={key} className="rounded-xl border border-border bg-card p-5">
-                <div className="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center">
-                  <Icon className="w-5 h-5 text-brand" />
-                </div>
+                <Icon className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                 <h3 className="mt-4 font-heading font-semibold text-foreground">{t(`who.${key}.title`)}</h3>
                 <p className="mt-1 text-sm text-muted-foreground font-body">{t(`who.${key}.body`)}</p>
               </div>
@@ -120,13 +117,11 @@ export default function EnterprisePage() {
 
         {/* What's included */}
         <section id="included" className="py-16 border-t border-border/50 scroll-mt-20">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center">{t('includedTitle')}</h2>
+          <h2 className="font-display text-2xl md:text-3xl text-foreground text-center">{t('includedTitle')}</h2>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {INCLUDED.map(({ key, icon: Icon }) => (
               <div key={key} className="flex gap-4">
-                <div className="w-10 h-10 shrink-0 rounded-lg bg-violet/10 flex items-center justify-center">
-                  <Icon className="w-5 h-5 text-violet" />
-                </div>
+                <Icon className="w-[18px] h-[18px] mt-0.5 shrink-0 text-muted-foreground" strokeWidth={1.5} />
                 <div>
                   <h3 className="font-heading font-semibold text-foreground">{t(`included.${key}.title`)}</h3>
                   <p className="mt-1 text-sm text-muted-foreground font-body">{t(`included.${key}.body`)}</p>
@@ -138,11 +133,11 @@ export default function EnterprisePage() {
 
         {/* How it works */}
         <section className="py-16 border-t border-border/50">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center">{t('howTitle')}</h2>
+          <h2 className="font-display text-2xl md:text-3xl text-foreground text-center">{t('howTitle')}</h2>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {(['1', '2', '3'] as const).map((n) => (
               <li key={n} className="rounded-xl border border-border bg-card p-6">
-                <span className="flex w-8 h-8 items-center justify-center rounded-full bg-brand text-white text-sm font-bold font-heading">{n}</span>
+                <span className="text-sm font-mono tabular-nums text-muted-foreground">{String(n).padStart(2, '0')}</span>
                 <h3 className="mt-4 font-heading font-semibold text-foreground">{t(`how.${n}.title`)}</h3>
                 <p className="mt-1 text-sm text-muted-foreground font-body">{t(`how.${n}.body`)}</p>
               </li>
@@ -153,7 +148,7 @@ export default function EnterprisePage() {
         {/* Contact form */}
         <section id="contact" className="py-16 border-t border-border/50 scroll-mt-20">
           <div className="max-w-2xl mx-auto">
-            <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center">{t('formTitle')}</h2>
+            <h2 className="font-display text-2xl md:text-3xl text-foreground text-center">{t('formTitle')}</h2>
             <p className="mt-2 text-center text-muted-foreground font-body">{t('formSubtitle')}</p>
 
             {sentTo ? (

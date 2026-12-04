@@ -2,10 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import {
-  Search, Loader2, LayoutDashboard, FileText, Mail, Sparkles, ShieldCheck, Briefcase,
-  LayoutTemplate, User, CreditCard, Settings, HelpCircle, CornerDownLeft,
-} from 'lucide-react';
+import { Search, Loader2, LayoutDashboard, FileText, Mail, FileSearch, ShieldCheck, Briefcase, LayoutTemplate, User, CreditCard, Settings, HelpCircle, CornerDownLeft } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { useTranslations } from '@/i18n/provider';
 import { cn } from '@/lib/utils';
@@ -15,7 +12,7 @@ const PAGES = [
   { key: 'dashboard', icon: LayoutDashboard, href: '/home' },
   { key: 'resumeBuilder', icon: FileText, href: '/resume-builder' },
   { key: 'coverLetters', icon: Mail, href: '/cover-letters' },
-  { key: 'resumeReview', icon: Sparkles, href: '/resume-review' },
+  { key: 'resumeReview', icon: FileSearch, href: '/resume-review' },
   { key: 'atsChecker', icon: ShieldCheck, href: '/ats-checker' },
   { key: 'jobTracker', icon: Briefcase, href: '/job-tracker' },
   { key: 'templates', icon: LayoutTemplate, href: '/templates' },
@@ -171,7 +168,7 @@ export default function DashboardSearch({ variant = 'popover', inputId, autoFocu
         onKeyDown={onKeyDown}
         className={cn(
           'pl-9 lg:pr-12 h-9 bg-muted/50 border-transparent font-body text-sm',
-          'focus:bg-background focus:border-border transition-all',
+          'focus:bg-background focus:border-border transition-colors',
         )}
       />
       {variant === 'popover' && !q && (
@@ -189,7 +186,7 @@ export default function DashboardSearch({ variant = 'popover', inputId, autoFocu
           className={cn(
             'overflow-y-auto font-body',
             variant === 'popover'
-              ? 'absolute left-0 right-0 top-full mt-2 max-h-[70vh] rounded-xl border border-border bg-popover shadow-xl z-50 py-2'
+              ? 'absolute left-0 right-0 top-full mt-2 max-h-[70vh] rounded-xl border border-border bg-popover shadow-md z-50 py-2'
               : 'mt-3 max-h-[60dvh] py-1',
           )}
         >
@@ -198,7 +195,7 @@ export default function DashboardSearch({ variant = 'popover', inputId, autoFocu
             if (!groupItems.length) return null;
             return (
               <div key={group} role="group" aria-label={t(`group_${group}`)} className="py-1">
-                <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <p className="px-3 pb-1 text-[11px] font-semibold text-muted-foreground">
                   {t(`group_${group}`)}
                 </p>
                 {groupItems.map(item => {

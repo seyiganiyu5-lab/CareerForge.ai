@@ -113,10 +113,10 @@ function Pay() {
               {info.logo_url ? (
                 <img src={info.logo_url} alt={info.organization} className="w-16 h-16 mx-auto rounded-xl object-contain bg-white border border-border" />
               ) : (
-                <div className="w-14 h-14 rounded-xl bg-brand/10 flex items-center justify-center mx-auto"><Building2 className="w-7 h-7 text-brand" /></div>
+                <div className="w-14 h-14 rounded-xl bg-secondary flex items-center justify-center mx-auto"><Building2 className="w-7 h-7 text-muted-foreground" strokeWidth={1.5} /></div>
               )}
               <p className="mt-4 text-sm text-muted-foreground font-body">{t('for', { organization: info.organization })}</p>
-              <h1 className="mt-1 font-heading text-3xl font-bold text-foreground">{money(info.amount, info.currency)}</h1>
+              <h1 className="mt-1 font-display text-3xl text-foreground">{money(info.amount, info.currency)}</h1>
               <p className="mt-1 text-sm text-muted-foreground font-body">
                 {t('line', { seats: info.seats, period: t(`periods.${info.months}`), price: money(info.unit_price, info.currency) })}
               </p>

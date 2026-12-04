@@ -1,23 +1,15 @@
-import { useId } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * The Hassify mark ("Ascent"): two chevrons rising, level by level, on the
- * blue-to-violet tile. Same drawing as public/logo.svg.
+ * The Hassify mark ("Ascent"): two chevrons rising, level by level, drawn flat
+ * in the brand ink. App icons (public/brand) put the same drawing on a solid
+ * ink tile.
  */
 export function LogoMark({ className }: { className?: string }) {
-  const id = useId().replace(/:/g, '');
   return (
-    <svg viewBox="0 0 64 64" className={cn('w-9 h-9', className)} role="img" aria-label="Hassify">
-      <defs>
-        <linearGradient id={`${id}-bg`} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#2563EB" />
-          <stop offset="1" stopColor="#7C3AED" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="15" fill={`url(#${id}-bg)`} />
-      <path d="M17.3 38.3 L32 23.6 L46.7 38.3" fill="none" stroke="#fff" strokeWidth="6.3" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M17.3 48.1 L32 33.4 L46.7 48.1" fill="none" stroke="#BFDBFE" strokeWidth="6.3" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 64 64" className={cn('w-8 h-8 text-brand', className)} role="img" aria-label="Hassify">
+      <path d="M11 39 L32 18 L53 39" fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M11 54 L32 33 L53 54" fill="none" stroke="currentColor" strokeOpacity="0.4" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

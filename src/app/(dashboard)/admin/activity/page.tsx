@@ -44,7 +44,7 @@ export default function AdminActivityPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-heading text-2xl font-bold text-foreground flex items-center gap-2"><History className="w-6 h-6 text-brand" /> {t('title')}</h1>
+        <h1 className="font-display text-2xl text-foreground flex items-center gap-2"><History className="w-6 h-6 text-brand" /> {t('title')}</h1>
         <p className="text-muted-foreground font-body mt-1">{t('subtitle')}</p>
       </div>
 
@@ -67,7 +67,7 @@ export default function AdminActivityPage() {
             const warn = e.action === 'admin.mfa_failed' || e.action === 'org.delete';
             return (
               <li key={e.id} className="flex items-start gap-3 p-4">
-                <span className={cn('mt-0.5 w-8 h-8 shrink-0 rounded-lg flex items-center justify-center', warn ? 'bg-rose-500/10 text-rose-600' : 'bg-brand/10 text-brand')}>
+                <span className={cn('mt-0.5 w-8 h-8 shrink-0 rounded-lg flex items-center justify-center', warn ? 'bg-rose-500/10 text-rose-600' : 'bg-secondary text-muted-foreground')}>
                   <Icon className="w-4 h-4" />
                 </span>
                 <div className="min-w-0 flex-1 font-body">

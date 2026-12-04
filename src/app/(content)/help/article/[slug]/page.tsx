@@ -24,7 +24,7 @@ import ArticleCard from '@/components/help/article-card';
 const uiText = {
   en: {
     home: 'Home',
-    helpCenter: 'Help Center',
+    helpCenter: 'Help center',
     tableOfContents: 'Table of Contents',
     share: 'Share',
     copyLink: 'Copy Link',
@@ -34,13 +34,13 @@ const uiText = {
     relatedArticles: 'Related Articles',
     prev: 'Previous',
     next: 'Next',
-    backToHelp: 'Back to Help Center',
+    backToHelp: 'Back to help center',
     lastUpdated: 'Last updated',
     minRead: 'min read',
   },
   fr: {
     home: 'Accueil',
-    helpCenter: 'Centre d\'Aide',
+    helpCenter: 'Centre d\'aide',
     tableOfContents: 'Table des Matières',
     share: 'Partager',
     copyLink: 'Copier le Lien',
@@ -50,7 +50,7 @@ const uiText = {
     relatedArticles: 'Articles Connexes',
     prev: 'Précédent',
     next: 'Suivant',
-    backToHelp: 'Retour au Centre d\'Aide',
+    backToHelp: 'Retour au centre d\'aide',
     lastUpdated: 'Dernière mise à jour',
     minRead: 'min de lecture',
   },
@@ -97,7 +97,7 @@ export default function ArticlePage() {
   if (!article) {
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
-        <h1 className="text-2xl font-heading font-bold text-foreground mb-4">
+        <h1 className="text-2xl font-display text-foreground mb-4">
           {locale === 'fr' ? 'Article non trouvé' : 'Article Not Found'}
         </h1>
         <Link
@@ -190,7 +190,7 @@ export default function ArticlePage() {
               transition={{ duration: 0.4 }}
               className="mb-8"
             >
-              <h1 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4 leading-tight">
+              <h1 className="text-3xl md:text-4xl font-display text-foreground mb-4 leading-tight">
                 {local.title}
               </h1>
               <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground font-body">
@@ -344,7 +344,7 @@ export default function ArticlePage() {
             {/* Related Articles */}
             {relatedArticles.length > 0 && (
               <section className="mb-12">
-                <h2 className="text-2xl font-heading font-bold text-foreground mb-6">
+                <h2 className="text-2xl font-heading font-semibold text-foreground mb-6">
                   {t.relatedArticles}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -20,19 +20,8 @@ function getInitials(name: string): string {
     .toUpperCase();
 }
 
-function getAuthorColor(name: string): string {
-  const colors = [
-    'bg-violet text-white',
-    'bg-emerald text-white',
-    'bg-brand text-white',
-    'bg-cyan-500 text-white',
-    'bg-amber-500 text-white',
-  ];
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) {
-    hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return colors[Math.abs(hash) % colors.length];
+function getAuthorColor(_name: string): string {
+  return 'bg-secondary text-foreground';
 }
 
 export default function FeaturedArticle({ post }: FeaturedArticleProps) {
@@ -49,15 +38,13 @@ export default function FeaturedArticle({ post }: FeaturedArticleProps) {
       className="mb-12"
     >
       <Link href={`/blog/${post.slug}`}>
-        <div className="rounded-2xl border border-border bg-card overflow-hidden hover:shadow-lg transition-all duration-200 group">
+        <div className="rounded-2xl border border-border bg-card overflow-hidden transition-colors duration-200 group">
           <div className="grid grid-cols-1 md:grid-cols-2">
             {/* Image Placeholder */}
-            <div className="h-64 md:h-auto bg-gradient-to-br from-brand/10 via-secondary to-violet/10 relative overflow-hidden">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-24 h-24 rounded-2xl bg-brand/10 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-xl bg-brand/15" />
-                </div>
-              </div>
+            <div className="h-64 md:h-auto bg-secondary relative overflow-hidden">
+              <span aria-hidden="true" className="absolute left-6 bottom-6 font-display text-3xl text-foreground/70">
+                {category ? getLocalized(category, locale) : ''}
+              </span>
             </div>
 
             {/* Content */}
@@ -68,7 +55,7 @@ export default function FeaturedArticle({ post }: FeaturedArticleProps) {
                 </span>
               )}
 
-              <h2 className="text-2xl font-heading font-bold text-foreground mb-3 group-hover:text-brand transition-colors leading-tight">
+              <h2 className="text-2xl font-heading font-semibold text-foreground mb-3 group-hover:text-brand transition-colors leading-tight">
                 {local.title}
               </h2>
 
@@ -105,7 +92,7 @@ export default function FeaturedArticle({ post }: FeaturedArticleProps) {
               </div>
 
               {/* Read More */}
-              <span className="inline-flex items-center gap-1.5 text-brand font-medium text-sm font-body group-hover:gap-2.5 transition-all">
+              <span className="inline-flex items-center gap-1.5 text-brand font-medium text-sm font-body group-hover:gap-2.5 transition-colors">
                 {locale === 'fr' ? 'Lire la suite' : 'Read More'}
                 <ArrowRight className="h-4 w-4" />
               </span>

@@ -32,7 +32,7 @@ export default function PasswordStrength({ password }: PasswordStrengthProps) {
       <div className="flex items-center gap-3">
         <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
           <motion.div
-            className={cn('h-full rounded-full transition-all duration-500', color)}
+            className={cn('h-full rounded-full transition-colors duration-500', color)}
             initial={{ width: 0 }}
             animate={{ width: `${score}%` }}
             transition={{ duration: 0.5, ease: 'easeOut' }}

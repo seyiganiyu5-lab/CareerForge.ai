@@ -233,11 +233,11 @@ export default function ProfilePage() {
         className="flex items-center gap-5"
         delay={0}
       >
-        <div className="flex items-center justify-center h-20 w-20 rounded-full bg-brand text-primary-foreground text-2xl font-bold font-heading shrink-0">
+        <div className="flex items-center justify-center h-20 w-20 rounded-full bg-brand text-primary-foreground text-2xl font-semibold font-heading shrink-0">
           {initials}
         </div>
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold font-heading truncate">
+          <h1 className="text-2xl font-display truncate">
             {profile.first_name || profile.last_name
               ? `${profile.first_name ?? ''} ${profile.last_name ?? ''}`.trim()
               : t('yourProfile')}

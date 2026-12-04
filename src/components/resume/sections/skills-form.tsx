@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type KeyboardEvent } from 'react';
-import { Plus, X, Sparkles, Code2, Heart, ChevronDown } from 'lucide-react';
+import { Plus, X, PenLine, Code2, Heart, ChevronDown } from 'lucide-react';
 import type { ResumeData, SkillType, SkillProficiency } from '@/types/resume';
 import { createSkill } from '@/lib/resume/defaults';
 import { Badge } from '@/components/ui/badge';
@@ -226,7 +226,7 @@ function SkillInputGroup({
                 )}
                 <button
                   onClick={() => onRemove(skill.id)}
-                  className="ml-1 rounded-full p-0.5 opacity-0 group-hover:opacity-100 hover:bg-foreground/10 transition-all"
+                  className="ml-1 rounded-full p-0.5 opacity-0 group-hover:opacity-100 hover:bg-foreground/10 transition-colors"
                   aria-label={t('removeSkill', { name: skill.name })}
                 >
                   <X className="size-3" />
@@ -310,7 +310,7 @@ export function SkillsForm({ resumeData, setResumeData, onAiAssist }: SkillsForm
           })}
           aria-label={t('aiAssist')}
         >
-          <Sparkles className="size-4" />
+          <PenLine className="size-4" />
         </Button>
       </div>
       <p className="font-body text-sm text-muted-foreground">
@@ -376,7 +376,7 @@ export function SkillsForm({ resumeData, setResumeData, onAiAssist }: SkillsForm
               placeholder={t('softSkillsPlaceholder')}
               addAriaLabel={t('addSoftSkill')}
               emptyText={t('noSoftSkills')}
-              accentColor="text-pink-500"
+              accentColor="text-brand"
             />
           </TabsContent>
         </Tabs>

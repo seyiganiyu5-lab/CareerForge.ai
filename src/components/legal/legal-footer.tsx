@@ -9,9 +9,9 @@ import { Separator } from '@/components/ui/separator';
 function Logo() {
   return (
     <div className="flex items-center gap-2">
-      <LogoMark className="w-8 h-8 shrink-0" />
-      <span className="font-heading text-base font-bold text-foreground">
-        Hass<span className="text-brand">ify</span>
+      <LogoMark className="w-6 h-6 shrink-0" />
+      <span className="font-heading text-base font-semibold text-foreground">
+        Hassify
       </span>
     </div>
   );
@@ -48,7 +48,7 @@ export default function LegalFooter() {
 
         {/* Copyright */}
         <p className="text-muted-foreground text-sm text-center font-body">
-          {t('copyright')}
+          {t('copyright', { year: new Date().getFullYear() })}
         </p>
       </div>
     </footer>

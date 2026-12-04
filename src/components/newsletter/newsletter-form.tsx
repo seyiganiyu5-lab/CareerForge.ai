@@ -180,7 +180,7 @@ export default function NewsletterForm({
             type="submit"
             disabled={!isInteractive}
             className={cn(
-              'shrink-0 gap-2 font-body font-medium rounded-xl transition-all',
+              'shrink-0 gap-2 font-body font-medium rounded-xl transition-colors',
               isHero && 'h-12 px-8 text-base',
               isCompact && 'h-10 px-5 text-sm'
             )}

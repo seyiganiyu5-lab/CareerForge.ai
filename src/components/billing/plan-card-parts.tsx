@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { CheckCircle2, XCircle, Sparkles, Crown, Building2, CreditCard } from 'lucide-react';
+import { CheckCircle2, XCircle, Leaf, Crown, Building2, CreditCard } from 'lucide-react';
 import { useLocale, useTranslations } from '@/i18n/provider';
 import { FEATURE_DISPLAY_INFO } from '@/lib/subscription/features';
 
@@ -32,8 +32,8 @@ const KNOWN_PLANS = ['free', 'pro', 'enterprise'];
 
 export function PlanIcon({ name, className = 'w-5 h-5' }: { name: string; className?: string }) {
   const n = name.toLowerCase();
-  const color = n === 'pro' ? 'text-brand' : n === 'enterprise' ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground';
-  const Icon = n === 'free' ? Sparkles : n === 'pro' ? Crown : n === 'enterprise' ? Building2 : CreditCard;
+  const color = n === 'pro' ? 'text-brand' : 'text-muted-foreground';
+  const Icon = n === 'free' ? Leaf : n === 'pro' ? Crown : n === 'enterprise' ? Building2 : CreditCard;
   return <Icon className={`${className} ${color}`} />;
 }
 
@@ -85,7 +85,7 @@ export function PlanPrice({ plan, isYearly }: { plan: PlanCardPlan; isYearly: bo
   return (
     <>
       <div className="mt-4 flex flex-wrap items-baseline gap-x-1">
-        <span className={`${size} whitespace-nowrap font-bold font-heading text-foreground`}>{text}</span>
+        <span className={`${size} whitespace-nowrap font-semibold font-heading text-foreground`}>{text}</span>
         {!isFree && !isCustom && (
           <span className="text-muted-foreground text-sm font-body">{isYearly ? t('perYear') : t('perMonth')}</span>
         )}
@@ -118,7 +118,7 @@ export function PlanFeatureList({ features }: { features: PlanCardFeature[] }) {
           return (
             <li key={feature.key} className="flex items-start gap-2.5">
               {feature.enabled ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald mt-0.5 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-foreground/60 mt-0.5 shrink-0" strokeWidth={1.75} />
               ) : (
                 <XCircle className="w-4 h-4 text-muted-foreground/40 mt-0.5 shrink-0" />
               )}
@@ -127,7 +127,7 @@ export function PlanFeatureList({ features }: { features: PlanCardFeature[] }) {
               >
                 {tf(feature.key)}
                 {feature.enabled && !unlimited && <span className="text-muted-foreground ml-1">({feature.limit})</span>}
-                {feature.enabled && unlimited && <span className="text-emerald ml-1 text-xs">({t('unlimited')})</span>}
+                {feature.enabled && unlimited && <span className="text-muted-foreground ml-1">({t('unlimited')})</span>}
               </span>
             </li>
           );

@@ -4,10 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { useTranslations } from '@/i18n/provider';
-import {
-  Sparkles, FileSearch, RefreshCw, CheckCircle2, AlertTriangle,
-  ChevronRight, Loader2, ClipboardPaste,
-} from 'lucide-react';
+import { FileSearch, RefreshCw, CheckCircle2, AlertTriangle, ChevronRight, Loader2, ClipboardPaste } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -99,7 +96,7 @@ function ScoreCircle({ score, size = 160 }: { score: number; size?: number }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <motion.span
-          className={`text-4xl font-bold font-heading ${getScoreColor(score)}`}
+          className={`text-4xl font-semibold font-heading ${getScoreColor(score)}`}
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.6 }}
@@ -129,7 +126,7 @@ function SectionCard({ section, index }: { section: SectionReview; index: number
           aria-expanded={open}
         >
           <CardContent className="p-4 flex items-center gap-4">
-            <div className={`w-12 h-12 rounded-lg flex items-center justify-center text-lg font-bold font-heading ${getScoreBgColor(section.score)} ${getScoreColor(section.score)}`}>
+            <div className={`w-12 h-12 rounded-lg flex items-center justify-center text-lg font-semibold font-heading ${getScoreBgColor(section.score)} ${getScoreColor(section.score)}`}>
               {section.score}
             </div>
             <div className="flex-1 min-w-0">
@@ -163,11 +160,11 @@ function SectionCard({ section, index }: { section: SectionReview; index: number
               <Separator />
               <div className="p-4 space-y-3">
                 <div>
-                  <h5 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 font-heading">{t('feedback')}</h5>
+                  <h5 className="text-xs font-semibold text-muted-foreground mb-1.5 font-heading">{t('feedback')}</h5>
                   <p className="text-sm text-foreground/80 font-body leading-relaxed">{section.feedback}</p>
                 </div>
                 <div>
-                  <h5 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 font-heading flex items-center gap-1.5">
+                  <h5 className="text-xs font-semibold text-muted-foreground mb-1.5 font-heading flex items-center gap-1.5">
                     <AlertTriangle className="w-3 h-3" />
                     {t('suggestions')}
                   </h5>
@@ -280,10 +277,7 @@ function ResumeReviewContent() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
       >
-        <h1 className="text-2xl font-bold font-heading text-foreground flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-lg bg-brand/10 flex items-center justify-center">
-            <Sparkles className="w-5 h-5 text-brand" />
-          </div>
+        <h1 className="text-2xl font-display text-foreground">
           {t('title')}
         </h1>
         <p className="text-muted-foreground mt-1.5 font-body text-sm">
@@ -376,7 +370,7 @@ function ResumeReviewContent() {
                   {isAnalyzing ? (
                     <Loader2 className="w-4 h-4 animate-spin mr-2" />
                   ) : (
-                    <Sparkles className="w-4 h-4 mr-2" />
+                    <FileSearch className="w-4 h-4 mr-2" />
                   )}
                   {t('analyze')}
                 </Button>
@@ -399,7 +393,7 @@ function ResumeReviewContent() {
                   animate={{ rotate: 360 }}
                   transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
                 >
-                  <Sparkles className="w-10 h-10 text-brand" />
+                  <FileSearch className="w-10 h-10 text-brand" />
                 </motion.div>
                 <div className="text-center">
                   <h3 className="font-semibold font-heading">{t('analyzingTitle')}</h3>
@@ -429,7 +423,7 @@ function ResumeReviewContent() {
                 <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
                   <ScoreCircle score={review.score} />
                   <div className="text-center sm:text-left space-y-2">
-                    <h2 className="text-xl font-bold font-heading text-foreground">
+                    <h2 className="text-xl font-semibold font-heading text-foreground">
                       {t('overallScore', { score: review.score })}
                     </h2>
                     <p className="text-sm text-muted-foreground font-body max-w-sm">

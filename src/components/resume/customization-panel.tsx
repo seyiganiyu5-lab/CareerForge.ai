@@ -155,7 +155,7 @@ export function CustomizationPanel({
                     key={preset.value}
                     onClick={() => update('accentColor', preset.value)}
                     className={cn(
-                      'size-7 rounded-full border-2 transition-all hover:scale-110',
+                      'size-7 rounded-full border-2 transition-colors',
                       customization.accentColor === preset.value
                         ? 'border-foreground ring-2 ring-foreground/20'
                         : 'border-transparent'
@@ -255,7 +255,7 @@ export function CustomizationPanel({
                       key={align}
                       onClick={() => update('headerAlignment', align)}
                       className={cn(
-                        'flex-1 h-8 rounded-md border text-xs font-body capitalize transition-all',
+                        'flex-1 h-8 rounded-md border text-xs font-body capitalize transition-colors',
                         customization.headerAlignment === align
                           ? 'bg-primary text-primary-foreground border-primary'
                           : 'border-border hover:bg-accent text-muted-foreground'
@@ -299,7 +299,7 @@ export function CustomizationPanel({
                 >
                   <span
                     className={cn(
-                      'pointer-events-none block size-4 rounded-full bg-white shadow-lg ring-0 transition-transform',
+                      'pointer-events-none block size-4 rounded-full bg-white shadow-sm ring-0 transition-transform',
                       customization.sectionDividers ? 'translate-x-4' : 'translate-x-0'
                     )}
                   />
@@ -315,7 +315,7 @@ export function CustomizationPanel({
                       key={size}
                       onClick={() => update('pageSize', size)}
                       className={cn(
-                        'flex-1 h-8 rounded-md border text-xs font-body uppercase transition-all',
+                        'flex-1 h-8 rounded-md border text-xs font-body uppercase transition-colors',
                         customization.pageSize === size
                           ? 'bg-primary text-primary-foreground border-primary'
                           : 'border-border hover:bg-accent text-muted-foreground'
@@ -336,7 +336,7 @@ export function CustomizationPanel({
                       key={lng}
                       onClick={() => update('language', lng)}
                       className={cn(
-                        'flex-1 h-8 rounded-md border text-xs font-body transition-all',
+                        'flex-1 h-8 rounded-md border text-xs font-body transition-colors',
                         (customization.language ?? 'en') === lng
                           ? 'bg-primary text-primary-foreground border-primary'
                           : 'border-border hover:bg-accent text-muted-foreground'

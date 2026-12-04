@@ -60,7 +60,7 @@ export function CertificationsForm({ resumeData, setResumeData }: Certifications
         )}
 
         {items.map((item) => (
-          <Card key={item.id} className="relative py-4 transition-shadow hover:shadow-md">
+          <Card key={item.id} className="relative py-4 transition-shadow">
             <CardContent className="space-y-4">
               <div className="flex items-start justify-end">
                 <Button

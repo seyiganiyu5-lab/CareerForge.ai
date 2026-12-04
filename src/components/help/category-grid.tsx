@@ -66,16 +66,14 @@ export default function CategoryGrid() {
         return (
           <motion.div key={category.slug} variants={itemVariants}>
             <Link href={`/help/category/${category.slug}`}>
-              <div className="rounded-2xl border border-border bg-card p-6 hover:scale-[1.02] hover:border-brand/30 transition-all duration-200 group h-full">
+              <div className="rounded-xl border border-border bg-card p-6 hover:border-foreground/20 transition-colors duration-200 group h-full">
                 <div className="flex items-start justify-between mb-3">
-                  <div className="p-2.5 rounded-xl bg-brand/10 text-brand">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <span className="text-xs text-muted-foreground bg-secondary rounded-full px-2.5 py-0.5 font-body">
-                    {category.articleCount} {locale === 'fr' ? 'articles' : 'articles'}
+                  <Icon className="h-[18px] w-[18px] text-muted-foreground" strokeWidth={1.5} />
+                  <span className="text-xs text-muted-foreground font-mono tabular-nums">
+                    {category.articleCount} articles
                   </span>
                 </div>
-                <h3 className="font-heading font-semibold text-foreground mb-1.5 group-hover:text-brand transition-colors">
+                <h3 className="font-heading font-semibold text-foreground mb-1.5 ">
                   {local.title}
                 </h3>
                 <p className="text-sm text-muted-foreground font-body leading-relaxed">

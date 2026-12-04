@@ -67,7 +67,7 @@ export default function BlogPage() {
 
         {/* Articles Grid */}
         <section className="mb-16">
-          <h2 className="text-2xl font-heading font-bold text-foreground mb-6">
+          <h2 className="text-2xl font-heading font-semibold text-foreground mb-6">
             {t.latestArticles}
           </h2>
 

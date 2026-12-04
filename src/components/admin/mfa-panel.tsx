@@ -81,7 +81,7 @@ export default function MfaPanel({ onDone }: { onDone?: () => void }) {
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/[^\d ]/g, ''))}
           placeholder="123 456"
-          className="font-mono text-lg tracking-widest max-w-48"
+          className="font-mono text-lg max-w-48"
           autoFocus
         />
       </div>

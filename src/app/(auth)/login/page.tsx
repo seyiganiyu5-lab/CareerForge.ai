@@ -234,7 +234,7 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full h-11 bg-brand hover:bg-brand/90 text-white font-body font-medium text-sm transition-all"
+                className="w-full h-11 bg-brand hover:bg-brand/90 text-white font-body font-medium text-sm transition-colors"
               >
                 {isSubmitting ? (
                   <>

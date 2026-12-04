@@ -33,7 +33,7 @@ export default function FAQ() {
   const t = useTranslations('faq');
 
   return (
-    <section id="faq" className="bg-secondary py-20 md:py-28">
+    <section id="faq" className="border-t border-border py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -42,10 +42,10 @@ export default function FAQ() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <span className="inline-block bg-gradient-to-r from-brand to-violet text-white rounded-full px-4 py-1.5 text-sm font-medium font-body">
+<p className="text-sm font-medium text-brand font-body">
             {t('badge')}
-          </span>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-6">
+          </p>
+          <h2 className="font-display text-3xl md:text-[2.75rem] md:leading-[1.08] text-foreground mt-3">
             {t('title')}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mt-4 font-body">

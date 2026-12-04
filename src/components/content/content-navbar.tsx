@@ -15,9 +15,9 @@ import { LogoMark } from '@/components/brand/logo-mark';
 function Logo() {
   return (
     <div className="flex items-center gap-2">
-      <LogoMark className="w-9 h-9 shrink-0" />
-      <span className="font-heading text-lg font-bold text-foreground">
-        Hass<span className="text-brand">ify</span>
+      <LogoMark className="w-7 h-7 shrink-0" />
+      <span className="font-heading text-lg font-semibold text-foreground">
+        Hassify
       </span>
     </div>
   );
@@ -53,7 +53,7 @@ export default function ContentNavbar({ activeSection }: ContentNavbarProps) {
       <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-6">
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+            <motion.div whileTap={{ scale: 0.98 }}>
               <Link href={isAuthenticated ? '/home' : '/'} aria-label={isAuthenticated ? t('dashboard') : tA('backToHome')}>
                 <Logo />
               </Link>

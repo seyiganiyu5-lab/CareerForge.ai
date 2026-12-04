@@ -41,13 +41,13 @@ export default function OrgBilling() {
         <Card className="py-4">
           <CardContent className="px-4">
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground font-body"><Users className="w-3.5 h-3.5" /> {t('seats')}</p>
-            <p className="mt-1 font-heading text-2xl font-bold text-foreground">{data.seats}</p>
+            <p className="mt-1 font-heading text-2xl font-semibold text-foreground">{data.seats}</p>
           </CardContent>
         </Card>
         <Card className="py-4">
           <CardContent className="px-4">
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground font-body"><CalendarClock className="w-3.5 h-3.5" /> {t('accessUntil')}</p>
-            <p className="mt-1 font-heading text-2xl font-bold text-foreground">{data.ends_at ? date(data.ends_at) : t('noEnd')}</p>
+            <p className="mt-1 font-heading text-2xl font-semibold text-foreground">{data.ends_at ? date(data.ends_at) : t('noEnd')}</p>
           </CardContent>
         </Card>
       </div>

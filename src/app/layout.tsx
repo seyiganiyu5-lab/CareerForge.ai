@@ -10,51 +10,60 @@ import { UsageProvider } from "@/lib/usage/context";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
-// Fonts are in the project (src/app/fonts) so building never needs Google Fonts
-const poppins = localFont({
-  variable: "--font-poppins",
+// Fonts are in the project (src/app/fonts) so building never needs Google Fonts.
+// Instrument Sans for the interface, Newsreader for large headlines, Geist Mono for figures.
+const ui = localFont({
+  variable: "--font-ui",
   src: [
-    { path: "./fonts/poppins-latin-300-normal.woff2", weight: "300", style: "normal" },
-    { path: "./fonts/poppins-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/poppins-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/poppins-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/poppins-latin-700-normal.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/poppins-latin-800-normal.woff2", weight: "800", style: "normal" },
+    { path: "./fonts/instrument-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/instrument-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
   ],
   display: "swap",
 });
 
-const inter = localFont({
-  variable: "--font-inter",
-  src: "./fonts/inter-latin-variable.woff2",
-  weight: "300 700",
+const display = localFont({
+  variable: "--font-display",
+  src: [
+    { path: "./fonts/newsreader-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/newsreader-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
+  display: "swap",
+});
+
+const mono = localFont({
+  variable: "--font-mono-face",
+  src: [
+    { path: "./fonts/geist-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/geist-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Hassify — AI-Powered Career Platform",
+  title: "Hassify — CVs, cover letters and job tracking",
   description: "Create ATS-standard resumes, AI-powered cover letters, analyze job listings, and optimize your entire job application with Hassify.",
   keywords: ["resume builder", "AI resume", "cover letter", "ATS optimization", "ATS standards", "job analysis", "job application", "career platform"],
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
   icons: {
     // ?v= changes when the logo does, so browsers fetch the new one instead of a cached copy
     icon: [
-      { url: "/logo.svg?v=ascent", type: "image/svg+xml" },
-      { url: "/brand/hassify-icon-192.png?v=ascent", type: "image/png", sizes: "192x192" },
+      { url: "/logo.svg?v=ink", type: "image/svg+xml" },
+      { url: "/brand/hassify-icon-192.png?v=ink", type: "image/png", sizes: "192x192" },
     ],
-    apple: "/apple-touch-icon.png?v=ascent",
+    apple: "/apple-touch-icon.png?v=ink",
   },
   // Picture shown when a link to the site is shared (WhatsApp, LinkedIn, X...)
   openGraph: {
     type: "website",
     siteName: "Hassify",
-    title: "Hassify — Forge your career with AI",
+    title: "Hassify — CVs that get read, letters that get replies",
     description: "ATS-ready resumes, AI cover letters and job tracking in one place.",
     images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "Hassify" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hassify — Forge your career with AI",
+    title: "Hassify — CVs that get read, letters that get replies",
     images: ["/brand/og-image.png"],
   },
 };
@@ -74,7 +83,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <body
-        className={`${poppins.variable} ${inter.variable} antialiased bg-background text-foreground`}
+        className={`${ui.variable} ${display.variable} ${mono.variable} antialiased bg-background text-foreground font-body`}
       >
         <ThemeProvider
           attribute="class"
