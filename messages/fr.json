@@ -1463,6 +1463,20 @@
       "verified": "Vérifié",
       "notVerified": "Non vérifié"
     },
+    "resumeFile": {
+      "upload": "Importer depuis votre ordinateur",
+      "hint": "PDF, Word (.docx) ou .txt, 5 Mo maximum",
+      "reading": "Lecture du fichier…",
+      "loaded": "Texte du CV ajouté. Vérifiez-le, puis lancez l'analyse",
+      "errors": {
+        "too_large": "Ce fichier dépasse 5 Mo. Essayez un fichier plus léger.",
+        "unsupported_type": "Utilisez un fichier PDF, Word (.docx) ou .txt.",
+        "no_text": "Aucun texte trouvé dans ce fichier. C'est peut-être un PDF scanné ou une photo : collez plutôt le texte.",
+        "unreadable": "Impossible de lire ce fichier. Essayez un autre format ou collez le texte.",
+        "rate_limited": "Trop de fichiers à la fois. Patientez une minute et réessayez.",
+        "failed": "Une erreur est survenue. Veuillez réessayer."
+      }
+    },
     "atsChecker": {
       "excellent": "Excellent",
       "good": "Bon",
@@ -1482,9 +1496,9 @@
       "title": "Vérificateur de compatibilité ATS",
       "subtitle": "Analysez votre CV selon les normes ATS et obtenez des conseils concrets pour l'améliorer",
       "selectResume": "Choisissez votre CV",
-      "selectResumeSub": "Choisissez un CV existant ou collez le texte de votre CV ci-dessous",
+      "selectResumeSub": "Choisissez un CV enregistré, importez-en un depuis votre ordinateur ou collez le texte",
       "modeSelect": "Mes CV",
-      "modePaste": "Coller du texte",
+      "modePaste": "Importer ou coller",
       "chooseResume": "Choisir un CV",
       "selectPlaceholder": "Sélectionnez un CV...",
       "noResumesFound": "Aucun CV trouvé",
@@ -1541,9 +1555,9 @@
       "title": "Analyse de CV par IA",
       "subtitle": "Obtenez des conseils immédiats et concrets pour améliorer votre CV et décrocher plus d'entretiens.",
       "selectTitle": "Choisissez le CV à analyser",
-      "selectSub": "Choisissez un CV enregistré ou collez directement le texte de votre CV.",
+      "selectSub": "Choisissez un CV enregistré, importez-en un depuis votre ordinateur ou collez le texte.",
       "tabSelect": "Choisir un CV",
-      "tabPaste": "Coller le texte du CV",
+      "tabPaste": "Importer ou coller",
       "noResumes": "Aucun CV trouvé. Créez-en un d'abord ou collez votre texte.",
       "chooseResume": "Choisir un CV",
       "selectPlaceholder": "Sélectionnez un CV...",
@@ -1874,6 +1888,7 @@
       "customize": "Personnaliser",
       "exporting": "Exportation...",
       "downloadPdf": "Télécharger le PDF",
+      "downloadImage": "Télécharger en image (JPG)",
       "downloadDocx": "Télécharger le DOCX",
       "resumeActions": "Actions du CV",
       "rename": "Renommer",

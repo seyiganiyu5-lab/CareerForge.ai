@@ -8,6 +8,7 @@ import { FileSearch, RefreshCw, CheckCircle2, AlertTriangle, ChevronRight, Loade
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
+import { ResumeFileButton } from '@/components/resume/resume-file-button';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -348,6 +349,7 @@ function ResumeReviewContent() {
 
                   <TabsContent value="paste" className="mt-4 space-y-3">
                     <div className="space-y-2">
+                      <ResumeFileButton onText={setPastedText} />
                       <Label className="font-body text-sm">{t('resumeText')}</Label>
                       <Textarea
                         value={pastedText}

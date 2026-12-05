@@ -1463,6 +1463,20 @@
       "verified": "Verified",
       "notVerified": "Not verified"
     },
+    "resumeFile": {
+      "upload": "Upload from your computer",
+      "hint": "PDF, Word (.docx) or .txt, up to 5 MB",
+      "reading": "Reading your file…",
+      "loaded": "Resume text added. Check it, then run the analysis",
+      "errors": {
+        "too_large": "This file is over 5 MB. Try a smaller file.",
+        "unsupported_type": "Use a PDF, Word (.docx) or .txt file.",
+        "no_text": "We couldn't find any text in this file. It may be a scanned PDF or a photo: paste the text instead.",
+        "unreadable": "We couldn't read this file. Try another format or paste the text.",
+        "rate_limited": "Too many files at once. Wait a minute and try again.",
+        "failed": "Something went wrong. Please try again."
+      }
+    },
     "atsChecker": {
       "excellent": "Excellent",
       "good": "Good",
@@ -1482,9 +1496,9 @@
       "title": "ATS compatibility checker",
       "subtitle": "Analyze your resume against ATS standards and get actionable improvement tips",
       "selectResume": "Select your resume",
-      "selectResumeSub": "Choose an existing resume or paste your resume text below",
+      "selectResumeSub": "Choose a saved resume, upload one from your computer, or paste the text",
       "modeSelect": "My resumes",
-      "modePaste": "Paste text",
+      "modePaste": "Upload or paste",
       "chooseResume": "Choose a resume",
       "selectPlaceholder": "Select a resume...",
       "noResumesFound": "No resumes found",
@@ -1541,9 +1555,9 @@
       "title": "AI resume review",
       "subtitle": "Get instant, actionable feedback to improve your resume and land more interviews.",
       "selectTitle": "Select resume to analyze",
-      "selectSub": "Choose a saved resume or paste your resume text directly.",
+      "selectSub": "Choose a saved resume, upload one from your computer, or paste the text.",
       "tabSelect": "Select a resume",
-      "tabPaste": "Paste resume text",
+      "tabPaste": "Upload or paste",
       "noResumes": "No resumes found. Create one first, or paste your text instead.",
       "chooseResume": "Choose a resume",
       "selectPlaceholder": "Select a resume...",
@@ -1874,6 +1888,7 @@
       "customize": "Customize",
       "exporting": "Exporting...",
       "downloadPdf": "Download PDF",
+      "downloadImage": "Download as image (JPG)",
       "downloadDocx": "Download DOCX",
       "resumeActions": "Resume actions",
       "rename": "Rename",
