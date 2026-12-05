@@ -1,4 +1,64 @@
-# Payments (Paystack)
+# Payments
+
+Hassify takes payments with **SasPay** (main gateway: Orange Money, MTN MoMo,
+Wave, Moov Money and cards, on a SasPay-hosted page). If `SASPAY_API_KEY` is
+empty it falls back to Paystack (below), which also still handles organisation
+invoices.
+
+## SasPay
+
+How it works: SasPay has no automatic recurring charge (mobile money needs the
+customer to approve each payment). A plan is a prepaid month or year. Paying
+again adds a period on top, Hassify reminds the customer 3 days and 1 day
+before the end, and an ended plan goes back to Free. A plan is only given when
+SasPay confirms the checkout is paid **and** the payment verifies as `SUCCESS`.
+
+### 1. Sandbox account and test key
+
+1. Go to https://app.saspay.me, open the account menu and switch to **Sandbox**.
+   The sandbox is a separate account (no KYC, no real money).
+2. Developer section → create an API key. It starts with `sk_test_`.
+3. In `.env`:
+
+   ```
+   SASPAY_API_KEY="sk_test_..."
+   SASPAY_MODE="test"
+   PAYMENT_CURRENCIES="XOF"
+   ```
+
+   Restart the app. `SASPAY_MODE="test"` makes every call go to
+   `sandbox-api.saspay.me`. Never put the key in a `NEXT_PUBLIC_` variable.
+
+### 2. Test a payment
+
+Billing → Upgrade. You are sent to the SasPay sandbox checkout. The **last
+digit** of the phone or card number decides the result: `0` success, `1`
+failure, `2` insufficient balance, `9` stays pending. Example success number:
+`0197234560`. After paying you come back to Billing and the plan updates.
+
+### 3. Webhook (once the site is online)
+
+SasPay dashboard → Webhooks → new webhook:
+
+- URL: `https://<your site>/api/billing/saspay/webhook`
+- Events: `transaction.success`, `transaction.failed`, `transaction.cancelled`
+- Copy the **signing secret** (shown only once) into `SASPAY_WEBHOOK_SECRET`
+  and restart. Use "send test event" (`webhook.test`) to check it is accepted.
+
+The webhook makes sure the plan is given even if the customer closes the page
+before coming back.
+
+### 4. Going live (only when you decide)
+
+1. Complete KYC on your live SasPay account and create a `sk_live_` key.
+2. Create the live webhook (same URL) and copy its secret.
+3. Set `SASPAY_API_KEY="sk_live_..."`, the new `SASPAY_WEBHOOK_SECRET`, and
+   `SASPAY_MODE="live"`. Live is only used when `SASPAY_MODE` is exactly `live`.
+4. Make one small real payment and check it on the SasPay dashboard.
+
+---
+
+# Paystack (fallback)
 
 Hassify takes payments with [Paystack](https://paystack.com). Pro is
 bought one period at a time (a month or a year): there are no automatic

@@ -1,8 +1,7 @@
 import { createHmac, timingSafeEqual } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { db } from '@/lib/db';
-import { upgradeSubscription } from '@/lib/subscription/service';
-import { createNotification } from '@/lib/notifications';
+import { grantPaidPeriod } from './grant';
 import { isCurrency } from './currency';
 import { priceFor } from './prices';
 
@@ -171,34 +170,22 @@ export async function applySuccessfulPayment(tx: PaystackTransaction): Promise<A
     throw error;
   }
 
-  let subscription: Awaited<ReturnType<typeof upgradeSubscription>>;
   try {
-    subscription = await upgradeSubscription(userId, planId, billingCycle);
-    await db.payment.update({ where: { id: paymentId }, data: { subscription_id: subscription.id } });
+    await grantPaidPeriod({
+      paymentId,
+      userId,
+      planId,
+      planDisplayName: plan.display_name,
+      billingCycle,
+      amount: tx.amount,
+      currency: tx.currency,
+      notificationKey: `payment:${tx.reference}`,
+    });
   } catch (error) {
     // Undo the record so the next check (webhook retry or page reload) applies it again
     await db.payment.delete({ where: { id: paymentId } }).catch(() => {});
     throw error;
   }
-
-  // Fresh AI and export allowances for the new paid period
-  await db.userUsage.upsert({
-    where: { user_id: userId },
-    create: { user_id: userId },
-    update: { ai_requests: 0, resume_reviews: 0, exports_count: 0, ats_checks: 0 },
-  });
-
-  await createNotification(userId, {
-    type: 'payment_success',
-    key: `payment:${tx.reference}`,
-    data: {
-      plan: plan.display_name,
-      amount: tx.amount,
-      currency: tx.currency,
-      until: subscription.current_period_end?.toISOString() ?? null,
-    },
-    link: '/billing',
-  }).catch((err) => console.error('Payment notification failed:', err));
 
   return { ok: true, alreadyProcessed: false, userId };
 }

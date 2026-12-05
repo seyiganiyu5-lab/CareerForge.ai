@@ -284,7 +284,7 @@ export default function BillingPage() {
     fetchAllData();
   }, [fetchAllData]);
 
-  // Paystack sends the user back here with ?trxref=...&reference=...
+  // SasPay and Paystack send the user back here with ?reference=...
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const reference = params.get('reference') || params.get('trxref');
@@ -305,6 +305,8 @@ export default function BillingPage() {
           await fetchAllData();
         } else if (data.error === 'payment_not_completed') {
           toast.info(t('paymentCancelled'));
+        } else if (data.error === 'payment_pending') {
+          toast.info(t('paymentPending'));
         } else {
           toast.error(data.error || t('paymentNotConfirmed'));
         }
