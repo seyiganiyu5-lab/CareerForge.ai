@@ -1,4 +1,5 @@
 import { db } from '@/lib/db';
+import type { BillingCycle } from '@/lib/billing/prices';
 import { createNotification, notifyUsage } from '@/lib/notifications';
 import { FEATURE_USAGE_MAP, type FeatureKey } from './features';
 import { canSeeDoc } from './doc-visibility';
@@ -308,7 +309,7 @@ export async function getPlans() {
 export async function upgradeSubscription(
   userId: string,
   newPlanId: string,
-  billingCycle: 'monthly' | 'yearly' = 'monthly'
+  billingCycle: BillingCycle = 'monthly'
 ) {
   const newPlan = await db.plan.findUnique({ where: { id: newPlanId } });
   if (!newPlan) throw new Error('Plan not found');
@@ -349,9 +350,10 @@ export async function upgradeSubscription(
 }
 
 /** The same day one month (or year) later. */
-export function addPeriod(from: Date, billingCycle: 'monthly' | 'yearly'): Date {
+export function addPeriod(from: Date, billingCycle: BillingCycle): Date {
   const end = new Date(from);
   if (billingCycle === 'yearly') end.setFullYear(end.getFullYear() + 1);
+  else if (billingCycle === 'weekly') end.setDate(end.getDate() + 7);
   else end.setMonth(end.getMonth() + 1);
   return end;
 }

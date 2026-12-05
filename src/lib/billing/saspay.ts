@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'crypto';
+import { isBillingCycle } from './prices';
 import type { OrganizationInvoice, Payment } from '@prisma/client';
 import { db } from '@/lib/db';
 import { createNotification } from '@/lib/notifications';
@@ -81,6 +82,9 @@ export function createCheckoutSession(input: {
   customerName: string;
   returnUrl: string;
   metadata: Record<string, string>;
+  // DEDUCTED: the price already includes the fee (plans, see withFees).
+  // ADD_ON: SasPay adds its fee on top for the payer (organisation invoices).
+  feeChargeMode: 'DEDUCTED' | 'ADD_ON';
 }) {
   return saspay<CheckoutSession>('/checkout-sessions/', {
     method: 'POST',
@@ -92,6 +96,7 @@ export function createCheckoutSession(input: {
       customer_name: input.customerName,
       return_url: input.returnUrl,
       metadata: input.metadata,
+      fee_charge_mode: input.feeChargeMode,
       // No expires_at: it would come from this server's clock, and a clock
       // that is off makes SasPay see the session as already expired
     }),
@@ -228,7 +233,7 @@ export async function reconcileSaspayPayment(payment: Payment): Promise<Reconcil
       userId: payment.user_id,
       planId: plan.id,
       planDisplayName: plan.display_name,
-      billingCycle: payment.billing_cycle === 'yearly' ? 'yearly' : 'monthly',
+      billingCycle: isBillingCycle(payment.billing_cycle) ? payment.billing_cycle : 'monthly',
       amount: payment.amount,
       currency: payment.currency,
       notificationKey: `payment:${payment.id}`,

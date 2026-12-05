@@ -24,6 +24,7 @@ interface SubscriptionData {
     display_name: string;
     price_monthly: number;
     price_yearly: number;
+    price_weekly: number;
     currency: string;
   };
   status: string;

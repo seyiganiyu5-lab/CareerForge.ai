@@ -191,7 +191,7 @@
   "pricing": {
     "badge": "Tarifs",
     "title": "Commencez gratuitement, passez à Pro quand il le faut",
-    "description": "L’offre Gratuite couvre votre premier CV et vos lettres. Pro lève les limites et ajoute la revue IA et le suivi des candidatures.",
+    "description": "L’offre Gratuite vous donne un CV, une lettre de motivation et un téléchargement. Pro lève les limites, à partir de 1 $ la semaine.",
     "monthly": "Mensuel",
     "yearly": "Annuel",
     "yearlyDiscount": "Économisez {pct} %",
@@ -223,7 +223,7 @@
       },
       "q2": {
         "question": "Hassify est-il gratuit ?",
-        "answer": "Oui. Nous proposons un forfait gratuit généreux qui inclut 1 CV et 3 lettres de motivation avec des modèles de base, des suggestions IA limitées et l'export PDF. Passez à Pro pour un accès illimité à toutes les fonctionnalités."
+        "answer": "Oui. Nous proposons un forfait gratuit généreux qui inclut 1 CV, 1 lettre de motivation et 1 téléchargement PDF, avec des modèles de base et des suggestions IA limitées. Pro est illimité, à partir de 1 $ pour un pass semaine."
       },
       "q3": {
         "question": "Que signifie « aux normes ATS » ?",
@@ -1370,6 +1370,10 @@
       "activeUntil": "Actif jusqu'au {date}. Aucun prélèvement automatique : renouvelez quand vous voulez, la durée s'ajoute.",
       "renew": "Renouveler",
       "renewAddTime": "Renouveler (+1 {cycle})",
+      "weekPass": "Pass semaine",
+      "perWeek": "/sem",
+      "weekShort": "semaine",
+      "weekPassNote": "7 jours de Pro. Sans renouvellement, repayez quand vous en avez besoin",
       "monthShort": "mois",
       "yearShort": "an",
       "endsSoon": "{days, plural, =0 {Votre offre se termine aujourd'hui} one {Votre offre se termine dans # jour} other {Votre offre se termine dans # jours}}",

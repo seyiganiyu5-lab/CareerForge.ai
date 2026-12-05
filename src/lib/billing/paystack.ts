@@ -3,7 +3,7 @@ import { Prisma } from '@prisma/client';
 import { db } from '@/lib/db';
 import { grantPaidPeriod } from './grant';
 import { isCurrency } from './currency';
-import { priceFor } from './prices';
+import { isBillingCycle, priceFor, type BillingCycle } from './prices';
 
 const PAYSTACK_API = 'https://api.paystack.co';
 
@@ -15,7 +15,7 @@ export function isPaymentsConfigured(): boolean {
 export interface PaymentMetadata {
   user_id: string;
   plan_id: string;
-  billing_cycle: 'monthly' | 'yearly';
+  billing_cycle: BillingCycle;
 }
 
 /** The parts of a Paystack transaction we rely on. */
@@ -124,7 +124,7 @@ export async function applySuccessfulPayment(tx: PaystackTransaction): Promise<A
   const meta = paymentMetadata(tx);
   const userId = meta.user_id;
   const planId = meta.plan_id;
-  const billingCycle = meta.billing_cycle === 'yearly' ? 'yearly' : 'monthly';
+  const billingCycle = isBillingCycle(meta.billing_cycle) ? meta.billing_cycle : 'monthly';
   if (!userId || !planId) return { ok: false, reason: 'Payment is missing plan details' };
 
   const existing = await db.payment.findUnique({ where: { provider_transaction_id: tx.reference } });

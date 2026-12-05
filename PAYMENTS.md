@@ -23,11 +23,26 @@ SasPay confirms the checkout is paid **and** the payment verifies as `SUCCESS`.
    ```
    SASPAY_API_KEY="sk_test_..."
    SASPAY_MODE="test"
-   PAYMENT_CURRENCIES="XOF"
+   SASPAY_FEE_PERCENT="3.5"
+   PAYMENT_CURRENCIES="USD"
    ```
 
    Restart the app. `SASPAY_MODE="test"` makes every call go to
    `sandbox-api.saspay.me`. Never put the key in a `NEXT_PUBLIC_` variable.
+
+   Prices show in US dollars. SasPay converts them for mobile money at its
+   current rate; cards are charged in USD.
+
+4. **The customer pays the fee.** Set `SASPAY_FEE_PERCENT` to your highest
+   payin fee percentage. Find it in the SasPay dashboard pricing page, or in
+   `GET /pricing/my-rates/`. Prices on the site are raised by that percentage
+   and rounded up to a whole dollar (e.g. $7.99 at 3.5% → $9). SasPay is told
+   the fee is already in the price (`fee_charge_mode: DEDUCTED`). For that to
+   apply, turn on **Settings → Fees → Allow the API to choose the fee mode**
+   (`ALLOW_CLIENT_OVERRIDE`) in the dashboard, in sandbox and live. Otherwise
+   SasPay uses your account default, which may add the fee a second time.
+   Organisation invoices keep their exact amount and SasPay adds its fee on
+   top for the payer (`ADD_ON`).
 
 ### 2. Test a payment
 

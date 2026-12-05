@@ -4,6 +4,7 @@ import React from 'react';
 import { CheckCircle2, XCircle, Leaf, Crown, Building2, CreditCard } from 'lucide-react';
 import { useLocale, useTranslations } from '@/i18n/provider';
 import { FEATURE_DISPLAY_INFO } from '@/lib/subscription/features';
+import { BILLING_CYCLES, type BillingCycle } from '@/lib/billing/prices';
 
 /**
  * Pieces of a plan card shared by the landing page and the Billing page, so
@@ -23,6 +24,7 @@ export interface PlanCardPlan {
   display_name: string;
   price_monthly: number;
   price_yearly: number;
+  price_weekly: number;
   currency: string;
   description: string;
   features: PlanCardFeature[];
@@ -71,12 +73,56 @@ export function yearlySaving(plan: PlanCardPlan | undefined): number | null {
   return pct > 0 ? pct : null;
 }
 
-/** "Free", "Custom", or the price with its period and the monthly/yearly note */
-export function PlanPrice({ plan, isYearly }: { plan: PlanCardPlan; isYearly: boolean }) {
+const CYCLE_LABEL = { weekly: 'weekPass', monthly: 'monthly', yearly: 'yearly' } as const;
+const CYCLE_PERIOD = { weekly: 'perWeek', monthly: 'perMonth', yearly: 'perYear' } as const;
+
+/** Week pass / Monthly / Yearly picker, with the yearly saving next to it */
+export function CycleToggle({ value, onChange, savingPct }: { value: BillingCycle; onChange: (c: BillingCycle) => void; savingPct: number | null }) {
+  const t = useTranslations('app.billing');
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <div role="radiogroup" aria-label={t('toggleBilling')} className="flex rounded-lg border border-border bg-muted p-0.5">
+        {BILLING_CYCLES.map((c) => (
+          <button
+            key={c}
+            type="button"
+            role="radio"
+            aria-checked={c === value}
+            onClick={() => onChange(c)}
+            className={`px-3 py-1.5 text-sm font-medium font-body rounded-md transition-colors ${
+              c === value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            {t(CYCLE_LABEL[c])}
+          </button>
+        ))}
+      </div>
+      {savingPct !== null && savingPct > 0 && (
+        <span className="inline-flex items-center rounded-full bg-emerald/10 px-2.5 py-0.5 text-xs font-medium text-emerald font-body">
+          {t('save20', { pct: savingPct })}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** Label of a subscription's billing cycle ("Week pass", "Monthly", "Yearly") */
+export function useCycleLabel() {
+  const t = useTranslations('app.billing');
+  return (cycle: string) => t(CYCLE_LABEL[(BILLING_CYCLES as readonly string[]).includes(cycle) ? (cycle as BillingCycle) : 'monthly']);
+}
+
+/** Price of a plan for a cycle, x100 */
+export function cyclePrice(plan: Pick<PlanCardPlan, 'price_weekly' | 'price_monthly' | 'price_yearly'>, cycle: BillingCycle) {
+  return cycle === 'yearly' ? plan.price_yearly : cycle === 'weekly' ? plan.price_weekly : plan.price_monthly;
+}
+
+/** "Free", "Custom", or the price with its period and a note for the cycle */
+export function PlanPrice({ plan, cycle }: { plan: PlanCardPlan; cycle: BillingCycle }) {
   const t = useTranslations('app.billing');
   const money = usePlanMoney();
   const name = plan.name.toLowerCase();
-  const price = isYearly ? plan.price_yearly : plan.price_monthly;
+  const price = cyclePrice(plan, cycle);
   const isFree = name === 'free';
   const isCustom = !isFree && price <= 0;
   const text = isFree ? t('free') : isCustom ? t('custom') : money(price, plan.currency);
@@ -87,13 +133,15 @@ export function PlanPrice({ plan, isYearly }: { plan: PlanCardPlan; isYearly: bo
       <div className="mt-4 flex flex-wrap items-baseline gap-x-1">
         <span className={`${size} whitespace-nowrap font-semibold font-heading text-foreground`}>{text}</span>
         {!isFree && !isCustom && (
-          <span className="text-muted-foreground text-sm font-body">{isYearly ? t('perYear') : t('perMonth')}</span>
+          <span className="text-muted-foreground text-sm font-body">{t(CYCLE_PERIOD[cycle])}</span>
         )}
       </div>
       {!isFree && !isCustom && (
         <p className="text-xs text-muted-foreground font-body mt-1">
-          {isYearly
+          {cycle === 'yearly'
             ? t('billedAnnually', { price: money(Math.round(plan.price_yearly / 12), plan.currency) })
+            : cycle === 'weekly'
+            ? t('weekPassNote')
             : t('orYearly', {
               price: money(plan.price_yearly, plan.currency),
               savings: money(plan.price_monthly * 12 - plan.price_yearly, plan.currency),

@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { useTranslations } from '@/i18n/provider';
 import { ArrowRight } from 'lucide-react';
-import { PlanFeatureList, PlanIcon, PlanPrice, usePlanText, yearlySaving, type PlanCardPlan } from '@/components/billing/plan-card-parts';
+import { CycleToggle, PlanFeatureList, PlanIcon, PlanPrice, usePlanText, yearlySaving, type PlanCardPlan } from '@/components/billing/plan-card-parts';
+import type { BillingCycle } from '@/lib/billing/prices';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
@@ -28,8 +29,7 @@ const cardVariants: Variants = {
 
 export default function Pricing() {
   const t = useTranslations('pricing');
-  const tA = useTranslations('a11y');
-  const [isYearly, setIsYearly] = useState(false);
+  const [cycle, setCycle] = useState<BillingCycle>('monthly');
   // The same plans, prices and limits as the Billing page, straight from the
   // database (no hard-coded copies that can drift or show another currency)
   const [plans, setPlans] = useState<PlanCardPlan[] | null>(null);
@@ -64,32 +64,8 @@ export default function Pricing() {
             {t('description')}
           </p>
 
-          {/* Monthly / Yearly Toggle */}
-          <div className="flex items-center justify-center gap-3 mt-8">
-            <span className={`text-sm font-medium font-body transition-colors ${!isYearly ? 'text-foreground' : 'text-muted-foreground'}`}>
-              {t('monthly')}
-            </span>
-            <button
-              type="button"
-              onClick={() => setIsYearly(!isYearly)}
-              className="relative inline-flex h-7 w-12 items-center rounded-full border border-border bg-muted p-0.5 transition-colors"
-              aria-label={tA('toggleBilling')}
-            >
-              <motion.span
-                layoutId="pricing-toggle-indicator"
-                className="block h-6 w-6 rounded-full bg-brand shadow-sm"
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                style={{ marginLeft: isYearly ? 'auto' : 0 }}
-              />
-            </button>
-            <span className={`text-sm font-medium font-body transition-colors ${isYearly ? 'text-foreground' : 'text-muted-foreground'}`}>
-              {t('yearly')}
-            </span>
-            {yearlySavingPct !== null && yearlySavingPct > 0 && (
-              <span className="inline-flex items-center rounded-full bg-emerald/10 px-2.5 py-0.5 text-xs font-medium text-emerald font-body">
-                {t('yearlyDiscount', { pct: yearlySavingPct })}
-              </span>
-            )}
+          <div className="mt-8">
+            <CycleToggle value={cycle} onChange={setCycle} savingPct={yearlySavingPct} />
           </div>
         </motion.div>
 
@@ -137,7 +113,7 @@ export default function Pricing() {
                 </div>
                 <p className="text-muted-foreground text-sm mt-1 font-body">{planText.description(plan)}</p>
 
-                <PlanPrice plan={plan} isYearly={isYearly} />
+                <PlanPrice plan={plan} cycle={cycle} />
 
                 <div className="border-t border-border my-6" />
 

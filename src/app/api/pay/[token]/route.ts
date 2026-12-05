@@ -90,6 +90,7 @@ export async function POST(request: NextRequest, { params }: Params) {
       // The pay page sends this back to /api/pay/:token/verify, which checks with SasPay
       returnUrl: `${getSiteUrl(request)}/pay/${token}?reference=saspay`,
       metadata: { kind: INVOICE_KIND, invoice_id: invoice.id },
+      feeChargeMode: 'ADD_ON',
     });
     if (!session.ok || !session.data?.id || !session.data.checkout_url) {
       return NextResponse.json({ success: false, error: 'payment_failed' }, { status: 502 });
