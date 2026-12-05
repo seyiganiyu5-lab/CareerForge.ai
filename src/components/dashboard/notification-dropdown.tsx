@@ -36,6 +36,7 @@ const ICONS: Record<string, LucideIcon> = {
   forwarding_confirm: Mail,
   forward_skipped_limit: Gauge,
   payment_success: CreditCard,
+  payment_failed: CreditCard,
   plan_ending: CreditCard,
   plan_expired: CreditCard,
   enterprise_lead: Building2,
@@ -169,6 +170,8 @@ export default function NotificationDropdown() {
           : '';
         return { title: t('paymentTitle'), body: t('paymentBody', { plan: p.plan || 'Pro', amount, until: p.until ? when(p.until) : '—' }) };
       }
+      case 'payment_failed':
+        return { title: t('paymentFailedTitle'), body: t('paymentFailedBody') };
       case 'plan_ending':
         return { title: t('planEndingTitle'), body: t('planEndingBody', { plan: d.plan || 'Pro', when: when(d.date) }) };
       case 'plan_expired':

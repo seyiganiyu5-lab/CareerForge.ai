@@ -4,6 +4,7 @@ import { db } from '@/lib/db';
 import { getAuthUser } from '@/lib/subscription/auth-helpers';
 import { getUserPlan, upgradeSubscription } from '@/lib/subscription/service';
 import { initializePayment, isPaymentsConfigured } from '@/lib/billing/paystack';
+import { createCheckoutSession, isSaspayConfigured } from '@/lib/billing/saspay';
 import { pickCurrency, requestCountry } from '@/lib/billing/currency';
 import { priceFor } from '@/lib/billing/prices';
 import { getSiteUrl } from '@/lib/auth/profile';
@@ -11,7 +12,8 @@ import { getSiteUrl } from '@/lib/auth/profile';
 /**
  * POST /api/billing/subscribe  { planId, billingCycle, currency }
  * Start buying (or renewing) a paid plan.
- * - Paystack configured: returns the Paystack checkout page to send the user to.
+ * - SasPay configured (primary): returns the SasPay hosted checkout (mobile money, card).
+ * - Otherwise Paystack configured: returns the Paystack checkout page.
  * - Not configured, running `npm run dev`: upgrades directly so paid features can be tested.
  * - Not configured, live site: refuses, so nobody gets a paid plan for free.
  */
@@ -63,7 +65,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!isPaymentsConfigured() && process.env.NODE_ENV === 'production') {
+    const gatewayReady = isSaspayConfigured() || isPaymentsConfigured();
+    if (!gatewayReady && process.env.NODE_ENV === 'production') {
       return NextResponse.json(
         { success: false, error: 'Payments are not available yet. Please try again later.' },
         { status: 503 }
@@ -71,7 +74,7 @@ export async function POST(request: NextRequest) {
     }
 
     // ── Local development only: upgrade without a payment gateway ──
-    if (!isPaymentsConfigured()) {
+    if (!gatewayReady) {
       console.log(`[billing] Dev-mode upgrade (no payment) for ${auth.email} → ${plan.name}`);
       const updated = await upgradeSubscription(auth.userId, planId, billingCycle);
       return NextResponse.json({
@@ -86,6 +89,42 @@ export async function POST(request: NextRequest) {
           current_period_end: updated.current_period_end,
         },
       });
+    }
+
+    // ── SasPay hosted checkout ──
+    if (isSaspayConfigured()) {
+      const user = await db.user.findUnique({ where: { id: auth.userId }, select: { first_name: true, last_name: true } });
+      const name = [user?.first_name, user?.last_name].filter(Boolean).join(' ') || auth.email;
+      // Our own id goes in the return URL; the billing page sends it to /api/payments/verify
+      const paymentId = `sp_${Date.now()}_${randomBytes(6).toString('hex')}`;
+      const session = await createCheckoutSession({
+        amount,
+        currency,
+        description: `Hassify ${plan.display_name} (${billingCycle === 'yearly' ? 'yearly' : 'monthly'})`,
+        customerEmail: auth.email,
+        customerName: name,
+        returnUrl: `${getSiteUrl(request)}/billing?reference=${paymentId}`,
+        metadata: { payment_id: paymentId, user_id: auth.userId, plan_id: planId, billing_cycle: billingCycle },
+        // An unpaid checkout ends after an hour, so the pending record is closed too
+        expiresAt: new Date(Date.now() + 60 * 60 * 1000),
+      });
+      if (!session.ok || !session.data?.id || !session.data.checkout_url) {
+        return NextResponse.json({ success: false, error: 'Failed to create payment', currency }, { status: 502 });
+      }
+      await db.payment.create({
+        data: {
+          id: paymentId,
+          user_id: auth.userId,
+          provider: 'saspay',
+          provider_transaction_id: session.data.id,
+          plan_id: planId,
+          billing_cycle: billingCycle,
+          amount,
+          currency,
+          status: 'pending',
+        },
+      });
+      return NextResponse.json({ success: true, payment_link: session.data.checkout_url, reference: paymentId });
     }
 
     // ── Paystack checkout ──
