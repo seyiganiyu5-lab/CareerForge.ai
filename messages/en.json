@@ -239,7 +239,7 @@
       },
       "q6": {
         "question": "Can I cancel my subscription anytime?",
-        "answer": "Yes, you can cancel your subscription at any time with no questions asked. Your account will remain active until the end of your current billing period, and you can continue using the free plan afterwards."
+        "answer": "Yes. Hassify never charges you automatically: each payment covers a week, a month or a year, and you choose whether to pay again. You can also stop your plan early from the Billing page. Either way, Pro stays active until the end of the time you paid for, then your account goes back to the Free plan and your documents stay saved. Time already paid for is not refunded."
       }
     }
   },
@@ -1016,7 +1016,7 @@
     },
     "termsOfService": {
       "title": "Terms of Service",
-      "lastUpdated": "Last updated: June 15, 2025",
+      "lastUpdated": "Last updated: December 5, 2026",
       "intro": "These Terms of Service (\"Terms\") govern your access to and use of Hassify (\"Service\"), operated by Hassify (\"we\", \"us\", or \"our\"). By accessing or using our Service, you agree to be bound by these Terms. If you do not agree to these Terms, please do not use our Service.",
       "sections": {
         "acceptance": {
@@ -1041,11 +1041,11 @@
         },
         "subscriptions": {
           "title": "6. Subscriptions and Payments",
-          "content": "Certain features require a paid subscription. By subscribing, you agree to: (a) pay all applicable fees as described on our pricing page; (b) provide accurate payment information; (c) authorize us to charge your payment method for the selected subscription period. Subscriptions automatically renew at the end of each billing period unless cancelled before the renewal date. We offer both monthly and yearly billing options. Yearly subscriptions are billed at a discounted rate and are non-refundable except as required by applicable law."
+          "content": "Certain features require a paid plan. By paying, you agree to: (a) pay the price shown on our pricing page, which includes payment fees; (b) provide accurate payment information. Each payment buys a fixed period of access: a 7-day week pass, a month or a year. Plans never renew or charge you automatically; to keep your access after the period ends, you pay again. Paying again before the period ends adds the new period on top, so no paid time is lost."
         },
         "cancellation": {
           "title": "7. Cancellation and Refunds",
-          "content": "You may cancel your subscription at any time through your account settings or by contacting our support team. Upon cancellation, your subscription will remain active until the end of the current billing period. We do not provide refunds for partial billing periods, except as required by applicable law or as described in our refund policy. Free-tier features will remain available after cancellation."
+          "content": "You may stop your plan at any time from the Billing page or by contacting our support team. Your paid access stays active until the end of the period you paid for, then your account returns to the Free plan; your documents are kept. Payments are not refunded, in full or in part, including for unused time, except where the law requires it or where a payment was taken in error (for example, a duplicate payment). To ask about a payment, contact our support team."
         },
         "disclaimer": {
           "title": "8. Disclaimer of Warranties",
