@@ -81,6 +81,9 @@ export function createCheckoutSession(input: {
   customerName: string;
   returnUrl: string;
   metadata: Record<string, string>;
+  // DEDUCTED: the price already includes the fee (plans, see withFees).
+  // ADD_ON: SasPay adds its fee on top for the payer (organisation invoices).
+  feeChargeMode: 'DEDUCTED' | 'ADD_ON';
 }) {
   return saspay<CheckoutSession>('/checkout-sessions/', {
     method: 'POST',
@@ -92,6 +95,7 @@ export function createCheckoutSession(input: {
       customer_name: input.customerName,
       return_url: input.returnUrl,
       metadata: input.metadata,
+      fee_charge_mode: input.feeChargeMode,
       // No expires_at: it would come from this server's clock, and a clock
       // that is off makes SasPay see the session as already expired
     }),
