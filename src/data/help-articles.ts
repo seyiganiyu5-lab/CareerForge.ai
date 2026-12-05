@@ -1248,19 +1248,19 @@ export const helpArticles: HelpArticle[] = [
       title: 'Cancel your subscription',
       description: 'How to cancel your Premium plan and what happens to your data and access.',
       readingTime: '2 min read',
-      lastUpdated: '2025-01-15',
+      lastUpdated: '2026-12-05',
       content: {
         intro: 'We understand that circumstances change, and you may need to cancel your Premium subscription. This guide explains the cancellation process and what to expect after cancellation.',
         sections: [
           {
             id: 'cancellation-steps',
             heading: 'How to Cancel',
-            body: 'Go to "Account Settings" and click on the "Billing" tab. Under "Subscription Management," click "Cancel Subscription." You will be asked to provide a reason for cancellation — this feedback helps us improve. Confirm the cancellation, and you will receive an email confirmation. Your Premium access continues until the end of the current billing period. No partial refunds are issued for remaining days.',
+            body: 'You do not have to cancel: Hassify never charges you automatically. Each payment covers a week, a month or a year, and your plan simply ends when that time is up unless you pay again. To stop early, open the Billing page, click "Change plan" and confirm. Your Pro access continues until the end of the time you paid for. Time already paid for is not refunded.',
           },
           {
             id: 'after-cancellation',
             heading: 'What Happens After Cancellation',
-            body: 'When your Premium period ends, your account reverts to the Free plan. All resumes and cover letters you created remain accessible, but you will not be able to create new documents beyond the Free plan limits. Premium-only templates will show a lock icon, and exported PDFs will include a small watermark. You can reactivate your Premium subscription at any time to regain full access.',
+            body: 'When your paid time ends, your account goes back to the Free plan. All resumes and cover letters you created stay saved, but Free limits apply again (1 resume, 1 cover letter, 1 download) and Pro-only templates show a lock icon. You can buy Pro again at any time, from $1 for a week.',
           },
         ],
         conclusion: 'If you are canceling due to a technical issue or unsatisfactory experience, please contact our support team first. We are committed to resolving any problems and would appreciate the opportunity to keep you as a satisfied customer.',
@@ -1270,19 +1270,19 @@ export const helpArticles: HelpArticle[] = [
       title: 'Annuler votre abonnement',
       description: 'Comment annuler votre plan Premium et ce qui arrive à vos données et votre accès.',
       readingTime: '2 min de lecture',
-      lastUpdated: '2025-01-15',
+      lastUpdated: '2026-12-05',
       content: {
         intro: "Nous comprenons que les circonstances changent et que vous devrez peut-être annuler votre abonnement Premium. Ce guide explique le processus d'annulation et à quoi vous attendre après l'annulation.",
         sections: [
           {
             id: 'cancellation-steps',
             heading: 'Comment Annuler',
-            body: "Accédez aux « Paramètres du Compte » et cliquez sur l'onglet « Facturation ». Sous « Gestion de l'Abonnement », cliquez sur « Annuler l'Abonnement ». Vous devrez fournir une raison d'annulation — ce retour nous aide à nous améliorer. Confirmez l'annulation et vous recevrez une confirmation par e-mail. Votre accès Premium continue jusqu'à la fin de la période de facturation en cours.",
+            body: "Vous n'avez pas besoin d'annuler : Hassify ne vous débite jamais automatiquement. Chaque paiement couvre une semaine, un mois ou un an, et votre offre se termine simplement à la fin de cette période si vous ne payez pas à nouveau. Pour arrêter plus tôt, ouvrez la page Facturation, cliquez sur « Changer d'offre » et confirmez. Votre accès Pro continue jusqu'à la fin de la période payée. La période déjà payée n'est pas remboursée.",
           },
           {
             id: 'after-cancellation',
             heading: 'Ce Qui Arrive Après l\'Annulation',
-            body: "Lorsque votre période Premium se termine, votre compte revient au plan Gratuit. Tous les CV et lettres de motivation que vous avez créés restent accessibles, mais vous ne pourrez pas créer de nouveaux documents au-delà des limites du plan Gratuit. Les modèles réservés au Premium afficheront une icône de verrouillage. Vous pouvez réactiver votre abonnement Premium à tout moment pour retrouver un accès complet.",
+            body: "À la fin de votre période payée, votre compte repasse à l'offre Gratuite. Tous vos CV et lettres de motivation restent enregistrés, mais les limites Gratuites s'appliquent à nouveau (1 CV, 1 lettre de motivation, 1 téléchargement) et les modèles réservés à Pro affichent un cadenas. Vous pouvez reprendre Pro à tout moment, à partir de 1 $ la semaine.",
           },
         ],
         conclusion: "Si vous annulez en raison d'un problème technique ou d'une expérience insatisfaisante, veuillez d'abord contacter notre équipe de support. Nous nous engageons à résoudre tout problème et apprécierions l'opportunité de vous garder comme client satisfait.",

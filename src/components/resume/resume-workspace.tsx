@@ -2,14 +2,14 @@
 
 import { useState, useEffect, useRef, useCallback, type ElementType } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Pencil, MoreVertical, PencilLine, Copy, Trash2, Loader2, CheckCircle2, AlertCircle, Eye, PenLine, Download, FileDown, User, AlignLeft, Briefcase, GraduationCap, Wrench, FolderGit2, Award, Globe, Trophy, Heart, Users, FileText, LayoutTemplate, Settings2 } from 'lucide-react';
+import { Pencil, MoreVertical, PencilLine, Copy, Trash2, Loader2, CheckCircle2, AlertCircle, Eye, PenLine, Download, FileDown, User, AlignLeft, Briefcase, GraduationCap, Wrench, FolderGit2, Award, Globe, Trophy, Heart, Users, FileText, LayoutTemplate, Settings2, ImageDown } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useIsMobile } from '@/hooks/use-breakpoints';
 import { useResume } from '@/hooks/use-resume';
 import { SECTIONS, type SectionKey, type AutosaveStatus } from '@/types/resume';
 import { type TemplateId } from '@/types/template';
 import { isTemplateFree } from '@/lib/templates/registry';
-import { exportToPDF } from '@/lib/export/pdf';
+import { exportToImage, exportToPDF } from '@/lib/export/pdf';
 import { ResumeSidebar } from './resume-sidebar';
 import { SectionEditor } from './section-editor';
 import { TemplateEngine } from './template-engine';
@@ -132,6 +132,7 @@ interface ResumeHeaderProps {
   onOpenGallery: () => void;
   onOpenCustomization: () => void;
   onDownload?: () => void;
+  onDownloadImage?: () => void;
   downloading?: boolean;
   onDownloadDocx?: () => void;
   downloadingDocx?: boolean;
@@ -141,7 +142,7 @@ interface ResumeHeaderProps {
 
 function ResumeHeader({
   title, templateName, onRename, autosaveStatus, onDuplicate, onDelete,
-  onTogglePreview, onOpenGallery, onOpenCustomization, onDownload, downloading,
+  onTogglePreview, onOpenGallery, onOpenCustomization, onDownload, onDownloadImage, downloading,
   onDownloadDocx, downloadingDocx, isProUser, showPreviewButton,
 }: ResumeHeaderProps) {
   const t = useTranslations('app.resumeEditor');
@@ -300,6 +301,11 @@ function ResumeHeader({
                 {downloading ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
                 {downloading ? t('exporting') : t('downloadPdf')}
               </DropdownMenuItem>
+              {onDownloadImage && (
+                <DropdownMenuItem onClick={onDownloadImage} disabled={downloading}>
+                  <ImageDown className="size-4" /> {t('downloadImage')}
+                </DropdownMenuItem>
+              )}
             </>
           )}
           {onDownloadDocx && (
@@ -622,7 +628,8 @@ export default function ResumeWorkspace() {
     setTemplateId(id);
   };
 
-  const handleDownload = async () => {
+  // format 'image': one JPG picture of the CV (some employers ask for one)
+  const handleDownload = async (format: 'pdf' | 'image') => {
     if (!resumeId) return;
 
     setDownloading(true);
@@ -652,11 +659,12 @@ export default function ResumeWorkspace() {
         return;
       }
 
-      // Generate PDF from hidden render
-      await exportToPDF({
-        element: hiddenRenderRef.current,
-        filename: exportData.filename || 'resume.pdf',
-      });
+      const filename: string = exportData.filename || 'resume.pdf';
+      if (format === 'image') {
+        await exportToImage({ element: hiddenRenderRef.current, filename: filename.replace(/\.pdf$/i, '.jpg') });
+      } else {
+        await exportToPDF({ element: hiddenRenderRef.current, filename });
+      }
     } catch (err) {
       console.error('PDF export failed:', err);
     } finally {
@@ -734,7 +742,7 @@ export default function ResumeWorkspace() {
           onDuplicate={handleDuplicate} onDelete={() => setDeleteDialogOpen(true)}
           onOpenGallery={() => setGalleryOpen(true)}
           onOpenCustomization={() => setCustomizationOpen(true)}
-          onDownload={handleDownload} downloading={downloading}
+          onDownload={() => handleDownload('pdf')} onDownloadImage={() => handleDownload('image')} downloading={downloading}
           onDownloadDocx={handleDownloadDocx} downloadingDocx={downloadingDocx} isProUser={isProUser}
         />
 
@@ -843,7 +851,7 @@ export default function ResumeWorkspace() {
           onTogglePreview={() => setPreviewSheetOpen(true)}
           onOpenGallery={() => setGalleryOpen(true)}
           onOpenCustomization={() => setCustomizationOpen(true)}
-          onDownload={handleDownload} downloading={downloading}
+          onDownload={() => handleDownload('pdf')} onDownloadImage={() => handleDownload('image')} downloading={downloading}
           onDownloadDocx={handleDownloadDocx} downloadingDocx={downloadingDocx} isProUser={isProUser}
           showPreviewButton={isTablet}
         />

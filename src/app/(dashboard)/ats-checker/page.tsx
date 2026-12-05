@@ -6,6 +6,7 @@ import { useTranslations } from '@/i18n/provider';
 import { FileText, Upload, ChevronRight, AlertTriangle, CheckCircle2, XCircle, Lightbulb, Target, TrendingUp, Star, Zap, Loader2, FileSearch, ArrowLeft, Briefcase } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import { ResumeFileButton } from '@/components/resume/resume-file-button';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -324,6 +325,7 @@ export default function AtsCheckerPage() {
                     </div>
                   ) : (
                     <div className="space-y-2">
+                      <ResumeFileButton onText={setResumeText} />
                       <Label className="font-body text-sm">{t('pasteLabel')}</Label>
                       <Textarea
                         value={resumeText}

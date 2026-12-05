@@ -36,14 +36,70 @@ export async function exportToPDF({
   filename = 'resume.pdf',
   onProgress,
 }: ExportPDFOptions): Promise<void> {
-  // ── Handle ESM/CJS interop ──────────────────────────────────────
-  // html2pdf.js is a CJS module; the default export may be nested under .default
-  const mod = html2pdf as unknown as { default?: unknown; [key: string]: unknown };
-  const html2pdfFn: () => Html2PdfWorker =
-    typeof html2pdf === 'function'
-      ? (html2pdf as unknown as typeof html2pdfFn)
-      : ((mod.default ?? html2pdf) as unknown as typeof html2pdfFn);
+  // ── html2pdf options ─────────────────────────────────────────────
+  const opt = {
+    margin: 0,
+    filename,
+    image: { type: 'jpeg', quality: 0.95 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      logging: false,
+      // Ensure the entire element is captured, regardless of height
+      windowWidth: 794,
+    },
+    jsPDF: {
+      unit: 'mm' as const,
+      format: 'a4' as const,
+      orientation: 'portrait' as const,
+    },
+    pagebreak: {
+      mode: ['avoid-all', 'css', 'legacy'],
+      before: '.page-break-before',
+      after: '.page-break-after',
+      avoid: [
+        'tr', 'td', 'li',
+        'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+        'p', 'blockquote',
+      ],
+    },
+  };
 
+  if (onProgress) onProgress(0);
+
+  await withCaptureClone(element, async (clone) => {
+    let runs: TextRun[] = [];
+    let pageWidthPx = 794;
+    await html2pdfFn()
+      .set(opt)
+      .from(clone)
+      // Lay out the page (including page-break spacing) first, so the text
+      // positions measured here match the picture taken afterwards
+      .toContainer()
+      .then(function (this: { prop: { container: HTMLElement } }) {
+        pageWidthPx = this.prop.container.getBoundingClientRect().width;
+        runs = collectTextRuns(this.prop.container);
+      })
+      .toPdf()
+      .get('pdf')
+      .then((pdf: JsPdfLike) => {
+        addInvisibleText(pdf, runs, pageWidthPx);
+        pdf.save(filename);
+      });
+  });
+
+  if (onProgress) onProgress(100);
+}
+
+// html2pdf.js is a CJS module; the default export may be nested under .default
+function html2pdfFn(): Html2PdfWorker {
+  const mod = html2pdf as unknown as { default?: unknown; [key: string]: unknown };
+  const fn = (typeof html2pdf === 'function' ? html2pdf : (mod.default ?? html2pdf)) as unknown as () => Html2PdfWorker;
+  return fn();
+}
+
+/** Copy the resume into the page for capture, run `capture`, then clean up. */
+async function withCaptureClone<T>(element: HTMLElement, capture: (clone: HTMLElement) => Promise<T>): Promise<T> {
   // ── Locate the actual resume content ────────────────────────────
   // element = hidden render container (position: fixed, clip-path)
   // element.firstElementChild = TemplateEngine wrapper (width, minHeight, bg)
@@ -93,63 +149,37 @@ export async function exportToPDF({
     requestAnimationFrame(() => requestAnimationFrame(() => r()))
   );
 
-  // ── html2pdf options ─────────────────────────────────────────────
-  const opt = {
-    margin: 0,
-    filename,
-    image: { type: 'jpeg', quality: 0.95 },
-    html2canvas: {
-      scale: 2,
-      useCORS: true,
-      logging: false,
-      // Ensure the entire element is captured, regardless of height
-      windowWidth: 794,
-    },
-    jsPDF: {
-      unit: 'mm' as const,
-      format: 'a4' as const,
-      orientation: 'portrait' as const,
-    },
-    pagebreak: {
-      mode: ['avoid-all', 'css', 'legacy'],
-      before: '.page-break-before',
-      after: '.page-break-after',
-      avoid: [
-        'tr', 'td', 'li',
-        'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
-        'p', 'blockquote',
-      ],
-    },
-  };
-
-  if (onProgress) onProgress(0);
-
   try {
-    let runs: TextRun[] = [];
-    let pageWidthPx = 794;
-    await html2pdfFn()
-      .set(opt)
-      .from(clone)
-      // Lay out the page (including page-break spacing) first, so the text
-      // positions measured here match the picture taken afterwards
-      .toContainer()
-      .then(function (this: { prop: { container: HTMLElement } }) {
-        pageWidthPx = this.prop.container.getBoundingClientRect().width;
-        runs = collectTextRuns(this.prop.container);
-      })
-      .toPdf()
-      .get('pdf')
-      .then((pdf: JsPdfLike) => {
-        addInvisibleText(pdf, runs, pageWidthPx);
-        pdf.save(filename);
-      });
+    return await capture(clone);
   } finally {
     clone.remove();
     document.body.style.overflow = prevOverflow;
   }
-
-  if (onProgress) onProgress(100);
 }
+
+/**
+ * Export the resume as one JPG picture, for employers who ask for an image of
+ * the CV instead of a PDF. A long resume becomes one tall picture.
+ */
+export async function exportToImage({ element, filename = 'resume.jpg' }: { element: HTMLElement; filename?: string }): Promise<void> {
+  const dataUrl = await withCaptureClone(element, (clone) => {
+    clone.style.minHeight = '1123px'; // at least one A4 page (794 × 1123 px), like the PDF
+    return html2pdfFn()
+      .set({
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true, logging: false, windowWidth: 794, backgroundColor: '#ffffff' },
+      })
+      .from(clone)
+      .outputImg('datauristring');
+  });
+  const link = document.createElement('a');
+  link.href = dataUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
 // ── Searchable text layer ────────────────────────────────────────────
 // html2pdf turns the page into a picture, so on its own the PDF has no text:
 // it can't be selected, searched or read by applicant tracking systems (ATS).
@@ -163,6 +193,7 @@ interface Html2PdfWorker {
   toPdf: () => Html2PdfWorker;
   get: (key: string) => Html2PdfWorker;
   then: (fn: (this: any, value: any) => unknown) => Html2PdfWorker;
+  outputImg: (type: 'datauristring') => Promise<string>;
 }
 
 interface JsPdfLike {

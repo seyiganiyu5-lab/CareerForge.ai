@@ -239,7 +239,7 @@
       },
       "q6": {
         "question": "Puis-je annuler mon abonnement à tout moment ?",
-        "answer": "Oui, vous pouvez annuler votre abonnement à tout moment sans questions. Votre compte restera actif jusqu'à la fin de votre période de facturation en cours, et vous pourrez continuer à utiliser le forfait gratuit par la suite."
+        "answer": "Oui. Hassify ne vous débite jamais automatiquement : chaque paiement couvre une semaine, un mois ou un an, et vous choisissez de payer à nouveau ou non. Vous pouvez aussi arrêter votre offre depuis la page Facturation. Dans tous les cas, Pro reste actif jusqu'à la fin de la période payée, puis votre compte repasse à l'offre Gratuite et vos documents restent enregistrés. La période déjà payée n'est pas remboursée."
       }
     }
   },
@@ -1016,7 +1016,7 @@
     },
     "termsOfService": {
       "title": "Conditions d'Utilisation",
-      "lastUpdated": "Dernière mise à jour : 15 juin 2025",
+      "lastUpdated": "Dernière mise à jour : 5 décembre 2026",
       "intro": "Ces Conditions d'Utilisation (« Conditions ») régissent votre accès à et votre utilisation de Hassify (« Service »), exploité par Hassify (« nous », « notre » ou « nos »). En accédant au Service ou en l'utilisant, vous acceptez d'être lié par ces Conditions. Si vous n'acceptez pas ces Conditions, veuillez ne pas utiliser notre Service.",
       "sections": {
         "acceptance": {
@@ -1041,11 +1041,11 @@
         },
         "subscriptions": {
           "title": "6. Abonnements et Paiements",
-          "content": "Certaines fonctionnalités nécessitent un abonnement payant. En vous abonnant, vous acceptez de : (a) payer tous les frais applicables comme décrit sur notre page de tarifs ; (b) fournir des informations de paiement exactes ; (c) nous autoriser à débiter votre moyen de paiement pour la période d'abonnement sélectionnée. Les abonnements se renouvellent automatiquement à la fin de chaque période de facturation sauf annulation avant la date de renouvellement. Nous proposons des options de facturation mensuelles et annuelles. Les abonnements annuels sont facturés à un taux réduit et ne sont pas remboursables sauf si la loi applicable l'exige."
+          "content": "Certaines fonctionnalités nécessitent une offre payante. En payant, vous acceptez de : (a) payer le prix affiché sur notre page de tarifs, frais de paiement inclus ; (b) fournir des informations de paiement exactes. Chaque paiement donne accès pour une durée fixe : un pass de 7 jours, un mois ou un an. Les offres ne se renouvellent jamais et ne vous débitent jamais automatiquement ; pour garder l'accès après la fin de la période, vous payez à nouveau. Payer avant la fin de la période ajoute la nouvelle durée à la suite, sans perte de temps payé."
         },
         "cancellation": {
           "title": "7. Annulation et Remboursements",
-          "content": "Vous pouvez annuler votre abonnement à tout moment via les paramètres de votre compte ou en contactant notre équipe de support. Lors de l'annulation, votre abonnement restera actif jusqu'à la fin de la période de facturation en cours. Nous ne fournissons pas de remboursements pour les périodes de facturation partielles, sauf si la loi applicable l'exige ou comme décrit dans notre politique de remboursement. Les fonctionnalités du forfait gratuit resteront disponibles après l'annulation."
+          "content": "Vous pouvez arrêter votre offre à tout moment depuis la page Facturation ou en contactant notre équipe de support. Votre accès payant reste actif jusqu'à la fin de la période payée, puis votre compte repasse à l'offre Gratuite ; vos documents sont conservés. Les paiements ne sont pas remboursés, en tout ou en partie, y compris pour le temps non utilisé, sauf si la loi l'exige ou si un paiement a été pris par erreur (par exemple un double paiement). Pour toute question sur un paiement, contactez notre équipe de support."
         },
         "disclaimer": {
           "title": "8. Exclusion de Garanties",
@@ -1463,6 +1463,20 @@
       "verified": "Vérifié",
       "notVerified": "Non vérifié"
     },
+    "resumeFile": {
+      "upload": "Importer depuis votre ordinateur",
+      "hint": "PDF, Word (.docx) ou .txt, 5 Mo maximum",
+      "reading": "Lecture du fichier…",
+      "loaded": "Texte du CV ajouté. Vérifiez-le, puis lancez l'analyse",
+      "errors": {
+        "too_large": "Ce fichier dépasse 5 Mo. Essayez un fichier plus léger.",
+        "unsupported_type": "Utilisez un fichier PDF, Word (.docx) ou .txt.",
+        "no_text": "Aucun texte trouvé dans ce fichier. C'est peut-être un PDF scanné ou une photo : collez plutôt le texte.",
+        "unreadable": "Impossible de lire ce fichier. Essayez un autre format ou collez le texte.",
+        "rate_limited": "Trop de fichiers à la fois. Patientez une minute et réessayez.",
+        "failed": "Une erreur est survenue. Veuillez réessayer."
+      }
+    },
     "atsChecker": {
       "excellent": "Excellent",
       "good": "Bon",
@@ -1482,9 +1496,9 @@
       "title": "Vérificateur de compatibilité ATS",
       "subtitle": "Analysez votre CV selon les normes ATS et obtenez des conseils concrets pour l'améliorer",
       "selectResume": "Choisissez votre CV",
-      "selectResumeSub": "Choisissez un CV existant ou collez le texte de votre CV ci-dessous",
+      "selectResumeSub": "Choisissez un CV enregistré, importez-en un depuis votre ordinateur ou collez le texte",
       "modeSelect": "Mes CV",
-      "modePaste": "Coller du texte",
+      "modePaste": "Importer ou coller",
       "chooseResume": "Choisir un CV",
       "selectPlaceholder": "Sélectionnez un CV...",
       "noResumesFound": "Aucun CV trouvé",
@@ -1541,9 +1555,9 @@
       "title": "Analyse de CV par IA",
       "subtitle": "Obtenez des conseils immédiats et concrets pour améliorer votre CV et décrocher plus d'entretiens.",
       "selectTitle": "Choisissez le CV à analyser",
-      "selectSub": "Choisissez un CV enregistré ou collez directement le texte de votre CV.",
+      "selectSub": "Choisissez un CV enregistré, importez-en un depuis votre ordinateur ou collez le texte.",
       "tabSelect": "Choisir un CV",
-      "tabPaste": "Coller le texte du CV",
+      "tabPaste": "Importer ou coller",
       "noResumes": "Aucun CV trouvé. Créez-en un d'abord ou collez votre texte.",
       "chooseResume": "Choisir un CV",
       "selectPlaceholder": "Sélectionnez un CV...",
@@ -1874,6 +1888,7 @@
       "customize": "Personnaliser",
       "exporting": "Exportation...",
       "downloadPdf": "Télécharger le PDF",
+      "downloadImage": "Télécharger en image (JPG)",
       "downloadDocx": "Télécharger le DOCX",
       "resumeActions": "Actions du CV",
       "rename": "Renommer",
