@@ -378,7 +378,8 @@ model OrganizationInvoice {
   note              String    @default("")
   token             String    @unique
   status            String    @default("open") // open, paid, cancelled
-  reference         String?   @unique // Paystack reference once paid
+  reference         String?   @unique // payment reference once paid (Paystack reference or SasPay transaction id)
+  saspay_sessions   String[]  @default([]) // SasPay checkouts started for this invoice
   payer_email       String?
   payment_method    String?
   paid_at           DateTime?

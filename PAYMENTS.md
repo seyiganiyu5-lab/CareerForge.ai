@@ -2,8 +2,8 @@
 
 Hassify takes payments with **SasPay** (main gateway: Orange Money, MTN MoMo,
 Wave, Moov Money and cards, on a SasPay-hosted page). If `SASPAY_API_KEY` is
-empty it falls back to Paystack (below), which also still handles organisation
-invoices.
+empty it falls back to Paystack (below). Organisation invoices (the `/pay/...`
+links) use SasPay too, with the same webhook.
 
 ## SasPay
 

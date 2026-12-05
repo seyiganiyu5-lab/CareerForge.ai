@@ -20,7 +20,7 @@ const DAY = 86_400_000;
 export const newInvoiceToken = () => randomBytes(24).toString('base64url');
 export const invoicePath = (token: string) => `/pay/${token}`;
 
-/** Paystack metadata marking a payment as an organisation invoice */
+/** Payment metadata marking a payment as an organisation invoice */
 export const INVOICE_KIND = 'org_invoice';
 
 export function isInvoicePayment(tx: PaystackTransaction) {
@@ -60,23 +60,36 @@ export type ApplyInvoiceResult =
   | { ok: true; alreadyProcessed: boolean; invoiceId: string }
   | { ok: false; reason: string };
 
-/**
- * Apply a successful Paystack payment to its invoice: set the seats and move
- * the end date forward by the months bought (from today, or from the current
- * end date when it's still in the future). Safe to call more than once for
- * the same payment (return page + webhook).
- */
+/** A successful Paystack payment for an invoice */
 export async function applyInvoicePayment(tx: PaystackTransaction): Promise<ApplyInvoiceResult> {
   if (tx.status !== 'success') return { ok: false, reason: 'Payment not successful' };
   const invoiceId = isInvoicePayment(tx);
   if (!invoiceId) return { ok: false, reason: 'Not an organisation payment' };
+  return applyInvoicePaid(invoiceId, {
+    reference: tx.reference,
+    amount: tx.amount,
+    currency: tx.currency,
+    paidAt: new Date(tx.paid_at || tx.created_at || Date.now()),
+    method: tx.channel || 'card',
+  });
+}
 
+/**
+ * Apply a verified, successful payment to its invoice (any provider): set the
+ * seats and move the end date forward by the months bought (from today, or
+ * from the current end date when it's still in the future). Safe to call more
+ * than once for the same payment (return page + webhook).
+ */
+export async function applyInvoicePaid(
+  invoiceId: string,
+  tx: { reference: string; amount: number; currency: string; paidAt: Date; method: string },
+): Promise<ApplyInvoiceResult> {
   const invoice = await db.organizationInvoice.findUnique({ where: { id: invoiceId } });
   if (!invoice) return { ok: false, reason: 'Invoice not found' };
   if (invoice.reference === tx.reference) return { ok: true, alreadyProcessed: true, invoiceId };
   if (invoice.status !== 'open') {
     // e.g. two people paid the same link: the second payment needs a refund
-    console.error(`[billing] Payment ${tx.reference} received for invoice ${invoice.id}, which is already ${invoice.status}. Refund it in the Paystack dashboard if needed.`);
+    console.error(`[billing] Payment ${tx.reference} received for invoice ${invoice.id}, which is already ${invoice.status}. Refund it in the payment provider's dashboard if needed.`);
     return { ok: false, reason: `Invoice is ${invoice.status}` };
   }
   if (tx.currency !== invoice.currency || tx.amount < invoice.amount) {
@@ -84,12 +97,12 @@ export async function applyInvoicePayment(tx: PaystackTransaction): Promise<Appl
     return { ok: false, reason: 'Payment amount does not match the invoice' };
   }
 
-  const paidAt = new Date(tx.paid_at || tx.created_at || Date.now());
+  const paidAt = tx.paidAt;
   const result = await db.$transaction(async (trx) => {
     // Only one of the return page and the webhook gets to mark it paid
     const claimed = await trx.organizationInvoice.updateMany({
       where: { id: invoice.id, status: 'open' },
-      data: { status: 'paid', reference: tx.reference, paid_at: paidAt, payment_method: tx.channel || 'card' },
+      data: { status: 'paid', reference: tx.reference, paid_at: paidAt, payment_method: tx.method },
     });
     if (!claimed.count) return null;
 
@@ -115,7 +128,7 @@ export async function applyInvoicePayment(tx: PaystackTransaction): Promise<Appl
     // Someone else's payment got there first
     const now = await db.organizationInvoice.findUnique({ where: { id: invoice.id }, select: { reference: true } });
     if (now?.reference === tx.reference) return { ok: true, alreadyProcessed: true, invoiceId };
-    console.error(`[billing] Payment ${tx.reference} received for invoice ${invoice.id}, which another payment already paid. Refund it in the Paystack dashboard if needed.`);
+    console.error(`[billing] Payment ${tx.reference} received for invoice ${invoice.id}, which another payment already paid. Refund it in the payment provider's dashboard if needed.`);
     return { ok: false, reason: 'Invoice is paid' };
   }
 

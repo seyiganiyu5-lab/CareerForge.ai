@@ -5,6 +5,7 @@ import { db } from '@/lib/db';
 import { getSiteUrl } from '@/lib/auth/profile';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
 import { initializePayment, isPaymentsConfigured } from '@/lib/billing/paystack';
+import { createCheckoutSession, isSaspayConfigured } from '@/lib/billing/saspay';
 import { logoUrl } from '@/lib/enterprise/branding';
 import { INVOICE_KIND, applyInvoicePayment } from '@/lib/enterprise/invoices';
 
@@ -49,7 +50,7 @@ export async function GET(request: NextRequest, { params }: Params) {
 
 const paySchema = z.object({ email: z.email().max(200) });
 
-/** POST /api/pay/:token { email } — start the Paystack payment; returns its checkout page */
+/** POST /api/pay/:token { email } — start the payment (SasPay, or Paystack as fallback); returns its checkout page */
 export async function POST(request: NextRequest, { params }: Params) {
   if (!rateLimit(`pay-start:${getClientIp(request)}`, { maxRequests: 10, windowMs: 60_000 }).success) {
     return NextResponse.json({ success: false, error: 'rate_limited' }, { status: 429 });
@@ -65,7 +66,7 @@ export async function POST(request: NextRequest, { params }: Params) {
   const reference = `org_${invoice.id}_${randomBytes(6).toString('hex')}`;
 
   // ── Local development only: mark it paid without a payment gateway ──
-  if (!isPaymentsConfigured()) {
+  if (!isSaspayConfigured() && !isPaymentsConfigured()) {
     if (process.env.NODE_ENV === 'production') {
       return NextResponse.json({ success: false, error: 'payments_unavailable' }, { status: 503 });
     }
@@ -78,6 +79,29 @@ export async function POST(request: NextRequest, { params }: Params) {
     return NextResponse.json({ success: true, paid: true });
   }
 
+  // ── SasPay hosted checkout ──
+  if (isSaspayConfigured()) {
+    const session = await createCheckoutSession({
+      amount: invoice.amount,
+      currency: invoice.currency,
+      description: `Hassify seats for ${invoice.organization_name}`.slice(0, 200),
+      customerEmail: parsed.data.email,
+      customerName: invoice.organization_name,
+      // The pay page sends this back to /api/pay/:token/verify, which checks with SasPay
+      returnUrl: `${getSiteUrl(request)}/pay/${token}?reference=saspay`,
+      metadata: { kind: INVOICE_KIND, invoice_id: invoice.id },
+    });
+    if (!session.ok || !session.data?.id || !session.data.checkout_url) {
+      return NextResponse.json({ success: false, error: 'payment_failed' }, { status: 502 });
+    }
+    await db.organizationInvoice.update({
+      where: { id: invoice.id },
+      data: { payer_email: parsed.data.email, saspay_sessions: { push: session.data.id } },
+    });
+    return NextResponse.json({ success: true, payment_link: session.data.checkout_url });
+  }
+
+  // ── Paystack checkout ──
   const result = await initializePayment({
     email: parsed.data.email,
     amount: invoice.amount,

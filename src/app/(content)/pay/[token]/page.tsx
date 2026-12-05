@@ -40,7 +40,7 @@ function Pay() {
   const { user } = useAuth();
   const { token } = useParams<{ token: string }>();
   const searchParams = useSearchParams();
-  // Back from Paystack: confirm the payment, then show the result
+  // Back from checkout (SasPay or Paystack): confirm the payment, then show the result
   const reference = searchParams.get('reference') || searchParams.get('trxref');
   const [info, setInfo] = useState<PayInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
