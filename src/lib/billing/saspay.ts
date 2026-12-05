@@ -1,7 +1,8 @@
 import { createHmac, timingSafeEqual } from 'crypto';
-import type { Payment } from '@prisma/client';
+import type { OrganizationInvoice, Payment } from '@prisma/client';
 import { db } from '@/lib/db';
 import { createNotification } from '@/lib/notifications';
+import { applyInvoicePaid } from '@/lib/enterprise/invoices';
 import { grantPaidPeriod } from './grant';
 
 /**
@@ -137,11 +138,45 @@ export type ReconcileResult =
   | { state: 'failed'; reason: string }
   | { state: 'error'; reason: string };
 
+type SessionCheck =
+  | { state: 'paid'; transactionId: string; paidAt: Date }
+  | { state: 'pending'; declinedTransactionId?: string }
+  | { state: 'failed'; reason: string }
+  | { state: 'error'; reason: string };
+
 /**
- * Bring a SasPay payment row up to date with SasPay, and give the plan only
- * when SasPay itself says the checkout is PAID and the transaction verifies as
- * SUCCESS. Used by the return page, the webhook and the billing page; safe to
- * run any number of times, the plan is given once.
+ * Is this checkout really paid? Only when SasPay says the session is PAID and
+ * the transaction itself verifies as SUCCESS. The session amount was fixed by
+ * us; a transaction for less in the same currency is still refused.
+ */
+async function checkSession(sessionId: string, expected: { amount: number; currency: string }): Promise<SessionCheck> {
+  const session = await saspay<CheckoutStatus>(`/checkout-sessions/${encodeURIComponent(sessionId)}/status/`);
+  if (!session.ok) return { state: 'error', reason: 'Could not reach SasPay' };
+  const s = session.data;
+
+  if (s.status === 'EXPIRED' || s.status === 'CANCELLED') return { state: 'failed', reason: s.status.toLowerCase() };
+  if (s.status !== 'PAID' || !s.transaction_id) {
+    // A declined attempt: the hosted page lets the payer try again
+    return { state: 'pending', declinedTransactionId: s.transaction_status === 'FAILED' && s.transaction_id ? s.transaction_id : undefined };
+  }
+
+  const verified = await saspay<VerifiedTransaction>(`/payments/${encodeURIComponent(s.transaction_id)}/verify/`);
+  if (!verified.ok) return { state: 'error', reason: 'Could not verify the payment' };
+  const tx = verified.data;
+  if (tx.status !== 'SUCCESS') return tx.status === 'FAILED' ? { state: 'failed', reason: 'failed' } : { state: 'pending' };
+
+  const paid = fromDecimal(tx.requested_amount);
+  if (tx.currency === expected.currency && (paid === null || paid < expected.amount)) {
+    console.error(`[billing] SasPay session ${sessionId}: paid ${tx.requested_amount} ${tx.currency}, expected ${toDecimal(expected.amount)}`);
+    return { state: 'error', reason: 'Payment amount does not match the price' };
+  }
+  return { state: 'paid', transactionId: s.transaction_id, paidAt: new Date(tx.updated_at || Date.now()) };
+}
+
+/**
+ * Bring a SasPay payment row up to date with SasPay and give the plan once it
+ * is really paid (see checkSession). Used by the return page and the webhook;
+ * safe to run any number of times, the plan is given once.
  */
 export async function reconcileSaspayPayment(payment: Payment): Promise<ReconcileResult> {
   if (payment.provider !== 'saspay' || !payment.provider_transaction_id) {
@@ -150,39 +185,25 @@ export async function reconcileSaspayPayment(payment: Payment): Promise<Reconcil
   if (payment.status === 'successful') return { state: 'paid', alreadyProcessed: true };
   if (payment.status !== 'pending') return { state: 'failed', reason: payment.status };
 
-  const session = await saspay<CheckoutStatus>(`/checkout-sessions/${encodeURIComponent(payment.provider_transaction_id)}/status/`);
-  if (!session.ok) return { state: 'error', reason: 'Could not reach SasPay' };
-  const s = session.data;
-
-  if (s.status === 'EXPIRED' || s.status === 'CANCELLED') {
-    await db.payment.updateMany({ where: { id: payment.id, status: 'pending' }, data: { status: 'failed' } });
-    return { state: 'failed', reason: s.status.toLowerCase() };
+  const check = await checkSession(payment.provider_transaction_id, payment);
+  if (check.state === 'failed') {
+    if (check.reason !== 'failed') {
+      await db.payment.updateMany({ where: { id: payment.id, status: 'pending' }, data: { status: 'failed' } });
+    }
+    return check;
   }
-
-  // A declined attempt: the hosted page lets the customer try again, so the
-  // payment stays pending; tell them once per declined transaction
-  if (s.transaction_status === 'FAILED' && s.transaction_id) {
-    await createNotification(payment.user_id, {
-      type: 'payment_failed',
-      key: `payfail:${s.transaction_id}`,
-      data: {},
-      link: '/billing',
-    }).catch((err) => console.error('Payment failed notification failed:', err));
-  }
-
-  if (s.status !== 'PAID' || !s.transaction_id) return { state: 'pending' };
-
-  // The checkout says paid: confirm the transaction itself before giving anything
-  const verified = await saspay<VerifiedTransaction>(`/payments/${encodeURIComponent(s.transaction_id)}/verify/`);
-  if (!verified.ok) return { state: 'error', reason: 'Could not verify the payment' };
-  const tx = verified.data;
-  if (tx.status !== 'SUCCESS') return tx.status === 'FAILED' ? { state: 'failed', reason: 'failed' } : { state: 'pending' };
-
-  // The session amount was fixed by us; still refuse a transaction for less in the same currency
-  const paid = fromDecimal(tx.requested_amount);
-  if (tx.currency === payment.currency && (paid === null || paid < payment.amount)) {
-    console.error(`[billing] SasPay payment ${payment.id}: paid ${tx.requested_amount} ${tx.currency}, expected ${toDecimal(payment.amount)}`);
-    return { state: 'error', reason: 'Payment amount does not match the plan price' };
+  if (check.state === 'error') return check;
+  if (check.state === 'pending') {
+    if (check.declinedTransactionId) {
+      // Tell them once per declined transaction
+      await createNotification(payment.user_id, {
+        type: 'payment_failed',
+        key: `payfail:${check.declinedTransactionId}`,
+        data: {},
+        link: '/billing',
+      }).catch((err) => console.error('Payment failed notification failed:', err));
+    }
+    return { state: 'pending' };
   }
 
   if (!payment.plan_id) return { state: 'error', reason: 'Payment is missing plan details' };
@@ -194,9 +215,9 @@ export async function reconcileSaspayPayment(payment: Payment): Promise<Reconcil
     where: { id: payment.id, status: 'pending' },
     data: {
       status: 'successful',
-      transaction_reference: s.transaction_id,
+      transaction_reference: check.transactionId,
       payment_method: 'saspay',
-      paid_at: new Date(tx.updated_at || Date.now()),
+      paid_at: check.paidAt,
     },
   });
   if (claimed.count === 0) return { state: 'paid', alreadyProcessed: true };
@@ -221,6 +242,31 @@ export async function reconcileSaspayPayment(payment: Payment): Promise<Reconcil
 }
 
 /**
+ * Check every SasPay checkout started for an open organisation invoice and
+ * apply the first one that is really paid. Safe to run any number of times.
+ */
+export async function reconcileSaspayInvoice(invoice: OrganizationInvoice): Promise<ReconcileResult> {
+  if (invoice.status === 'paid') return { state: 'paid', alreadyProcessed: true };
+  if (invoice.status !== 'open') return { state: 'failed', reason: invoice.status };
+  let sawError: string | null = null;
+  for (const sessionId of invoice.saspay_sessions) {
+    const check = await checkSession(sessionId, invoice);
+    if (check.state === 'error') sawError = check.reason;
+    if (check.state !== 'paid') continue;
+    const result = await applyInvoicePaid(invoice.id, {
+      reference: check.transactionId,
+      amount: invoice.amount,
+      currency: invoice.currency,
+      paidAt: check.paidAt,
+      method: 'saspay',
+    });
+    if (!result.ok) return { state: 'error', reason: result.reason };
+    return { state: 'paid', alreadyProcessed: result.alreadyProcessed };
+  }
+  return sawError ? { state: 'error', reason: sawError } : { state: 'pending' };
+}
+
+/**
  * A webhook says a transaction changed. Its body carries the transaction id,
  * not our checkout session, so re-check the recent pending SasPay payments
  * against SasPay (which links session and transaction).
@@ -242,5 +288,17 @@ export async function reconcileRecentSaspayPayments(transactionId?: string) {
   for (const payment of payments) {
     const result = await reconcileSaspayPayment(payment);
     if (result.state === 'error') console.error(`[billing] SasPay payment ${payment.id} not reconciled: ${result.reason}`);
+  }
+  if (known) return;
+
+  // Organisation invoices with a checkout started recently
+  const invoices = await db.organizationInvoice.findMany({
+    where: { status: 'open', updated_at: { gte: since }, NOT: { saspay_sessions: { isEmpty: true } } },
+    orderBy: { updated_at: 'desc' },
+    take: 20,
+  });
+  for (const invoice of invoices) {
+    const result = await reconcileSaspayInvoice(invoice);
+    if (result.state === 'error') console.error(`[billing] SasPay invoice ${invoice.id} not reconciled: ${result.reason}`);
   }
 }
