@@ -105,8 +105,6 @@ export async function POST(request: NextRequest) {
         customerName: name,
         returnUrl: `${getSiteUrl(request)}/billing?reference=${paymentId}`,
         metadata: { payment_id: paymentId, user_id: auth.userId, plan_id: planId, billing_cycle: billingCycle },
-        // An unpaid checkout ends after an hour, so the pending record is closed too
-        expiresAt: new Date(Date.now() + 60 * 60 * 1000),
       });
       if (!session.ok || !session.data?.id || !session.data.checkout_url) {
         return NextResponse.json({ success: false, error: 'Failed to create payment', currency }, { status: 502 });

@@ -80,7 +80,6 @@ export function createCheckoutSession(input: {
   customerName: string;
   returnUrl: string;
   metadata: Record<string, string>;
-  expiresAt: Date;
 }) {
   return saspay<CheckoutSession>('/checkout-sessions/', {
     method: 'POST',
@@ -92,7 +91,8 @@ export function createCheckoutSession(input: {
       customer_name: input.customerName,
       return_url: input.returnUrl,
       metadata: input.metadata,
-      expires_at: input.expiresAt.toISOString(),
+      // No expires_at: it would come from this server's clock, and a clock
+      // that is off makes SasPay see the session as already expired
     }),
   });
 }
