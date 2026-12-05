@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'crypto';
+import { isBillingCycle } from './prices';
 import type { OrganizationInvoice, Payment } from '@prisma/client';
 import { db } from '@/lib/db';
 import { createNotification } from '@/lib/notifications';
@@ -232,7 +233,7 @@ export async function reconcileSaspayPayment(payment: Payment): Promise<Reconcil
       userId: payment.user_id,
       planId: plan.id,
       planDisplayName: plan.display_name,
-      billingCycle: payment.billing_cycle === 'yearly' ? 'yearly' : 'monthly',
+      billingCycle: isBillingCycle(payment.billing_cycle) ? payment.billing_cycle : 'monthly',
       amount: payment.amount,
       currency: payment.currency,
       notificationKey: `payment:${payment.id}`,

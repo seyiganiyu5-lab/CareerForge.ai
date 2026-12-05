@@ -29,6 +29,7 @@ export async function GET(request: NextRequest) {
           display_name: subscription.plan.display_name,
           price_monthly: priceFor(subscription.plan, currency, 'monthly') ?? 0,
           price_yearly: priceFor(subscription.plan, currency, 'yearly') ?? 0,
+          price_weekly: priceFor(subscription.plan, currency, 'weekly') ?? 0,
           currency,
         },
         status: subscription.status,

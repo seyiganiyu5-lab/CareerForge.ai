@@ -17,11 +17,11 @@ import {
   CardFooter,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { PlanPrice, PlanFeatureList } from '@/components/billing/plan-card-parts';
+import { CycleToggle, PlanPrice, PlanFeatureList, cyclePrice, useCycleLabel } from '@/components/billing/plan-card-parts';
+import { isBillingCycle, type BillingCycle } from '@/lib/billing/prices';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
-import { Switch } from '@/components/ui/switch';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Dialog,
@@ -47,6 +47,7 @@ interface Plan {
   display_name: string;
   price_monthly: number;
   price_yearly: number;
+  price_weekly: number;
   currency: string;
   description: string;
   features: PlanFeature[];
@@ -60,6 +61,7 @@ interface Subscription {
     display_name: string;
     price_monthly: number;
     price_yearly: number;
+    price_weekly: number;
     currency: string;
   };
   status: string;
@@ -223,7 +225,7 @@ export default function BillingPage() {
   const [usage, setUsage] = useState<Record<string, UsageEntry>>({});
   const [rawUsage, setRawUsage] = useState<Record<string, number>>({});
   const [payments, setPayments] = useState<Payment[]>([]);
-  const [isYearly, setIsYearly] = useState(false);
+  const [cycle, setCycle] = useState<BillingCycle>('monthly');
   const [upgrading, setUpgrading] = useState<string | null>(null);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [cancelling, setCancelling] = useState(false);
@@ -240,6 +242,8 @@ export default function BillingPage() {
   const periodEnd = subscription?.current_period_end ? new Date(subscription.current_period_end).getTime() : null;
   const daysLeft = periodEnd ? Math.max(0, Math.ceil((periodEnd - Date.now()) / 86_400_000)) : null;
   const currentPlanPrices = plans.find(p => p.id === subscription?.plan.id);
+  const subCycle: BillingCycle = isBillingCycle(subscription?.billing_cycle) ? subscription.billing_cycle : 'monthly';
+  const cycleLabel = useCycleLabel();
   // Real yearly saving of the Pro plan in the shown currency (not a fixed "20%")
   const proPlan = plans.find(p => p.name === 'pro');
   const yearlySavingPct = proPlan && proPlan.price_monthly > 0 && proPlan.price_yearly > 0
@@ -325,7 +329,7 @@ export default function BillingPage() {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ planId, billingCycle: isYearly ? 'yearly' : 'monthly', currency }),
+        body: JSON.stringify({ planId, billingCycle: cycle, currency }),
       });
       const data = await res.json();
 
@@ -596,7 +600,7 @@ export default function BillingPage() {
                 <div className="rounded-lg border border-border bg-background/50 p-4">
                   <p className="text-xs text-muted-foreground font-body mb-1">{t('billingCycle')}</p>
                   <p className="text-sm font-medium font-heading text-foreground capitalize">
-                    {subscription.billing_cycle === 'yearly' ? t('yearly') : t('monthly')}
+                    {cycleLabel(subCycle)}
                   </p>
                 </div>
                 <div className="rounded-lg border border-border bg-background/50 p-4">
@@ -609,10 +613,7 @@ export default function BillingPage() {
                 <div className="rounded-lg border border-border bg-background/50 p-4">
                   <p className="text-xs text-muted-foreground font-body mb-1">{t('planPrice')}</p>
                   <p className="text-sm font-medium font-heading text-foreground">
-                    {subscription.billing_cycle === 'yearly'
-                      ? `${fmtPrice(currentPlanPrices?.price_yearly ?? 0, currentPlanPrices?.currency ?? currency)}${t('perYear')}`
-                      : `${fmtPrice(currentPlanPrices?.price_monthly ?? 0, currentPlanPrices?.currency ?? currency)}${t('perMonth')}`
-                    }
+                    {currentPlanPrices && `${fmtPrice(cyclePrice(currentPlanPrices, subCycle), currentPlanPrices.currency)}${t(subCycle === 'yearly' ? 'perYear' : subCycle === 'weekly' ? 'perWeek' : 'perMonth')}`}
                   </p>
                 </div>
                 )}
@@ -633,32 +634,8 @@ export default function BillingPage() {
               {t('comparePlansSub')}
             </p>
           </div>
-          {/* Monthly / Yearly toggle */}
-          <div className="flex items-center gap-3">
-            <span
-              className={`text-sm font-medium font-body transition-colors ${
-                !isYearly ? 'text-foreground' : 'text-muted-foreground'
-              }`}
-            >
-              {t('monthly')}
-            </span>
-            <Switch
-              checked={isYearly}
-              onCheckedChange={setIsYearly}
-              aria-label={t('toggleBilling')}
-            />
-            <span
-              className={`text-sm font-medium font-body transition-colors ${
-                isYearly ? 'text-foreground' : 'text-muted-foreground'
-              }`}
-            >
-              {t('yearly')}
-            </span>
-            {yearlySavingPct !== null && yearlySavingPct > 0 && (
-              <Badge className="bg-emerald/10 text-emerald border-emerald/20 text-xs font-body">
-                {t('save20', { pct: yearlySavingPct })}
-              </Badge>
-            )}
+          <div className="flex flex-wrap items-center gap-3">
+            <CycleToggle value={cycle} onChange={setCycle} savingPct={yearlySavingPct} />
             {currencies.length > 1 && (
               <div role="radiogroup" aria-label={t('currency')} className="flex rounded-lg border border-border p-0.5">
                 {currencies.map(c => (
@@ -687,8 +664,6 @@ export default function BillingPage() {
             const isHigher = tier > currentTier;
             const isPro = planName === 'pro';
             const isEnterprise = planName === 'enterprise';
-            const price = isYearly ? plan.price_yearly : plan.price_monthly;
-            const otherPrice = isYearly ? plan.price_monthly : plan.price_yearly;
             const isFreePlan = planName === 'free';
 
             return (
@@ -736,7 +711,7 @@ export default function BillingPage() {
                     {planDesc(plan.name, plan.description)}
                   </p>
 
-                  <PlanPrice plan={plan} isYearly={isYearly} />
+                  <PlanPrice plan={plan} cycle={cycle} />
 
                   <Separator className="my-5" />
 
@@ -752,7 +727,7 @@ export default function BillingPage() {
                       onClick={() => handleUpgrade(plan.id, plan.display_name)}
                       disabled={upgrading !== null}
                     >
-                      {upgrading === plan.id ? <Loader2 className="w-4 h-4 animate-spin" /> : t('renewAddTime', { cycle: isYearly ? t('yearShort') : t('monthShort') })}
+                      {upgrading === plan.id ? <Loader2 className="w-4 h-4 animate-spin" /> : t('renewAddTime', { cycle: t(cycle === 'yearly' ? 'yearShort' : cycle === 'weekly' ? 'weekShort' : 'monthShort') })}
                     </Button>
                   ) : isCurrentPlan ? (
                     <Button

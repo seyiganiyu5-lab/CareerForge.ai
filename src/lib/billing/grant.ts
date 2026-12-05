@@ -1,6 +1,7 @@
 import { db } from '@/lib/db';
 import { upgradeSubscription } from '@/lib/subscription/service';
 import { createNotification } from '@/lib/notifications';
+import type { BillingCycle } from './prices';
 
 /**
  * After a verified payment has been recorded: add the paid period, link the
@@ -13,7 +14,7 @@ export async function grantPaidPeriod(input: {
   userId: string;
   planId: string;
   planDisplayName: string;
-  billingCycle: 'monthly' | 'yearly';
+  billingCycle: BillingCycle;
   amount: number; // subunit (x100)
   currency: string;
   notificationKey: string;

@@ -45,8 +45,9 @@ model Plan {
   display_name  String                        // Free, Pro, Enterprise
   price_monthly Int      @default(0)
   price_yearly  Int      @default(0)
+  price_weekly  Int      @default(0) // 7-day pass
   currency      String   @default("USD")
-  billing_cycle String   @default("monthly")  // monthly, yearly
+  billing_cycle String   @default("monthly")  // weekly, monthly, yearly
   features      String   @default("[]")        // JSON array of feature keys
   description   String   @default("")
   sort_order    Int      @default(0)
@@ -66,6 +67,7 @@ model PlanPrice {
   currency      String                         // NGN, USD, XOF
   price_monthly Int
   price_yearly  Int
+  price_weekly  Int      @default(0)
   created_at    DateTime @default(now())
   updated_at    DateTime @updatedAt
 

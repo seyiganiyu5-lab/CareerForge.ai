@@ -20,6 +20,7 @@ export async function GET(request: NextRequest) {
       display_name: plan.display_name,
       price_monthly: priceFor(plan, currency, 'monthly') ?? 0,
       price_yearly: priceFor(plan, currency, 'yearly') ?? 0,
+      price_weekly: priceFor(plan, currency, 'weekly') ?? 0,
       currency,
       description: plan.description,
       sort_order: plan.sort_order,

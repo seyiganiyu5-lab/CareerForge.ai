@@ -191,7 +191,7 @@
   "pricing": {
     "badge": "Pricing",
     "title": "Start free, upgrade when you need more",
-    "description": "Free covers your first CV and letters. Pro removes the limits and adds the AI review and job tracker.",
+    "description": "Free gets you one CV, one cover letter and one download. Pro removes the limits, from $1 for a week.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "yearlyDiscount": "Save {pct}%",
@@ -223,7 +223,7 @@
       },
       "q2": {
         "question": "Is Hassify free to use?",
-        "answer": "Yes. We offer a generous free plan that includes 1 resume and 3 cover letters with basic templates, limited AI suggestions, and PDF export. Upgrade to Pro for unlimited access to all features."
+        "answer": "Yes. We offer a generous free plan that includes 1 resume, 1 cover letter and 1 PDF download, with basic templates and limited AI suggestions. Pro is unlimited, from $1 for a week pass."
       },
       "q3": {
         "question": "What does ATS-standard mean?",
@@ -1370,6 +1370,10 @@
       "activeUntil": "Active until {date}. No automatic charges: renew any time and the time is added on.",
       "renew": "Renew",
       "renewAddTime": "Renew (+1 {cycle})",
+      "weekPass": "Week pass",
+      "perWeek": "/wk",
+      "weekShort": "week",
+      "weekPassNote": "7 days of Pro. No renewal, pay again when you need it",
       "monthShort": "month",
       "yearShort": "year",
       "endsSoon": "{days, plural, =0 {Your plan ends today} one {Your plan ends in # day} other {Your plan ends in # days}}",

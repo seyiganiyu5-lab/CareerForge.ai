@@ -6,7 +6,7 @@ import { getUserPlan, upgradeSubscription } from '@/lib/subscription/service';
 import { initializePayment, isPaymentsConfigured } from '@/lib/billing/paystack';
 import { createCheckoutSession, isSaspayConfigured } from '@/lib/billing/saspay';
 import { pickCurrency, requestCountry } from '@/lib/billing/currency';
-import { priceFor } from '@/lib/billing/prices';
+import { isBillingCycle, priceFor } from '@/lib/billing/prices';
 import { getSiteUrl } from '@/lib/auth/profile';
 
 /**
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     if (!planId) {
       return NextResponse.json({ success: false, error: 'Plan ID is required' }, { status: 400 });
     }
-    if (billingCycle !== 'monthly' && billingCycle !== 'yearly') {
+    if (!isBillingCycle(billingCycle)) {
       return NextResponse.json({ success: false, error: 'Invalid billing cycle' }, { status: 400 });
     }
 
@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
       const session = await createCheckoutSession({
         amount,
         currency,
-        description: `Hassify ${plan.display_name} (${billingCycle === 'yearly' ? 'yearly' : 'monthly'})`,
+        description: `Hassify ${plan.display_name} (${billingCycle})`,
         customerEmail: auth.email,
         customerName: name,
         returnUrl: `${getSiteUrl(request)}/billing?reference=${paymentId}`,

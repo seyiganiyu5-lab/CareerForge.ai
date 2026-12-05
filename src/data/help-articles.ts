@@ -260,7 +260,7 @@ export const helpArticles: HelpArticle[] = [
           {
             id: 'free-vs-premium',
             heading: 'Free vs. Premium Plans',
-            body: 'The free plan lets you create 1 resume and up to 3 cover letters with basic AI assistance. The Premium plan unlocks unlimited creations, advanced AI features, priority support, and access to all premium templates. You can upgrade at any time from your account settings or the pricing page.',
+            body: 'The free plan lets you create 1 resume and 1 cover letter, and download once, with basic AI assistance. The Premium plan unlocks unlimited creations, advanced AI features, priority support, and access to all premium templates. You can upgrade at any time from your account settings or the pricing page.',
           },
           {
             id: 'next-steps',
@@ -297,7 +297,7 @@ export const helpArticles: HelpArticle[] = [
           {
             id: 'free-vs-premium',
             heading: 'Plans Gratuit et Premium',
-            body: "Le plan gratuit vous permet de créer 1 CV et jusqu'à 3 lettres de motivation avec une assistance IA de base. Le plan Premium débloque les créations illimitées, les fonctionnalités IA avancées, le support prioritaire et l'accès à tous les modèles premium. Vous pouvez passer à la version supérieure à tout moment.",
+            body: "Le plan gratuit vous permet de créer 1 CV et 1 lettre de motivation, et de télécharger une fois, avec une assistance IA de base. Le plan Premium débloque les créations illimitées, les fonctionnalités IA avancées, le support prioritaire et l'accès à tous les modèles premium. Vous pouvez passer à la version supérieure à tout moment.",
           },
           {
             id: 'next-steps',
@@ -1196,12 +1196,12 @@ export const helpArticles: HelpArticle[] = [
           {
             id: 'free-plan',
             heading: 'Free Plan',
-            body: 'The Free plan is perfect for exploring Hassify and creating your first documents. It includes 1 resume creation, 3 cover letter generations, access to 3 basic templates, and basic ATS checking. The free plan does not expire and has no credit card requirement. It is a great way to experience the platform before committing.',
+            body: 'The Free plan is perfect for exploring Hassify and creating your first documents. It includes 1 resume, 1 cover letter, 1 download (PDF or print), access to 3 basic templates, and basic ATS checking. The free plan does not expire and has no credit card requirement. It is a great way to experience the platform before committing.',
           },
           {
             id: 'premium-plan',
             heading: 'Premium Plan',
-            body: 'The Premium plan unlocks the full power of Hassify. It includes unlimited resume creations, unlimited AI cover letter generations, access to all templates including premium designs, unlimited AI reviews and ATS checks, priority customer support, and the ability to export without watermarks. Premium plans are available as monthly or annual subscriptions, with the annual option offering significant savings.',
+            body: 'The Premium plan unlocks the full power of Hassify. It includes unlimited resume creations, unlimited AI cover letter generations, access to all templates including premium designs, unlimited AI reviews and ATS checks, priority customer support, and the ability to export without watermarks. Premium is available as a 7-day week pass, monthly or yearly, with the yearly option offering the biggest savings.',
           },
           {
             id: 'managing-subscription',
@@ -1223,12 +1223,12 @@ export const helpArticles: HelpArticle[] = [
           {
             id: 'free-plan',
             heading: 'Plan Gratuit',
-            body: "Le plan Gratuit est parfait pour explorer Hassify et créer vos premiers documents. Il inclut 1 création de CV, 3 générations de lettres de motivation, l'accès à 3 modèles de base et la vérification ATS de base. Le plan gratuit n'expire pas et ne nécessite pas de carte de crédit.",
+            body: "Le plan Gratuit est parfait pour explorer Hassify et créer vos premiers documents. Il inclut 1 CV, 1 lettre de motivation, 1 téléchargement (PDF ou impression), l'accès à 3 modèles de base et la vérification ATS de base. Le plan gratuit n'expire pas et ne nécessite pas de carte de crédit.",
           },
           {
             id: 'premium-plan',
             heading: 'Plan Premium',
-            body: "Le plan Premium débloque toute la puissance de Hassify. Il inclut des créations de CV illimitées, des générations de lettres de motivation IA illimitées, l'accès à tous les modèles y compris les designs premium, des revues IA et des vérifications ATS illimitées, le support client prioritaire et la possibilité d'exporter sans filigrane. Les plans premium sont disponibles en abonnements mensuels ou annuels.",
+            body: "Le plan Premium débloque toute la puissance de Hassify. Il inclut des créations de CV illimitées, des générations de lettres de motivation IA illimitées, l'accès à tous les modèles y compris les designs premium, des revues IA et des vérifications ATS illimitées, le support client prioritaire et la possibilité d'exporter sans filigrane. Premium est disponible en pass semaine de 7 jours, au mois ou à l'année.",
           },
           {
             id: 'managing-subscription',

@@ -148,9 +148,20 @@ export default function CoverLetterWorkspace() {
     }
   };
 
+  // Counts against the plan's download limit (Free: 1 in total); false when it is used up
+  const allowDownload = useCallback(async () => {
+    const res = await fetch(`/api/cover-letters/${letterId}/export`, { method: 'POST', credentials: 'include' }).catch(() => null);
+    if (res?.ok) return true;
+    const json = await res?.json().catch(() => null);
+    if (json?.error === 'limit_reached' || json?.error === 'upgrade_required') setShowUpgrade(true);
+    else toast.error(t('pdfExportFailed'));
+    return false;
+  }, [letterId, setShowUpgrade, t]);
+
   const handleExportPDF = useCallback(async () => {
     if (!letterId || !previewRef.current) return;
     try {
+      if (!(await allowDownload())) return;
       await exportToPDF({
         element: previewRef.current,
         filename: `cover-letter-${(data.companyName || 'draft').toLowerCase().replace(/\s+/g, '-')}.pdf`,
@@ -159,7 +170,7 @@ export default function CoverLetterWorkspace() {
     } catch {
       toast.error(t('pdfExportFailed'));
     }
-  }, [letterId, data.companyName, t]);
+  }, [letterId, data.companyName, t, allowDownload]);
 
   const handleExportDOCX = useCallback(async () => {
     if (!letterId) return;
@@ -190,12 +201,14 @@ export default function CoverLetterWorkspace() {
     }
   }, [letterId, data.companyName, t, docxLocked, setShowUpgrade]);
 
-  const handlePrint = useCallback(() => {
-    if (!previewRef.current) return;
+  const handlePrint = useCallback(async () => {
+    if (!letterId || !previewRef.current) return;
     const clone = previewRef.current.firstElementChild?.cloneNode(true) as HTMLElement;
     if (!clone) return;
+    // Open the window during the click (popup blockers), then check the limit
     const printWindow = window.open('', '_blank');
     if (!printWindow) return;
+    if (!(await allowDownload())) { printWindow.close(); return; }
     printWindow.document.write(`
       <html><head><title>${t('printWindowTitle')}</title>
       <style>body{margin:0;display:flex;justify-content:center;}</style>
@@ -204,7 +217,7 @@ export default function CoverLetterWorkspace() {
     printWindow.document.body.appendChild(clone);
     printWindow.document.close();
     printWindow.print();
-  }, [t]);
+  }, [t, letterId, allowDownload]);
 
   const handleCopyAll = useCallback(() => {
     const { salutation, opening, body, closing, signOff, fullName } = data;
