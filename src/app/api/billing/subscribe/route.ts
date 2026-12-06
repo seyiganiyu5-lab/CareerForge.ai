@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
       const session = await createCheckoutSession({
         amount,
         currency,
-        description: `Hassify ${plan.display_name} (${billingCycle})`,
+        description: `Hassify CV ${plan.display_name} (${billingCycle})`,
         customerEmail: auth.email,
         customerName: name,
         returnUrl: `${getSiteUrl(request)}/billing?reference=${paymentId}`,

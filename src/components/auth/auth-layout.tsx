@@ -50,7 +50,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             >
             <LogoMark className="w-7 h-7 shrink-0" />
             <span className="font-heading text-lg font-semibold text-foreground">
-              Hassify
+              Hassify CV
             </span>
             </motion.div>
           </div>

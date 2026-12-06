@@ -17,7 +17,7 @@ function Logo() {
     <div className="flex items-center gap-2">
       <LogoMark className="w-7 h-7 shrink-0" />
       <span className="font-heading text-lg font-semibold text-foreground">
-        Hassify
+        Hassify CV
       </span>
     </div>
   );
