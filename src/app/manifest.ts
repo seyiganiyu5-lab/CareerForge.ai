@@ -3,8 +3,8 @@ import type { MetadataRoute } from 'next';
 /** Lets phones add Hassify to the home screen with its icon. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Hassify',
-    short_name: 'Hassify',
+    name: 'Hassify CV',
+    short_name: 'Hassify CV',
     start_url: '/home',
     display: 'standalone',
     background_color: '#F7F4EE',

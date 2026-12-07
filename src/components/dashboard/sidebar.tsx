@@ -169,7 +169,7 @@ export default function Sidebar({ collapsed, onToggle, pathname }: SidebarProps)
           <LogoMark className="w-7 h-7 shrink-0" />
           {!collapsed && (
             <span className="font-heading text-lg font-semibold text-foreground whitespace-nowrap overflow-hidden">
-              Hassify
+              Hassify CV
             </span>
           )}
         </Link>

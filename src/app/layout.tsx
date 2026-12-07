@@ -41,7 +41,7 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Hassify — CVs, cover letters and job tracking",
+  title: "Hassify CV — Build your CV, write cover letters, track applications",
   description: "Create ATS-standard resumes, AI-powered cover letters, analyze job listings, and optimize your entire job application with Hassify.",
   keywords: ["resume builder", "AI resume", "cover letter", "ATS optimization", "ATS standards", "job analysis", "job application", "career platform"],
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
@@ -56,14 +56,14 @@ export const metadata: Metadata = {
   // Picture shown when a link to the site is shared (WhatsApp, LinkedIn, X...)
   openGraph: {
     type: "website",
-    siteName: "Hassify",
-    title: "Hassify — CVs that get read, letters that get replies",
+    siteName: "Hassify CV",
+    title: "Hassify CV — CVs that get read, letters that get replies",
     description: "ATS-ready resumes, AI cover letters and job tracking in one place.",
-    images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "Hassify" }],
+    images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "Hassify CV" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hassify — CVs that get read, letters that get replies",
+    title: "Hassify CV — CVs that get read, letters that get replies",
     images: ["/brand/og-image.png"],
   },
 };

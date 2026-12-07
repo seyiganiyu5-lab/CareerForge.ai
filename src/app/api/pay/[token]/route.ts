@@ -84,7 +84,7 @@ export async function POST(request: NextRequest, { params }: Params) {
     const session = await createCheckoutSession({
       amount: invoice.amount,
       currency: invoice.currency,
-      description: `Hassify seats for ${invoice.organization_name}`.slice(0, 200),
+      description: `Hassify CV seats for ${invoice.organization_name}`.slice(0, 200),
       customerEmail: parsed.data.email,
       customerName: invoice.organization_name,
       // The pay page sends this back to /api/pay/:token/verify, which checks with SasPay
