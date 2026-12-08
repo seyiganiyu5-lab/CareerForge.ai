@@ -7,6 +7,7 @@ import { ArrowRight } from 'lucide-react';
 import { CycleToggle, PlanFeatureList, PlanIcon, PlanPrice, usePlanText, yearlySaving, type PlanCardPlan } from '@/components/billing/plan-card-parts';
 import type { BillingCycle } from '@/lib/billing/prices';
 import Link from 'next/link';
+import { organizationsEnabled } from '@/lib/enterprise/enabled';
 import { Button } from '@/components/ui/button';
 
 const containerVariants = {
@@ -74,9 +75,9 @@ export default function Pricing() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto"
+          className={`grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mx-auto ${organizationsEnabled() ? 'lg:grid-cols-3 max-w-6xl' : 'max-w-4xl'}`}
         >
-          {!plans && !failed && [0, 1, 2].map(i => (
+          {!plans && !failed && (organizationsEnabled() ? [0, 1, 2] : [0, 1]).map(i => (
             <div key={i} className="rounded-2xl border border-border bg-card p-6 md:p-8 space-y-4" aria-hidden="true">
               <div className="h-6 w-24 rounded bg-muted animate-pulse" />
               <div className="h-10 w-40 rounded bg-muted animate-pulse" />
