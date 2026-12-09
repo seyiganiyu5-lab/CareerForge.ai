@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     if (!validateEmail(normalizedEmail)) {
       return fail('Invalid email format', 400);
     }
-    const limited = tooManyAttempts([[`signup:ip:${getClientIp(request)}`, 10]], 60 * 60_000);
+    const limited = await tooManyAttempts([[`signup:ip:${getClientIp(request)}`, 10]], 60 * 60_000);
     if (limited) return limited;
     if (sanitizedFirstName.length < 1 || sanitizedFirstName.length > 50) {
       return fail('First name must be between 1 and 50 characters', 400);

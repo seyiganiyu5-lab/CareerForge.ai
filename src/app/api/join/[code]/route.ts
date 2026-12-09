@@ -8,7 +8,7 @@ type Params = { params: Promise<{ code: string }> };
 
 /** GET /api/join/:code — which organisation a join link is for, and whether this user can join */
 export async function GET(request: Request, { params }: Params) {
-  const limited = rateLimit(`join:${getClientIp(request)}`, { maxRequests: 30, windowMs: 60_000 });
+  const limited = await rateLimit(`join:${getClientIp(request)}`, { maxRequests: 30, windowMs: 60_000 });
   if (!limited.success) return NextResponse.json({ success: false, error: 'rate_limited' }, { status: 429 });
 
   const { code } = await params;
@@ -33,7 +33,7 @@ export async function GET(request: Request, { params }: Params) {
 export async function POST(request: Request, { params }: Params) {
   const user = await getAuthUser();
   if (!user) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
-  const limited = rateLimit(`join-post:${user.userId}`, { maxRequests: 10, windowMs: 60_000 });
+  const limited = await rateLimit(`join-post:${user.userId}`, { maxRequests: 10, windowMs: 60_000 });
   if (!limited.success) return NextResponse.json({ success: false, error: 'rate_limited' }, { status: 429 });
 
   const { code } = await params;

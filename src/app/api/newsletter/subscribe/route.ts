@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
   try {
     // ── Rate Limiting ──────────────────────────────────────────────
     const ip = getClientIp(request);
-    const rateResult = rateLimit(ip, {
+    const rateResult = await rateLimit(`newsletter:${ip}`, {
       maxRequests: 3,
       windowMs: 60 * 1000,
     });

@@ -17,7 +17,7 @@ export async function PUT(request: NextRequest) {
     if (!validateEmail(normalizedEmail)) {
       return NextResponse.json({ success: false, error: 'Invalid email format' }, { status: 400 });
     }
-    const limited = tooManyAttempts([[`verify:email:${normalizedEmail}`, 3], [`verify:ip:${getClientIp(request)}`, 10]]);
+    const limited = await tooManyAttempts([[`verify:email:${normalizedEmail}`, 3], [`verify:ip:${getClientIp(request)}`, 10]]);
     if (limited) return limited;
 
     const supabase = await createClient({ timeoutMs: SUPABASE_SIGN_IN_TIMEOUT_MS });

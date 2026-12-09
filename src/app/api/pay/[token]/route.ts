@@ -24,7 +24,7 @@ function findInvoice(token: string) {
  * organisation's owner or their finance team; no account needed)
  */
 export async function GET(request: NextRequest, { params }: Params) {
-  if (!rateLimit(`pay:${getClientIp(request)}`, { maxRequests: 30, windowMs: 60_000 }).success) {
+  if (!(await rateLimit(`pay:${getClientIp(request)}`, { maxRequests: 30, windowMs: 60_000 })).success) {
     return NextResponse.json({ success: false, error: 'rate_limited' }, { status: 429 });
   }
   const invoice = await findInvoice((await params).token);
@@ -52,7 +52,7 @@ const paySchema = z.object({ email: z.email().max(200) });
 
 /** POST /api/pay/:token { email } — start the payment (SasPay, or Paystack as fallback); returns its checkout page */
 export async function POST(request: NextRequest, { params }: Params) {
-  if (!rateLimit(`pay-start:${getClientIp(request)}`, { maxRequests: 10, windowMs: 60_000 }).success) {
+  if (!(await rateLimit(`pay-start:${getClientIp(request)}`, { maxRequests: 10, windowMs: 60_000 })).success) {
     return NextResponse.json({ success: false, error: 'rate_limited' }, { status: 429 });
   }
   const { token } = await params;

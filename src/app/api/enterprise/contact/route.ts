@@ -15,7 +15,7 @@ import { organizationsEnabled } from '@/lib/enterprise/enabled';
  */
 export async function POST(request: NextRequest) {
   if (!organizationsEnabled()) return NextResponse.json({ success: false, error: 'not_found' }, { status: 404 });
-  const limit = rateLimit(`enterprise:${getClientIp(request)}`, { maxRequests: 3, windowMs: 10 * 60 * 1000 });
+  const limit = await rateLimit(`enterprise:${getClientIp(request)}`, { maxRequests: 3, windowMs: 10 * 60 * 1000 });
   if (!limit.success) {
     return NextResponse.json({ success: false, error: 'rate_limited' }, { status: 429 });
   }

@@ -15,7 +15,7 @@ const MAX_CHARS = 20_000;
 export async function POST(request: NextRequest) {
   const auth = await getAuthUser(request);
   if (!auth) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
-  if (!rateLimit(`resume-file:${auth.userId}`, { maxRequests: 20, windowMs: 60_000 }).success) {
+  if (!(await rateLimit(`resume-file:${auth.userId}`, { maxRequests: 20, windowMs: 60_000 })).success) {
     return NextResponse.json({ success: false, error: 'rate_limited' }, { status: 429 });
   }
 

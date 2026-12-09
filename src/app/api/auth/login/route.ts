@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Slow down password guessing, on one account and from one place
-    const limited = tooManyAttempts([[`login:email:${normalizedEmail}`, 10], [`login:ip:${getClientIp(request)}`, 30]]);
+    const limited = await tooManyAttempts([[`login:email:${normalizedEmail}`, 10], [`login:ip:${getClientIp(request)}`, 30]]);
     if (limited) return limited;
 
     const supabase = await createClient({ timeoutMs: SUPABASE_SIGN_IN_TIMEOUT_MS });

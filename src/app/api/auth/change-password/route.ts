@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
     }
 
-    const limited = tooManyAttempts([[`change-password:${user.id}`, 5]]);
+    const limited = await tooManyAttempts([[`change-password:${user.id}`, 5]]);
     if (limited) return limited;
 
     const hasPassword = user.identities?.some(i => i.provider === 'email') ?? false;
