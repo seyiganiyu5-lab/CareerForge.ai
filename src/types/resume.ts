@@ -12,6 +12,8 @@ export interface PersonalInfo {
   portfolio: string;
   /** Optional photo as a small JPEG data URL (data:image/jpeg;base64,...) */
   photo?: string;
+  /** How the photo is framed on the CV (default round) */
+  photoShape?: 'circle' | 'square';
 }
 
 export interface WorkExperience {

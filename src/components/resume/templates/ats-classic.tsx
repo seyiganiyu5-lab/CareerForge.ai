@@ -120,7 +120,7 @@ export default function AtsClassic({ data, customization }: TemplateComponentPro
   return (
     <div style={s.container}>
       {/* ── Header ───────────────────────────────────────────────── */}
-      <PhotoHeader photo={data.personalInfo.photo} align="left" style={{ marginBottom: sectionGap }}>
+      <PhotoHeader photo={data.personalInfo.photo} shape={data.personalInfo.photoShape} align="left" style={{ marginBottom: sectionGap }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,

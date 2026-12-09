@@ -35,7 +35,7 @@ export default function Contemporary({ data, customization }: TemplateComponentP
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <PhotoHeader photo={data.personalInfo.photo} align="left" style={{ marginBottom: sectionGap }}>
+      <PhotoHeader photo={data.personalInfo.photo} shape={data.personalInfo.photoShape} align="left" style={{ marginBottom: sectionGap }}>
         {/* Name with accent dot */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <h1

@@ -1717,7 +1717,15 @@
       "photoRemove": "Retirer",
       "photoHint": "Ajoutez-en une seulement si le poste ou le pays l'attend. Beaucoup d'employeurs (Royaume-Uni, États-Unis, Canada) préfèrent un CV sans photo.",
       "photoInvalid": "Cette image ne peut pas être utilisée. Choisissez une image JPG, PNG ou WebP.",
-      "photoTooLarge": "Cette image est trop lourde. Choisissez-en une de moins de 10 Mo."
+      "photoTooLarge": "Cette image est trop lourde. Choisissez-en une de moins de 10 Mo.",
+      "photoShape": "Forme",
+      "photoRound": "Ronde",
+      "photoSquare": "Carrée",
+      "photoCropTitle": "Recadrer votre photo",
+      "photoCropHint": "Faites glisser la photo pour placer votre visage dans le cadre, et zoomez avec le curseur.",
+      "photoZoom": "Zoom",
+      "photoUse": "Utiliser la photo",
+      "photoCancel": "Annuler"
     },
     "jobTrackerUi": {
       "companyPlaceholder": "ex. Google",

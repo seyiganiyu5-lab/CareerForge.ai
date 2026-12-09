@@ -35,7 +35,7 @@ export default function Chronological({ data, customization }: TemplateComponent
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <PhotoHeader photo={data.personalInfo.photo} align="center" style={{ marginBottom: sectionGap, textAlign: 'center' }}>
+      <PhotoHeader photo={data.personalInfo.photo} shape={data.personalInfo.photoShape} align="center" style={{ marginBottom: sectionGap, textAlign: 'center' }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,

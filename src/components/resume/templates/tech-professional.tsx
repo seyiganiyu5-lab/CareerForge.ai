@@ -49,7 +49,7 @@ export default function TechProfessional({ data, customization }: TemplateCompon
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <PhotoHeader photo={data.personalInfo.photo} align={align} style={{ marginBottom: `${sectionGap}px` }}>
+      <PhotoHeader photo={data.personalInfo.photo} shape={data.personalInfo.photoShape} align={align} style={{ marginBottom: `${sectionGap}px` }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,
