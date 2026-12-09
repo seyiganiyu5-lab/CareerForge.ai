@@ -95,7 +95,7 @@ export const helpCategories: HelpCategory[] = [
   {
     slug: 'job-tracker',
     icon: 'ListChecks',
-    articleCount: 1,
+    articleCount: 2,
     en: {
       title: 'Job tracker',
       description: 'Keep track of all your job applications and their statuses in one place.',
@@ -1176,6 +1176,96 @@ export const helpArticles: HelpArticle[] = [
           },
         ],
         conclusion: "Le Suivi de Candidatures transforme le chaos d'une recherche d'emploi multi-candidatures en un processus organisé et gérable. En centralisant toutes vos données de candidature, vous pouvez faire des suivis stratégiques et prendre des décisions éclairées sur la concentration de vos efforts.",
+      },
+    },
+  },
+
+  {
+    slug: 'gmail-auto-forwarding',
+    category: 'job-tracker',
+    author: 'Hassify Team',
+    en: {
+      title: 'Update your job tracker automatically from Gmail',
+      description: 'Set up a Gmail filter once, and recruiter emails move your applications to the right stage by themselves.',
+      readingTime: '4 min read',
+      lastUpdated: '2026-12-09',
+      content: {
+        intro: 'Every Hassify CV account has a personal forwarding address. When a job email arrives there (an application confirmation, a test, an interview invite, an offer or a rejection), the AI reads it, finds the matching application and moves it to the right stage. If the job is not in your tracker yet, it is added. You get a notification each time an application is added or moves. Set it up once on a computer, and your tracker keeps itself up to date.',
+        sections: [
+          {
+            id: 'before-you-start',
+            heading: 'Before you start',
+            body: '• Automatic forwarding is part of the Pro plan, like the job tracker.\n• Use Gmail in a browser on a computer. The Gmail phone app cannot create forwarding filters.\n• If the Automatic forwarding tab says forwarding is not switched on yet, use "Paste an email" in the meantime. It does the same thing, one email at a time.',
+          },
+          {
+            id: 'copy-your-address',
+            heading: '1. Copy your personal address',
+            body: 'Open the Job tracker, click "Paste an email", then open the "Automatic forwarding" tab. Copy the address shown under "Your personal address" (it starts with track-).\n\nKeep it private: anyone who knows it can add emails to your tracker. If it ever leaks, click "Create a new address" in the same tab. The old one stops working straight away.',
+          },
+          {
+            id: 'add-forwarding-address',
+            heading: '2. Add it as a forwarding address in Gmail',
+            body: '1. In Gmail, click the gear icon (⚙) at the top right, then "See all settings".\n2. Open the "Forwarding and POP/IMAP" tab.\n3. Click "Add a forwarding address", paste your Hassify address, then click Next → Proceed → OK.\n4. Gmail sends a confirmation email to that address. It appears in your Hassify CV notifications (the bell at the top) with a link and a code.\n5. Open the link from the notification to confirm, or type the code in Gmail\'s Forwarding tab and click Verify.\n\nLeave the option "Disable forwarding" selected. You do not want to forward all your mail, only job emails, which the filter in step 3 takes care of.',
+          },
+          {
+            id: 'create-filter',
+            heading: '3. Create a filter for job emails',
+            body: '1. In the Gmail search bar, click the options icon on the right (the sliders).\n2. In "Has the words", paste:\n{application interview candidature entretien "job offer" "offre d\'emploi" assessment recrutement}\nThe curly brackets mean "any of these words". Add others you see in your own job emails, for example a company\'s recruiting platform name.\n3. Click "Create filter".\n4. Tick "Forward it to" and choose your Hassify address.\n5. Click "Create filter" again.\n\nFrom now on, matching emails go to your tracker automatically. You still receive them in Gmail as usual.',
+          },
+          {
+            id: 'what-happens',
+            heading: 'What happens next',
+            body: 'Each forwarded email is read by the AI. It recognises application confirmations, tests and assessments, interview invites, offers and rejections, and updates the right application. Emails that are not about an application (newsletters, job alerts) are ignored. Each processed email counts as one AI request on your plan.\n\nGmail filters only apply to new emails. For an older email, forward it by hand to your Hassify address, or paste it with "Paste an email".',
+          },
+          {
+            id: 'troubleshooting',
+            heading: 'If nothing happens',
+            body: '• No confirmation in your notifications: check you pasted the full address, and that you are signed in to the same Hassify CV account.\n• Emails are not reaching the tracker: in Gmail\'s Forwarding tab, check the address shows as verified, and open your filter to check "Forward it to" is ticked.\n• A notification says your AI limit is reached: the email was not processed. Paste it later with "Paste an email", or check your plan on the Billing page.\n• The wrong application was updated: open it in the tracker and set the right status yourself.',
+          },
+        ],
+        conclusion: 'Once the filter is in place, you do not need to move cards by hand: confirmations, interviews, offers and rejections land in the right column as they arrive.',
+      },
+    },
+    fr: {
+      title: 'Mettre à jour votre suivi automatiquement depuis Gmail',
+      description: 'Créez un filtre Gmail une seule fois, et les e-mails des recruteurs font avancer vos candidatures toutes seules.',
+      readingTime: '4 min de lecture',
+      lastUpdated: '2026-12-09',
+      content: {
+        intro: "Chaque compte Hassify CV a une adresse de transfert personnelle. Quand un e-mail de recrutement y arrive (confirmation de candidature, test, invitation à un entretien, offre ou refus), l'IA le lit, retrouve la candidature correspondante et la place à la bonne étape. Si le poste n'est pas encore dans votre suivi, il est ajouté. Vous recevez une notification chaque fois qu'une candidature est ajoutée ou change d'étape. Configurez-le une fois sur un ordinateur, et votre suivi se met à jour tout seul.",
+        sections: [
+          {
+            id: 'before-you-start',
+            heading: 'Avant de commencer',
+            body: "• Le transfert automatique fait partie du plan Pro, comme le suivi de candidatures.\n• Utilisez Gmail dans un navigateur sur ordinateur. L'application Gmail sur téléphone ne permet pas de créer des filtres de transfert.\n• Si l'onglet Transfert automatique indique que le transfert n'est pas encore activé, utilisez « Coller un e-mail » en attendant. Le résultat est le même, un e-mail à la fois.",
+          },
+          {
+            id: 'copy-your-address',
+            heading: '1. Copiez votre adresse personnelle',
+            body: "Ouvrez le Suivi de candidatures, cliquez sur « Coller un e-mail », puis ouvrez l'onglet « Transfert automatique ». Copiez l'adresse affichée sous « Votre adresse personnelle » (elle commence par track-).\n\nGardez-la privée : toute personne qui la connaît peut ajouter des e-mails à votre suivi. Si elle est divulguée, cliquez sur « Créer une nouvelle adresse » dans le même onglet. L'ancienne cesse de fonctionner immédiatement.",
+          },
+          {
+            id: 'add-forwarding-address',
+            heading: '2. Ajoutez-la comme adresse de transfert dans Gmail',
+            body: "1. Dans Gmail, cliquez sur la roue dentée (⚙) en haut à droite, puis sur « Voir tous les paramètres ».\n2. Ouvrez l'onglet « Transfert et POP/IMAP ».\n3. Cliquez sur « Ajouter une adresse de transfert », collez votre adresse Hassify, puis Suivant → Continuer → OK.\n4. Gmail envoie un e-mail de confirmation à cette adresse. Il apparaît dans vos notifications Hassify CV (la cloche en haut) avec un lien et un code.\n5. Ouvrez le lien depuis la notification pour confirmer, ou saisissez le code dans l'onglet Transfert de Gmail et cliquez sur Valider.\n\nLaissez l'option « Désactiver le transfert » cochée. Vous ne voulez pas transférer tout votre courrier, seulement les e-mails de recrutement, ce que fait le filtre de l'étape 3.",
+          },
+          {
+            id: 'create-filter',
+            heading: '3. Créez un filtre pour les e-mails de recrutement',
+            body: "1. Dans la barre de recherche de Gmail, cliquez sur l'icône des options à droite (les curseurs).\n2. Dans « Contient les mots », collez :\n{candidature entretien \"offre d'emploi\" recrutement application interview \"job offer\" assessment}\nLes accolades veulent dire « n'importe lequel de ces mots ». Ajoutez-en d'autres que vous voyez dans vos propres e-mails, par exemple le nom de la plateforme de recrutement d'une entreprise.\n3. Cliquez sur « Créer un filtre ».\n4. Cochez « Transférer à » et choisissez votre adresse Hassify.\n5. Cliquez de nouveau sur « Créer un filtre ».\n\nDésormais, les e-mails correspondants arrivent automatiquement dans votre suivi. Vous les recevez toujours dans Gmail comme d'habitude.",
+          },
+          {
+            id: 'what-happens',
+            heading: 'Ce qui se passe ensuite',
+            body: "Chaque e-mail transféré est lu par l'IA. Elle reconnaît les confirmations de candidature, les tests, les invitations à un entretien, les offres et les refus, et met à jour la bonne candidature. Les e-mails qui ne concernent pas une candidature (newsletters, alertes d'offres) sont ignorés. Chaque e-mail traité compte comme une requête IA de votre plan.\n\nLes filtres Gmail ne s'appliquent qu'aux nouveaux e-mails. Pour un e-mail plus ancien, transférez-le à la main vers votre adresse Hassify, ou collez-le avec « Coller un e-mail ».",
+          },
+          {
+            id: 'troubleshooting',
+            heading: 'Si rien ne se passe',
+            body: "• Aucune confirmation dans vos notifications : vérifiez que vous avez collé l'adresse complète et que vous êtes connecté au même compte Hassify CV.\n• Les e-mails n'arrivent pas dans le suivi : dans l'onglet Transfert de Gmail, vérifiez que l'adresse est validée, et ouvrez votre filtre pour vérifier que « Transférer à » est coché.\n• Une notification indique que votre limite IA est atteinte : l'e-mail n'a pas été traité. Collez-le plus tard avec « Coller un e-mail », ou vérifiez votre plan sur la page Facturation.\n• La mauvaise candidature a été modifiée : ouvrez-la dans le suivi et remettez le bon statut vous-même.",
+          },
+        ],
+        conclusion: "Une fois le filtre en place, vous n'avez plus besoin de déplacer les cartes à la main : confirmations, entretiens, offres et refus arrivent dans la bonne colonne au fil de l'eau.",
       },
     },
   },
