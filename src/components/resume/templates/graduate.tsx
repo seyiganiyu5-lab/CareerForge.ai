@@ -13,6 +13,7 @@ import {
   docText,
   levelLabel,
 } from '@/lib/templates/utils';
+import { PhotoHeader } from './photo-header';
 
 export default function Graduate({ data, customization }: TemplateComponentProps) {
   const s = getTemplateStyles(customization);
@@ -33,7 +34,7 @@ export default function Graduate({ data, customization }: TemplateComponentProps
   return (
     <div style={s.container}>
       {/* ── Header (Centered) ──────────────────────────────── */}
-      <div style={{ marginBottom: `${sectionGap}px`, textAlign: 'center' }}>
+      <PhotoHeader photo={data.personalInfo.photo} align="center" style={{ marginBottom: `${sectionGap}px`, textAlign: 'center' }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,
@@ -90,7 +91,7 @@ export default function Graduate({ data, customization }: TemplateComponentProps
             })}
           </p>
         )}
-      </div>
+      </PhotoHeader>
 
       {/* ── Sections ────────────────────────────────────────── */}
       {sections.map((sectionKey) => (

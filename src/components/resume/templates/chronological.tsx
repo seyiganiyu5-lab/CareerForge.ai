@@ -13,6 +13,7 @@ import {
   docText,
   levelLabel,
 } from '@/lib/templates/utils';
+import { PhotoHeader } from './photo-header';
 
 export default function Chronological({ data, customization }: TemplateComponentProps) {
   const s = getTemplateStyles(customization);
@@ -34,7 +35,7 @@ export default function Chronological({ data, customization }: TemplateComponent
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <header style={{ marginBottom: sectionGap, textAlign: 'center' }}>
+      <PhotoHeader photo={data.personalInfo.photo} align="center" style={{ marginBottom: sectionGap, textAlign: 'center' }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,
@@ -76,7 +77,7 @@ export default function Chronological({ data, customization }: TemplateComponent
             {contactItems.join(' | ')}
           </p>
         )}
-      </header>
+      </PhotoHeader>
 
       {/* ── Sections ───────────────────────────────────────── */}
       {visibleSections.map((sectionKey) => (

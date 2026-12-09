@@ -233,7 +233,8 @@ export function AiAssistPanel({
             itemId,
             field,
             customPrompt: customPromptText,
-            resumeContext: resumeData,
+            // Leave out the photo: the AI doesn't use it and it's a large image string
+            resumeContext: { ...resumeData, personalInfo: { ...(resumeData.personalInfo as object), photo: undefined } },
           }),
         });
 

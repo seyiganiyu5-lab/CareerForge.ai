@@ -13,6 +13,7 @@ import {
   docText,
   levelLabel,
 } from '@/lib/templates/utils';
+import { PhotoHeader } from './photo-header';
 
 export default function Contemporary({ data, customization }: TemplateComponentProps) {
   const s = getTemplateStyles(customization);
@@ -34,7 +35,7 @@ export default function Contemporary({ data, customization }: TemplateComponentP
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <header style={{ marginBottom: sectionGap }}>
+      <PhotoHeader photo={data.personalInfo.photo} align="left" style={{ marginBottom: sectionGap }}>
         {/* Name with accent dot */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <h1
@@ -106,7 +107,7 @@ export default function Contemporary({ data, customization }: TemplateComponentP
             ))}
           </div>
         )}
-      </header>
+      </PhotoHeader>
 
       {/* ── Sections ───────────────────────────────────────── */}
       {visibleSections.map((sectionKey) => (

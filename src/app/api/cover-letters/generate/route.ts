@@ -63,6 +63,8 @@ export async function POST(request: NextRequest) {
       if (resume) {
         try {
           const parsed = JSON.parse(resume.data_json);
+          // The photo is a large image string the AI doesn't need
+          if (parsed?.personalInfo) delete parsed.personalInfo.photo;
           resumeContent = JSON.stringify(parsed, null, 2);
         } catch {
           resumeContent = resume.data_json;

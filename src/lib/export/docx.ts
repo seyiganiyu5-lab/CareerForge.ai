@@ -6,8 +6,10 @@ import {
   AlignmentType,
   BorderStyle,
   convertInchesToTwip,
+  ImageRun,
 } from 'docx';
 import type { ResumeData } from '@/types/resume';
+import { resumePhoto } from '@/components/resume/templates/photo-header';
 import { formatDate, formatDateRange, docText, levelLabel, getSectionLabel, type DocLanguage } from '@/lib/templates/utils';
 
 // ─── Helpers ──────────────────────────────────────────────────────
@@ -68,6 +70,21 @@ function buildPersonalInfo(data: ResumeData, lang: DocLanguage): Paragraph[] {
   const T = docText(lang);
   const { personalInfo: p } = data;
   const paras: Paragraph[] = [];
+
+  // Optional photo, centred above the name like the centred templates
+  const photo = resumePhoto(p.photo);
+  if (photo) {
+    const [, mime, b64] = photo.match(/^data:image\/(\w+);base64,(.*)$/) ?? [];
+    if (mime === 'jpeg' || mime === 'png') {
+      paras.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 120 },
+          children: [new ImageRun({ type: mime === 'png' ? 'png' : 'jpg', data: Buffer.from(b64, 'base64'), transformation: { width: 96, height: 96 } })],
+        })
+      );
+    }
+  }
 
   // Name
   paras.push(

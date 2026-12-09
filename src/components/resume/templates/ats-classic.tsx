@@ -12,6 +12,7 @@ import {
   docText,
   levelLabel,
 } from '@/lib/templates/utils';
+import { PhotoHeader } from './photo-header';
 
 // ─── Color Palette ─────────────────────────────────────────────────────
 const COLORS = {
@@ -119,7 +120,7 @@ export default function AtsClassic({ data, customization }: TemplateComponentPro
   return (
     <div style={s.container}>
       {/* ── Header ───────────────────────────────────────────────── */}
-      <div style={{ marginBottom: sectionGap }}>
+      <PhotoHeader photo={data.personalInfo.photo} align="left" style={{ marginBottom: sectionGap }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,
@@ -161,7 +162,7 @@ export default function AtsClassic({ data, customization }: TemplateComponentPro
             {contactItems.join(' | ')}
           </p>
         )}
-      </div>
+      </PhotoHeader>
 
       {/* ── Sections ─────────────────────────────────────────────── */}
       {visibleSections.map((key, idx) => (

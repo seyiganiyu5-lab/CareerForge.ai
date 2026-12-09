@@ -13,6 +13,7 @@ import {
   docText,
   levelLabel,
 } from '@/lib/templates/utils';
+import { PhotoHeader } from './photo-header';
 
 export default function TechProfessional({ data, customization }: TemplateComponentProps) {
   const s = getTemplateStyles(customization);
@@ -48,7 +49,7 @@ export default function TechProfessional({ data, customization }: TemplateCompon
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <div style={{ marginBottom: `${sectionGap}px` }}>
+      <PhotoHeader photo={data.personalInfo.photo} align={align} style={{ marginBottom: `${sectionGap}px` }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,
@@ -123,7 +124,7 @@ export default function TechProfessional({ data, customization }: TemplateCompon
             ))}
           </div>
         )}
-      </div>
+      </PhotoHeader>
 
       {/* ── Sections ────────────────────────────────────────── */}
       {visibleSections.map((sectionKey) => (

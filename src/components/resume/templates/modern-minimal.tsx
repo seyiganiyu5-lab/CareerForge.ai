@@ -13,6 +13,7 @@ import {
   docText,
   levelLabel,
 } from '@/lib/templates/utils';
+import { PhotoHeader } from './photo-header';
 
 export default function ModernMinimal({ data, customization }: TemplateComponentProps) {
   const s = getTemplateStyles(customization);
@@ -40,7 +41,7 @@ export default function ModernMinimal({ data, customization }: TemplateComponent
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <header style={{ marginBottom: sectionGap, textAlign: align }}>
+      <PhotoHeader photo={data.personalInfo.photo} align={align} style={{ marginBottom: sectionGap, textAlign: align }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,
@@ -85,7 +86,7 @@ export default function ModernMinimal({ data, customization }: TemplateComponent
             {contactItems.join(' \u00B7 ')}
           </p>
         )}
-      </header>
+      </PhotoHeader>
 
       {/* ── Sections ───────────────────────────────────────── */}
       {visibleSections.map((sectionKey, idx) => (
