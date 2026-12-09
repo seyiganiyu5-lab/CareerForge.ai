@@ -59,12 +59,12 @@ export const metadata: Metadata = {
     siteName: "Hassify CV",
     title: "Hassify CV — CVs that get read, letters that get replies",
     description: "ATS-ready resumes, AI cover letters and job tracking in one place.",
-    images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "Hassify CV" }],
+    images: [{ url: "/brand/og-image.png?v=2", width: 1200, height: 630, alt: "Hassify CV" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hassify CV — CVs that get read, letters that get replies",
-    images: ["/brand/og-image.png"],
+    images: ["/brand/og-image.png?v=2"],
   },
 };
 
