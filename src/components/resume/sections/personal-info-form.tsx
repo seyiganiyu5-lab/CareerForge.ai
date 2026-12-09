@@ -1,12 +1,14 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { ImagePlus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { PersonalInfo, ResumeData } from '@/types/resume';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { PhotoCropDialog } from './photo-crop-dialog';
 import { useTranslations } from '@/i18n/provider';
 
 interface PersonalInfoFormProps {
@@ -19,6 +21,8 @@ export function PersonalInfoForm({ resumeData, setResumeData }: PersonalInfoForm
   const t = useTranslations('app.resumeForms');
 
   const photoInput = useRef<HTMLInputElement>(null);
+  const [cropSrc, setCropSrc] = useState<string | null>(null);
+  const shape = personalInfo.photoShape ?? 'circle';
 
   const update = (field: keyof PersonalInfo, value: string | undefined) => {
     setResumeData((prev) => ({
@@ -27,15 +31,18 @@ export function PersonalInfoForm({ resumeData, setResumeData }: PersonalInfoForm
     }));
   };
 
-  const pickPhoto = async (file: File) => {
+  const pickPhoto = (file: File) => {
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast.error(t('photoInvalid')); return; }
     if (file.size > 10 * 1024 * 1024) { toast.error(t('photoTooLarge')); return; }
-    const photo = await squarePhoto(file).catch(() => null);
-    if (photo) update('photo', photo);
-    else toast.error(t('photoInvalid'));
+    setCropSrc(URL.createObjectURL(file)); // opens the trimming window
   };
 
-  const fields: { key: Exclude<keyof PersonalInfo, 'photo'>; label: string; type?: string; required?: boolean; placeholder: string }[] = [
+  const closeCrop = () => {
+    if (cropSrc) URL.revokeObjectURL(cropSrc);
+    setCropSrc(null);
+  };
+
+  const fields: { key: Exclude<keyof PersonalInfo, 'photo' | 'photoShape'>; label: string; type?: string; required?: boolean; placeholder: string }[] = [
     { key: 'fullName', label: t('fullName'), required: true, placeholder: t('fullNamePlaceholder') },
     { key: 'professionalTitle', label: t('professionalTitle'), placeholder: t('professionalTitlePlaceholder') },
     { key: 'email', label: t('email'), type: 'email', placeholder: 'john@example.com' },
@@ -57,7 +64,7 @@ export function PersonalInfoForm({ resumeData, setResumeData }: PersonalInfoForm
       </p>
 
       <div className="mt-4 flex items-center gap-4">
-        <div className="size-16 shrink-0 overflow-hidden rounded-full border border-border bg-muted">
+        <div className={`size-16 shrink-0 overflow-hidden border border-border bg-muted ${shape === 'circle' ? 'rounded-full' : 'rounded-md'}`}>
           {personalInfo.photo && (
             <img src={personalInfo.photo} alt={t('photo')} className="size-full object-cover" />
           )}
@@ -74,7 +81,7 @@ export function PersonalInfoForm({ resumeData, setResumeData }: PersonalInfoForm
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 e.target.value = '';
-                if (file) void pickPhoto(file);
+                if (file) pickPhoto(file);
               }}
             />
             <Button type="button" variant="outline" size="sm" className="font-body" onClick={() => photoInput.current?.click()}>
@@ -86,8 +93,32 @@ export function PersonalInfoForm({ resumeData, setResumeData }: PersonalInfoForm
               </Button>
             )}
           </div>
+          {personalInfo.photo && (
+            <div className="mt-2 flex items-center gap-2">
+              <span className="font-body text-xs text-muted-foreground">{t('photoShape')}</span>
+              <ToggleGroup
+                type="single"
+                variant="outline"
+                size="sm"
+                value={shape}
+                onValueChange={(v) => { if (v) update('photoShape', v); }}
+                aria-label={t('photoShape')}
+              >
+                <ToggleGroupItem value="circle" className="font-body text-xs px-3">{t('photoRound')}</ToggleGroupItem>
+                <ToggleGroupItem value="square" className="font-body text-xs px-3">{t('photoSquare')}</ToggleGroupItem>
+              </ToggleGroup>
+            </div>
+          )}
         </div>
       </div>
+
+      <PhotoCropDialog
+        key={cropSrc ?? 'closed'} // fresh zoom and position for each picture
+        src={cropSrc}
+        shape={shape}
+        onCancel={closeCrop}
+        onDone={(photo) => { update('photo', photo); closeCrop(); }}
+      />
 
       <div className="mt-4 grid grid-cols-1 gap-4 @md:grid-cols-2">
         {fields.map((field) => (
@@ -109,20 +140,4 @@ export function PersonalInfoForm({ resumeData, setResumeData }: PersonalInfoForm
       </div>
     </div>
   );
-}
-/** Centre-crops the picture to a square and shrinks it to 400px JPEG, so it stays small in the saved CV. */
-async function squarePhoto(file: File): Promise<string> {
-  const bitmap = await createImageBitmap(file);
-  const side = Math.min(bitmap.width, bitmap.height);
-  const size = Math.min(400, side);
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('no canvas');
-  ctx.fillStyle = '#ffffff'; // transparent PNGs get a white background
-  ctx.fillRect(0, 0, size, size);
-  ctx.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, size, size);
-  bitmap.close();
-  return canvas.toDataURL('image/jpeg', 0.85);
 }

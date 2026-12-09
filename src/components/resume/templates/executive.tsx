@@ -87,7 +87,7 @@ export default function Executive({ data, customization }: TemplateComponentProp
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <PhotoHeader photo={data.personalInfo.photo} align="center" style={{ textAlign: 'center' as const, marginBottom: sectionGap }}>
+      <PhotoHeader photo={data.personalInfo.photo} shape={data.personalInfo.photoShape} align="center" style={{ textAlign: 'center' as const, marginBottom: sectionGap }}>
         {/* Thin rule line above name */}
         <div
           style={{

@@ -94,7 +94,7 @@ export default function ProfessionalBlue({ data, customization }: TemplateCompon
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <PhotoHeader photo={data.personalInfo.photo} align={align} style={{ textAlign: align, marginBottom: '4px' }}>
+      <PhotoHeader photo={data.personalInfo.photo} shape={data.personalInfo.photoShape} align={align} style={{ textAlign: align, marginBottom: '4px' }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,

@@ -41,7 +41,7 @@ export default function ModernMinimal({ data, customization }: TemplateComponent
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <PhotoHeader photo={data.personalInfo.photo} align={align} style={{ marginBottom: sectionGap, textAlign: align }}>
+      <PhotoHeader photo={data.personalInfo.photo} shape={data.personalInfo.photoShape} align={align} style={{ marginBottom: sectionGap, textAlign: align }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,

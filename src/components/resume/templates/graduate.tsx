@@ -34,7 +34,7 @@ export default function Graduate({ data, customization }: TemplateComponentProps
   return (
     <div style={s.container}>
       {/* ── Header (Centered) ──────────────────────────────── */}
-      <PhotoHeader photo={data.personalInfo.photo} align="center" style={{ marginBottom: `${sectionGap}px`, textAlign: 'center' }}>
+      <PhotoHeader photo={data.personalInfo.photo} shape={data.personalInfo.photoShape} align="center" style={{ marginBottom: `${sectionGap}px`, textAlign: 'center' }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,

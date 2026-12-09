@@ -7,6 +7,7 @@ export function resumePhoto(photo: string | undefined): string | null {
 
 interface PhotoHeaderProps {
   photo?: string;
+  shape?: 'circle' | 'square';
   /** Where the photo goes: above a centred header, or beside a left/right-aligned one */
   align: 'left' | 'center' | 'right';
   /** Force the photo to the left (e.g. when contact details already sit on the right) */
@@ -21,7 +22,7 @@ interface PhotoHeaderProps {
  * A template's header with an optional photo. Without a photo it renders the
  * header exactly as before, so layouts don't change for people who don't add one.
  */
-export function PhotoHeader({ photo, align, photoSide, style, size = 88, borderColor = '#e5e7eb', children }: PhotoHeaderProps) {
+export function PhotoHeader({ photo, shape = 'circle', align, photoSide, style, size = 88, borderColor = '#e5e7eb', children }: PhotoHeaderProps) {
   const src = resumePhoto(photo);
   if (!src) return <div style={style}>{children}</div>;
 
@@ -34,7 +35,7 @@ export function PhotoHeader({ photo, align, photoSide, style, size = 88, borderC
       style={{
         width: size,
         height: size,
-        borderRadius: '50%',
+        borderRadius: shape === 'square' ? Math.round(size * 0.08) : '50%',
         objectFit: 'cover',
         flexShrink: 0,
         border: `1px solid ${borderColor}`,

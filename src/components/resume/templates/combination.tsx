@@ -83,7 +83,7 @@ export default function Combination({ data, customization }: TemplateComponentPr
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <PhotoHeader photo={data.personalInfo.photo} align={customization.headerAlignment} photoSide="left" style={{ marginBottom: `${sectionGap}px` }}>
+      <PhotoHeader photo={data.personalInfo.photo} shape={data.personalInfo.photoShape} align={customization.headerAlignment} photoSide="left" style={{ marginBottom: `${sectionGap}px` }}>
         {/* Row 1: Name (left) + Contact items (right) */}
         <div
           className="flex justify-between items-baseline"
