@@ -24,7 +24,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import ProgressView from '@/components/enterprise/progress-view';
 import BrandingSettings from '@/components/enterprise/branding-settings';
 import OrgBilling from '@/components/enterprise/org-billing';
-import { organizationsEnabled } from '@/lib/enterprise/enabled';
 
 interface Member {
   id: string;
@@ -148,11 +147,9 @@ export default function OrganizationPage() {
           <Building2 className="w-10 h-10 text-muted-foreground mx-auto" />
           <h2 className="mt-4 font-heading font-semibold text-foreground">{t('notMemberTitle')}</h2>
           <p className="mt-1 text-sm text-muted-foreground font-body">{t('notMemberBody')}</p>
-          {organizationsEnabled() && (
-            <Button asChild variant="outline" className="mt-5 font-body">
-              <Link href="/enterprise">{t('learnEnterprise')} <ArrowRight className="w-4 h-4 ml-1" /></Link>
-            </Button>
-          )}
+          <Button asChild variant="outline" className="mt-5 font-body">
+            <Link href="/enterprise">{t('learnEnterprise')} <ArrowRight className="w-4 h-4 ml-1" /></Link>
+          </Button>
         </div>
       </div>
     );

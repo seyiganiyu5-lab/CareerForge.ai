@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getPlans } from '@/lib/subscription/service';
 import { enabledCurrencies, pickCurrency, requestCountry } from '@/lib/billing/currency';
 import { priceFor } from '@/lib/billing/prices';
-import { organizationsEnabled } from '@/lib/enterprise/enabled';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,8 +13,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: NextRequest) {
   try {
     const currency = pickCurrency(request.nextUrl.searchParams.get('currency'), requestCountry(request.headers));
-    // The Enterprise plan (sold by hand, no price) is hidden with the organisations feature
-    const plans = (await getPlans()).filter(p => organizationsEnabled() || p.name.toLowerCase() !== 'enterprise');
+    const plans = await getPlans();
     const formatted = plans.map(plan => ({
       id: plan.id,
       name: plan.name,

@@ -52,13 +52,12 @@ export default function Footer() {
                   {t('product.templates')}
                 </a>
               </li>
-              {organizationsEnabled() && (
-                <li>
-                  <a href="/enterprise" className="text-sm text-muted-foreground hover:text-foreground transition-colors font-body">
-                    {t('product.enterprise')}
-                  </a>
-                </li>
-              )}
+              <li>
+                <a href="/enterprise" className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground hover:text-foreground transition-colors font-body">
+                  {t('product.enterprise')}
+                  {!organizationsEnabled() && <span className="whitespace-nowrap text-xs border border-border rounded-full px-2 py-0.5">{t('product.comingSoon')}</span>}
+                </a>
+              </li>
             </ul>
           </div>
 

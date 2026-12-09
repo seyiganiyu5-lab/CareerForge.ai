@@ -75,9 +75,9 @@ export default function Pricing() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className={`grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mx-auto ${organizationsEnabled() ? 'lg:grid-cols-3 max-w-6xl' : 'max-w-4xl'}`}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto"
         >
-          {!plans && !failed && (organizationsEnabled() ? [0, 1, 2] : [0, 1]).map(i => (
+          {!plans && !failed && [0, 1, 2].map(i => (
             <div key={i} className="rounded-2xl border border-border bg-card p-6 md:p-8 space-y-4" aria-hidden="true">
               <div className="h-6 w-24 rounded bg-muted animate-pulse" />
               <div className="h-10 w-40 rounded bg-muted animate-pulse" />
@@ -91,6 +91,7 @@ export default function Pricing() {
             const name = plan.name.toLowerCase();
             const isPro = name === 'pro';
             const isEnterprise = plan.price_monthly <= 0 && name !== 'free';
+            const soon = isEnterprise && !organizationsEnabled();
 
             return (
               <motion.div
@@ -111,6 +112,7 @@ export default function Pricing() {
                 <div className="flex items-center gap-2">
                   <PlanIcon name={plan.name} />
                   <h3 className="font-heading font-semibold text-xl text-foreground">{planText.name(plan)}</h3>
+                  {soon && <span className="text-xs text-muted-foreground border border-border rounded-full px-2 py-0.5 font-body">{t('plans.enterprise.comingSoon')}</span>}
                 </div>
                 <p className="text-muted-foreground text-sm mt-1 font-body">{planText.description(plan)}</p>
 
@@ -121,6 +123,11 @@ export default function Pricing() {
                 <PlanFeatureList features={plan.features} />
 
                 <div className="mt-auto pt-6">
+                  {soon ? (
+                    <Button variant="outline" className="w-full font-body rounded-xl" disabled>
+                      {t('plans.enterprise.comingSoon')}
+                    </Button>
+                  ) : (
                   <Button
                     variant={isPro ? 'default' : 'outline'}
                     className={`w-full font-body rounded-xl ${
@@ -135,6 +142,7 @@ export default function Pricing() {
                       {!isEnterprise && <ArrowRight className="w-4 h-4 ml-2" />}
                     </Link>
                   </Button>
+                  )}
                 </div>
               </motion.div>
             );

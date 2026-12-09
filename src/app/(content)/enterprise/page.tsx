@@ -12,6 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ORG_TYPES, TEAM_SIZES } from '@/lib/enterprise/leads';
+import { organizationsEnabled } from '@/lib/enterprise/enabled';
 
 const WHO = [
   { key: 'university', icon: GraduationCap },
@@ -82,20 +83,22 @@ export default function EnterprisePage() {
       <section className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
           <p className="text-sm font-medium text-brand font-body">
-            {t('badge')}
+            {t('badge')}{!organizationsEnabled() && <> · {t('soonBadge')}</>}
           </p>
           <h1 className="font-display text-3xl md:text-5xl text-foreground mt-4 max-w-3xl mx-auto">{t('title')}</h1>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto font-body md:text-lg">{t('subtitle')}</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <Button asChild className="font-body gap-2">
-              <a href="#contact">{t('ctaPrimary')} <ArrowRight className="w-4 h-4" /></a>
-            </Button>
+            {organizationsEnabled() && (
+              <Button asChild className="font-body gap-2">
+                <a href="#contact">{t('ctaPrimary')} <ArrowRight className="w-4 h-4" /></a>
+              </Button>
+            )}
             <Button asChild variant="outline" className="font-body">
               <a href="#included">{t('ctaSecondary')}</a>
             </Button>
           </div>
           <p className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground font-body">
-            <Info className="w-4 h-4 text-muted-foreground shrink-0" strokeWidth={1.5} /> {t('rollout')}
+            <Info className="w-4 h-4 text-muted-foreground shrink-0" strokeWidth={1.5} /> {organizationsEnabled() ? t('rollout') : t('soonRollout')}
           </p>
         </div>
       </section>
@@ -148,10 +151,10 @@ export default function EnterprisePage() {
         {/* Contact form */}
         <section id="contact" className="py-16 border-t border-border/50 scroll-mt-20">
           <div className="max-w-2xl mx-auto">
-            <h2 className="font-display text-2xl md:text-3xl text-foreground text-center">{t('formTitle')}</h2>
-            <p className="mt-2 text-center text-muted-foreground font-body">{t('formSubtitle')}</p>
+            <h2 className="font-display text-2xl md:text-3xl text-foreground text-center">{organizationsEnabled() ? t('formTitle') : t('soonTitle')}</h2>
+            <p className="mt-2 text-center text-muted-foreground font-body">{organizationsEnabled() ? t('formSubtitle') : t('soonBody')}</p>
 
-            {sentTo ? (
+            {!organizationsEnabled() ? null : sentTo ? (
               <div className="mt-8 rounded-xl border border-emerald/30 bg-emerald/5 p-8 text-center" role="status">
                 <CheckCircle2 className="w-10 h-10 text-emerald mx-auto" />
                 <h3 className="mt-4 font-heading text-lg font-semibold text-foreground">{t('successTitle')}</h3>

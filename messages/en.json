@@ -207,7 +207,8 @@
       },
       "enterprise": {
         "name": "Enterprise",
-        "cta": "Contact sales"
+        "cta": "Contact sales",
+        "comingSoon": "Coming soon"
       }
     },
     "unavailable": "Prices couldn't be loaded right now. Please refresh the page."
@@ -257,7 +258,8 @@
       "resumeBuilder": "Resume builder",
       "coverLetterGenerator": "Cover letter generator",
       "templates": "Templates",
-      "enterprise": "Enterprise"
+      "enterprise": "Enterprise",
+      "comingSoon": "Coming soon"
     },
     "company": {
       "title": "Company",
@@ -1382,7 +1384,8 @@
       "currencyUnavailable": "Payments in {currency} aren't available yet. Please choose another currency.",
       "orgProvided": "Provided by {organization}",
       "orgProvidedUntil": "Provided by {organization} until {date}",
-      "viewOrganization": "View organisation"
+      "viewOrganization": "View organisation",
+      "comingSoon": "Coming soon"
     },
     "settings": {
       "title": "Settings",
@@ -2685,6 +2688,10 @@
       "rateLimited": "Too many requests. Please try again in a few minutes.",
       "failed": "Something went wrong. Please try again."
     },
-    "privacyNote": "We only use these details to reply to your request."
+    "privacyNote": "We only use these details to reply to your request.",
+    "soonBadge": "Coming soon",
+    "soonRollout": "Hassify for organisations isn't open yet. We're getting it ready.",
+    "soonTitle": "Coming soon",
+    "soonBody": "We're getting Hassify ready for universities, training centres and companies. Check back soon."
   }
 }

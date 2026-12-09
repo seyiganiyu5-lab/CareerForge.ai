@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { organizationsEnabled } from '@/lib/enterprise/enabled';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import { FadeInUp, ScaleIn, FadeIn, StaggerItem } from '@/lib/motion';
@@ -656,7 +657,7 @@ export default function BillingPage() {
           </div>
         </div>
 
-        <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 ${plans.length > 2 ? 'lg:grid-cols-3' : 'max-w-4xl'}`}>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {plans.map((plan, idx) => {
             const planName = plan.name.toLowerCase() as PlanName;
             const tier = getPlanTier(planName);
@@ -736,6 +737,10 @@ export default function BillingPage() {
                       disabled
                     >
                       {t('currentPlan')}
+                    </Button>
+                  ) : isEnterprise && !organizationsEnabled() ? (
+                    <Button variant="outline" className="w-full rounded-lg font-body" disabled>
+                      {t('comingSoon')}
                     </Button>
                   ) : isEnterprise ? (
                     <Button variant="outline" className="w-full rounded-lg font-body" asChild>
