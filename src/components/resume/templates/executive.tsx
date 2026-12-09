@@ -13,6 +13,7 @@ import {
   docText,
   levelLabel,
 } from '@/lib/templates/utils';
+import { PhotoHeader } from './photo-header';
 
 export default function Executive({ data, customization }: TemplateComponentProps) {
   const s = getTemplateStyles(customization);
@@ -86,7 +87,7 @@ export default function Executive({ data, customization }: TemplateComponentProp
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <div style={{ textAlign: 'center' as const, marginBottom: sectionGap }}>
+      <PhotoHeader photo={data.personalInfo.photo} align="center" style={{ textAlign: 'center' as const, marginBottom: sectionGap }}>
         {/* Thin rule line above name */}
         <div
           style={{
@@ -153,7 +154,7 @@ export default function Executive({ data, customization }: TemplateComponentProp
             {contactItems.join('  |  ')}
           </p>
         )}
-      </div>
+      </PhotoHeader>
 
       {/* ── Sections ───────────────────────────────────────── */}
       {visibleSections.map((key, idx) => (

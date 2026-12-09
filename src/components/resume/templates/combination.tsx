@@ -13,6 +13,7 @@ import {
   levelLabel,
 } from '@/lib/templates/utils';
 import type { SectionKey } from '@/types/resume';
+import { PhotoHeader } from './photo-header';
 
 export default function Combination({ data, customization }: TemplateComponentProps) {
   const s = getTemplateStyles(customization);
@@ -82,7 +83,7 @@ export default function Combination({ data, customization }: TemplateComponentPr
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <div style={{ marginBottom: `${sectionGap}px` }}>
+      <PhotoHeader photo={data.personalInfo.photo} align={customization.headerAlignment} photoSide="left" style={{ marginBottom: `${sectionGap}px` }}>
         {/* Row 1: Name (left) + Contact items (right) */}
         <div
           className="flex justify-between items-baseline"
@@ -136,7 +137,7 @@ export default function Combination({ data, customization }: TemplateComponentPr
             {personalInfo.professionalTitle}
           </p>
         )}
-      </div>
+      </PhotoHeader>
 
       {/* ── Priority Sections (Summary, Skills, Work, Ed) ── */}
       {topSections.map(key => {

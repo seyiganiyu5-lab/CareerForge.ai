@@ -13,6 +13,7 @@ import {
   docText,
   levelLabel,
 } from '@/lib/templates/utils';
+import { PhotoHeader } from './photo-header';
 
 export default function ProfessionalBlue({ data, customization }: TemplateComponentProps) {
   const s = getTemplateStyles(customization);
@@ -93,7 +94,7 @@ export default function ProfessionalBlue({ data, customization }: TemplateCompon
   return (
     <div style={s.container}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <div style={{ textAlign: align, marginBottom: '4px' }}>
+      <PhotoHeader photo={data.personalInfo.photo} align={align} style={{ textAlign: align, marginBottom: '4px' }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,
@@ -165,7 +166,7 @@ export default function ProfessionalBlue({ data, customization }: TemplateCompon
             ))}
           </div>
         )}
-      </div>
+      </PhotoHeader>
 
       {/* Thin accent divider separating header from content */}
       <div

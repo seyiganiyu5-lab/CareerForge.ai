@@ -1710,7 +1710,14 @@
       "noTechnicalSkills": "Aucune compétence technique pour le moment. Saisissez-en une ci-dessus.",
       "noSoftSkills": "Aucun savoir-être pour le moment. Saisissez-en un ci-dessus.",
       "removeSkill": "Retirer {name}",
-      "changeProficiency": "Modifier le niveau"
+      "changeProficiency": "Modifier le niveau",
+      "photo": "Photo (facultative)",
+      "photoAdd": "Ajouter une photo",
+      "photoChange": "Changer la photo",
+      "photoRemove": "Retirer",
+      "photoHint": "Ajoutez-en une seulement si le poste ou le pays l'attend. Beaucoup d'employeurs (Royaume-Uni, États-Unis, Canada) préfèrent un CV sans photo.",
+      "photoInvalid": "Cette image ne peut pas être utilisée. Choisissez une image JPG, PNG ou WebP.",
+      "photoTooLarge": "Cette image est trop lourde. Choisissez-en une de moins de 10 Mo."
     },
     "jobTrackerUi": {
       "companyPlaceholder": "ex. Google",

@@ -10,6 +10,8 @@ export interface PersonalInfo {
   linkedin: string;
   github: string;
   portfolio: string;
+  /** Optional photo as a small JPEG data URL (data:image/jpeg;base64,...) */
+  photo?: string;
 }
 
 export interface WorkExperience {

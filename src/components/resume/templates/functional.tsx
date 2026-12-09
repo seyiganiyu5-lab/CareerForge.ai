@@ -13,6 +13,7 @@ import {
   docText,
   levelLabel,
 } from '@/lib/templates/utils';
+import { PhotoHeader } from './photo-header';
 
 export default function Functional({ data, customization }: TemplateComponentProps) {
   const s = getTemplateStyles(customization);
@@ -83,7 +84,7 @@ export default function Functional({ data, customization }: TemplateComponentPro
   return (
     <div style={s.container}>
       {/* ── Header (Left-aligned) ─────────────────────────── */}
-      <div style={{ marginBottom: sectionGap }}>
+      <PhotoHeader photo={data.personalInfo.photo} align="left" style={{ marginBottom: sectionGap }}>
         <h1
           style={{
             fontFamily: s.heading.fontFamily,
@@ -125,7 +126,7 @@ export default function Functional({ data, customization }: TemplateComponentPro
             {contactItems.join(' | ')}
           </p>
         )}
-      </div>
+      </PhotoHeader>
 
       {/* ── Sections (skills-first ordering) ───────────────── */}
       {orderedSections.map((key, idx) => (
