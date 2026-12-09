@@ -7,12 +7,14 @@ import { adminEmails } from '@/lib/admin';
 import { createNotification } from '@/lib/notifications';
 import { sendEmail } from '@/lib/email';
 import { getRequestLocale } from '@/lib/ai/locale';
+import { organizationsEnabled } from '@/lib/enterprise/enabled';
 
 /**
  * POST /api/enterprise/contact — the Contact Sales form.
  * Saves the request and tells the site admins (ADMIN_EMAILS) in the app.
  */
 export async function POST(request: NextRequest) {
+  if (!organizationsEnabled()) return NextResponse.json({ success: false, error: 'not_found' }, { status: 404 });
   const limit = rateLimit(`enterprise:${getClientIp(request)}`, { maxRequests: 3, windowMs: 10 * 60 * 1000 });
   if (!limit.success) {
     return NextResponse.json({ success: false, error: 'rate_limited' }, { status: 429 });

@@ -207,7 +207,8 @@
       },
       "enterprise": {
         "name": "Entreprise",
-        "cta": "Contacter les ventes"
+        "cta": "Contacter les ventes",
+        "comingSoon": "Bientôt disponible"
       }
     },
     "unavailable": "Les tarifs n'ont pas pu être chargés. Veuillez actualiser la page."
@@ -257,7 +258,8 @@
       "resumeBuilder": "Constructeur de CV",
       "coverLetterGenerator": "Générateur de lettres de motivation",
       "templates": "Modèles",
-      "enterprise": "Entreprise"
+      "enterprise": "Entreprise",
+      "comingSoon": "Bientôt disponible"
     },
     "company": {
       "title": "Entreprise",
@@ -1382,7 +1384,8 @@
       "currencyUnavailable": "Les paiements en {currency} ne sont pas encore disponibles. Veuillez choisir une autre devise.",
       "orgProvided": "Offert par {organization}",
       "orgProvidedUntil": "Offert par {organization} jusqu'au {date}",
-      "viewOrganization": "Voir l'organisation"
+      "viewOrganization": "Voir l'organisation",
+      "comingSoon": "Bientôt disponible"
     },
     "settings": {
       "title": "Paramètres",
@@ -2685,6 +2688,10 @@
       "rateLimited": "Trop de demandes. Réessayez dans quelques minutes.",
       "failed": "Une erreur s'est produite. Veuillez réessayer."
     },
-    "privacyNote": "Nous utilisons ces informations uniquement pour répondre à votre demande."
+    "privacyNote": "Nous utilisons ces informations uniquement pour répondre à votre demande.",
+    "soonBadge": "Bientôt disponible",
+    "soonRollout": "Hassify pour les organisations n'est pas encore ouvert. Nous le préparons.",
+    "soonTitle": "Bientôt disponible",
+    "soonBody": "Nous préparons Hassify pour les universités, les centres de formation et les entreprises. Revenez bientôt."
   }
 }

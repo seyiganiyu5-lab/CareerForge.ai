@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { organizationsEnabled } from '@/lib/enterprise/enabled';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import { FadeInUp, ScaleIn, FadeIn, StaggerItem } from '@/lib/motion';
@@ -736,6 +737,10 @@ export default function BillingPage() {
                       disabled
                     >
                       {t('currentPlan')}
+                    </Button>
+                  ) : isEnterprise && !organizationsEnabled() ? (
+                    <Button variant="outline" className="w-full rounded-lg font-body" disabled>
+                      {t('comingSoon')}
                     </Button>
                   ) : isEnterprise ? (
                     <Button variant="outline" className="w-full rounded-lg font-body" asChild>

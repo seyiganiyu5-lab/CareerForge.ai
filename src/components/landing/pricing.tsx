@@ -7,6 +7,7 @@ import { ArrowRight } from 'lucide-react';
 import { CycleToggle, PlanFeatureList, PlanIcon, PlanPrice, usePlanText, yearlySaving, type PlanCardPlan } from '@/components/billing/plan-card-parts';
 import type { BillingCycle } from '@/lib/billing/prices';
 import Link from 'next/link';
+import { organizationsEnabled } from '@/lib/enterprise/enabled';
 import { Button } from '@/components/ui/button';
 
 const containerVariants = {
@@ -90,6 +91,7 @@ export default function Pricing() {
             const name = plan.name.toLowerCase();
             const isPro = name === 'pro';
             const isEnterprise = plan.price_monthly <= 0 && name !== 'free';
+            const soon = isEnterprise && !organizationsEnabled();
 
             return (
               <motion.div
@@ -110,6 +112,7 @@ export default function Pricing() {
                 <div className="flex items-center gap-2">
                   <PlanIcon name={plan.name} />
                   <h3 className="font-heading font-semibold text-xl text-foreground">{planText.name(plan)}</h3>
+                  {soon && <span className="text-xs text-muted-foreground border border-border rounded-full px-2 py-0.5 font-body">{t('plans.enterprise.comingSoon')}</span>}
                 </div>
                 <p className="text-muted-foreground text-sm mt-1 font-body">{planText.description(plan)}</p>
 
@@ -120,6 +123,11 @@ export default function Pricing() {
                 <PlanFeatureList features={plan.features} />
 
                 <div className="mt-auto pt-6">
+                  {soon ? (
+                    <Button variant="outline" className="w-full font-body rounded-xl" disabled>
+                      {t('plans.enterprise.comingSoon')}
+                    </Button>
+                  ) : (
                   <Button
                     variant={isPro ? 'default' : 'outline'}
                     className={`w-full font-body rounded-xl ${
@@ -134,6 +142,7 @@ export default function Pricing() {
                       {!isEnterprise && <ArrowRight className="w-4 h-4 ml-2" />}
                     </Link>
                   </Button>
+                  )}
                 </div>
               </motion.div>
             );

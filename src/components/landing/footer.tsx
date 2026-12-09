@@ -3,6 +3,7 @@
 import { useTranslations } from '@/i18n/provider';
 import Link from 'next/link';
 import { LogoMark } from '@/components/brand/logo-mark';
+import { organizationsEnabled } from '@/lib/enterprise/enabled';
 
 function Logo() {
   return (
@@ -52,8 +53,9 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="/enterprise" className="text-sm text-muted-foreground hover:text-foreground transition-colors font-body">
+                <a href="/enterprise" className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground hover:text-foreground transition-colors font-body">
                   {t('product.enterprise')}
+                  {!organizationsEnabled() && <span className="whitespace-nowrap text-xs border border-border rounded-full px-2 py-0.5">{t('product.comingSoon')}</span>}
                 </a>
               </li>
             </ul>
@@ -71,7 +73,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="/enterprise#contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors font-body">
+                <a href={organizationsEnabled() ? '/enterprise#contact' : '/help'} className="text-sm text-muted-foreground hover:text-foreground transition-colors font-body">
                   {t('company.contact')}
                 </a>
               </li>
