@@ -44,3 +44,20 @@ export function getPasswordStrengthLabel(score: number): { label: string; color:
   if (score <= 80) return { label: 'strong', color: 'bg-emerald' };
   return { label: 'veryStrong', color: 'bg-emerald-500' };
 }
+
+/**
+ * A path on this site to send someone to after signing in, or null.
+ * Checked by parsing, because browsers drop tabs and newlines and treat "\\"
+ * as "/", so "/\t/evil.com" would otherwise lead to another site.
+ */
+export function safeRedirectPath(next: string | null | undefined): string | null {
+  if (!next || !next.startsWith('/')) return null;
+  const base = 'http://site.invalid';
+  try {
+    const url = new URL(next, base);
+    return url.origin === base ? url.pathname + url.search + url.hash : null;
+  } catch {
+    return null;
+  }
+}
+

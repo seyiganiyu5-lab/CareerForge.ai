@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { SUPABASE_SIGN_IN_TIMEOUT_MS } from '@/lib/supabase/fetch-with-timeout';
 import { getSiteUrl } from '@/lib/auth/profile';
 import { validateEmail } from '@/lib/auth/utils';
+import { getClientIp, tooManyAttempts } from '@/lib/rate-limit';
 
 /**
  * PUT /api/auth/verify-email — resend the confirmation email.
@@ -11,11 +12,13 @@ import { validateEmail } from '@/lib/auth/utils';
 export async function PUT(request: NextRequest) {
   try {
     const { email } = (await request.json()) as { email?: string };
-    const normalizedEmail = email?.trim().toLowerCase() ?? '';
+    const normalizedEmail = (typeof email === 'string' ? email : '').trim().toLowerCase();
 
     if (!validateEmail(normalizedEmail)) {
       return NextResponse.json({ success: false, error: 'Invalid email format' }, { status: 400 });
     }
+    const limited = tooManyAttempts([[`verify:email:${normalizedEmail}`, 3], [`verify:ip:${getClientIp(request)}`, 10]]);
+    if (limited) return limited;
 
     const supabase = await createClient({ timeoutMs: SUPABASE_SIGN_IN_TIMEOUT_MS });
     const { error } = await supabase.auth.resend({

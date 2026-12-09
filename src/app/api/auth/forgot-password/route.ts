@@ -3,13 +3,14 @@ import { createClient } from '@/lib/supabase/server';
 import { SUPABASE_SIGN_IN_TIMEOUT_MS } from '@/lib/supabase/fetch-with-timeout';
 import { getSiteUrl } from '@/lib/auth/profile';
 import { validateEmail } from '@/lib/auth/utils';
+import { getClientIp, tooManyAttempts } from '@/lib/rate-limit';
 import type { PasswordResetResponse } from '@/lib/auth/types';
 
 export async function POST(request: NextRequest) {
   try {
     const { email } = (await request.json()) as { email?: string };
 
-    if (!email) {
+    if (typeof email !== 'string' || !email) {
       return NextResponse.json({ success: false, error: 'Email is required' } satisfies PasswordResetResponse, { status: 400 });
     }
 
@@ -17,6 +18,8 @@ export async function POST(request: NextRequest) {
     if (!validateEmail(normalizedEmail)) {
       return NextResponse.json({ success: false, error: 'Invalid email format' } satisfies PasswordResetResponse, { status: 400 });
     }
+    const limited = tooManyAttempts([[`reset:email:${normalizedEmail}`, 3], [`reset:ip:${getClientIp(request)}`, 10]]);
+    if (limited) return limited;
 
     const supabase = await createClient({ timeoutMs: SUPABASE_SIGN_IN_TIMEOUT_MS });
     const { error } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {

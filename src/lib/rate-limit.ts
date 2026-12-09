@@ -89,3 +89,12 @@ export function getClientIp(request: Request): string {
   if (realIp) return realIp.trim();
   return 'unknown';
 }
+
+/** Repeated tries from one IP or on one account: a 429 Response, else null. */
+export function tooManyAttempts(keys: [key: string, max: number][], windowMs = 15 * 60_000): Response | null {
+  // Check every key so each attempt counts against all of them
+  const blocked = keys.map(([key, max]) => !rateLimit(key, { maxRequests: max, windowMs }).success).some(Boolean);
+  return blocked
+    ? Response.json({ success: false, error: 'Too many attempts. Please wait a few minutes and try again.' }, { status: 429 })
+    : null;
+}

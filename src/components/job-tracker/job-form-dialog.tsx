@@ -110,7 +110,9 @@ export function JobFormDialog({ open, onOpenChange, editingApplication, onSave, 
 
       // Only include optional fields if they have values
       if (form.job_description.trim()) data.job_description = form.job_description.trim();
-      if (form.job_url.trim()) data.job_url = form.job_url.trim();
+      const url = form.job_url.trim();
+      // Links are saved as web addresses only ("linkedin.com/…" gets https://)
+      if (url) data.job_url = /^https?:\/\//i.test(url) ? url : `https://${url}`;
       if (form.salary.trim()) data.salary = form.salary.trim();
       if (form.location.trim()) data.location = form.location.trim();
       if (form.employment_type) data.employment_type = form.employment_type;
