@@ -117,7 +117,7 @@ export function PersonalInfoForm({ resumeData, setResumeData }: PersonalInfoForm
         src={cropSrc}
         shape={shape}
         onCancel={closeCrop}
-        onDone={(photo) => { update('photo', photo); closeCrop(); }}
+        onDone={(photo, newShape) => { update('photo', photo); update('photoShape', newShape); closeCrop(); }}
       />
 
       <div className="mt-4 grid grid-cols-1 gap-4 @md:grid-cols-2">

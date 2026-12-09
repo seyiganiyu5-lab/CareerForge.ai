@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Slider } from '@/components/ui/slider';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { useTranslations } from '@/i18n/provider';
 
 const VIEW = 288; // crop window size on screen, px
@@ -15,16 +16,17 @@ interface PhotoCropDialogProps {
   src: string | null;
   shape: 'circle' | 'square';
   onCancel: () => void;
-  onDone: (dataUrl: string) => void;
+  onDone: (dataUrl: string, shape: 'circle' | 'square') => void;
 }
 
 /** Drag to move and zoom with the slider; saves the framed square as a 400px JPEG. */
-export function PhotoCropDialog({ src, shape, onCancel, onDone }: PhotoCropDialogProps) {
+export function PhotoCropDialog({ src, shape: initialShape, onCancel, onDone }: PhotoCropDialogProps) {
   const t = useTranslations('app.resumeForms');
   const img = useRef<HTMLImageElement>(null);
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
   const [zoom, setZoom] = useState(1);
+  const [shape, setShape] = useState(initialShape);
   const [pos, setPos] = useState({ x: 0, y: 0 }); // image top-left inside the window
 
   const base = natural ? VIEW / Math.min(natural.w, natural.h) : 1; // zoom 1 = picture just covers the window
@@ -56,7 +58,7 @@ export function PhotoCropDialog({ src, shape, onCancel, onDone }: PhotoCropDialo
     ctx.fillRect(0, 0, OUT, OUT);
     const scale = base * zoom;
     ctx.drawImage(img.current, -pos.x / scale, -pos.y / scale, VIEW / scale, VIEW / scale, 0, 0, OUT, OUT);
-    onDone(canvas.toDataURL('image/jpeg', 0.85));
+    onDone(canvas.toDataURL('image/jpeg', 0.85), shape);
   };
 
   return (
@@ -121,6 +123,21 @@ export function PhotoCropDialog({ src, shape, onCancel, onDone }: PhotoCropDialo
             aria-label={t('photoZoom')}
             disabled={!natural}
           />
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="font-body text-sm text-muted-foreground">{t('photoShape')}</span>
+          <ToggleGroup
+            type="single"
+            variant="outline"
+            size="sm"
+            value={shape}
+            onValueChange={(v) => { if (v === 'circle' || v === 'square') setShape(v); }}
+            aria-label={t('photoShape')}
+          >
+            <ToggleGroupItem value="circle" className="font-body text-xs px-3">{t('photoRound')}</ToggleGroupItem>
+            <ToggleGroupItem value="square" className="font-body text-xs px-3">{t('photoSquare')}</ToggleGroupItem>
+          </ToggleGroup>
         </div>
 
         <DialogFooter>
