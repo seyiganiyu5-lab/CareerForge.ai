@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { SUPABASE_SIGN_IN_TIMEOUT_MS } from '@/lib/supabase/fetch-with-timeout';
 import { ensureProfile, toPublicUser, getSiteUrl } from '@/lib/auth/profile';
 import { sanitizeInput, validateEmail, validatePasswordStrength } from '@/lib/auth/utils';
+import { getClientIp, tooManyAttempts } from '@/lib/rate-limit';
 import type { AuthResponse, SignupData } from '@/lib/auth/types';
 
 function fail(error: string, status: number) {
@@ -14,7 +15,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { firstName, lastName, email, password, confirmPassword, agreeToTerms } = body as SignupData;
 
-    if (!firstName || !lastName || !email || !password || !confirmPassword) {
+    if ([firstName, lastName, email, password, confirmPassword].some((v) => typeof v !== 'string' || !v)) {
       return fail('All fields are required', 400);
     }
     if (!agreeToTerms) {
@@ -28,6 +29,8 @@ export async function POST(request: NextRequest) {
     if (!validateEmail(normalizedEmail)) {
       return fail('Invalid email format', 400);
     }
+    const limited = await tooManyAttempts([[`signup:ip:${getClientIp(request)}`, 10]], 60 * 60_000);
+    if (limited) return limited;
     if (sanitizedFirstName.length < 1 || sanitizedFirstName.length > 50) {
       return fail('First name must be between 1 and 50 characters', 400);
     }

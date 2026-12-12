@@ -5,6 +5,7 @@ import { SUPABASE_SIGN_IN_TIMEOUT_MS } from '@/lib/supabase/fetch-with-timeout';
 import { ensureProfile, getSiteUrl } from '@/lib/auth/profile';
 import { isAdminEmail } from '@/lib/admin';
 import { notifyAdminSignIn } from '@/lib/admin-audit';
+import { safeRedirectPath } from '@/lib/auth/utils';
 
 /**
  * GET /auth/confirm — landing point for links from Supabase:
@@ -76,7 +77,8 @@ function describe(error: unknown, params: URLSearchParams) {
 
 /** Only allow redirects to paths on this site. */
 function safeNext(next: string | null, type: EmailOtpType | null): string {
-  if (next && next.startsWith('/') && !next.startsWith('//') && !next.includes('\\')) return next;
+  const path = safeRedirectPath(next);
+  if (path) return path;
   if (type === 'recovery') return '/reset-password';
   if (type === 'signup' || type === 'email') return '/verify-email?verified=1';
   return '/home';

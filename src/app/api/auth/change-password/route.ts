@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { SUPABASE_SIGN_IN_TIMEOUT_MS } from '@/lib/supabase/fetch-with-timeout';
 import { validatePasswordStrength } from '@/lib/auth/utils';
+import { tooManyAttempts } from '@/lib/rate-limit';
 
 /**
  * POST /api/auth/change-password — change the signed-in user's password.
@@ -14,7 +15,7 @@ export async function POST(request: NextRequest) {
       newPassword?: string;
     };
 
-    if (!currentPassword || !newPassword) {
+    if (typeof currentPassword !== 'string' || typeof newPassword !== 'string' || !currentPassword || !newPassword) {
       return NextResponse.json({ success: false, error: 'Please fill in both password fields.' }, { status: 400 });
     }
     if (validatePasswordStrength(newPassword).score < 60) {
@@ -35,6 +36,9 @@ export async function POST(request: NextRequest) {
     if (!user?.email) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
     }
+
+    const limited = await tooManyAttempts([[`change-password:${user.id}`, 5]]);
+    if (limited) return limited;
 
     const hasPassword = user.identities?.some(i => i.provider === 'email') ?? false;
     if (!hasPassword) {

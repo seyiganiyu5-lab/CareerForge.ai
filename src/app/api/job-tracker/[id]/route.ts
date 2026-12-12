@@ -16,7 +16,7 @@ const updateSchema = z.object({
   company_name: z.string().min(1).optional(),
   job_title: z.string().min(1).optional(),
   job_description: z.string().nullable().optional(),
-  job_url: z.string().nullable().optional(),
+  job_url: z.string().regex(/^(https?:\/\/|$)/i).nullable().optional(),
   salary: z.string().nullable().optional(),
   location: z.string().nullable().optional(),
   employment_type: z.string().nullable().optional(),

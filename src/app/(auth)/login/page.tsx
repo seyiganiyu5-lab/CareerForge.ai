@@ -10,6 +10,7 @@ import { z } from 'zod/v4';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from '@/i18n/provider';
 import { useAuth } from '@/lib/auth/context';
+import { safeRedirectPath } from '@/lib/auth/utils';
 import AuthCard from '@/components/auth/auth-card';
 import PasswordInput from '@/components/auth/password-input';
 import SocialButton from '@/components/auth/social-button';
@@ -95,8 +96,7 @@ export default function LoginPage() {
       if (result.success) {
         // Use full page navigation to ensure the auth cookie is properly
         // available on the next page load (avoids soft-nav cookie issues through proxies)
-        const redirect = searchParams.get('redirect');
-        window.location.href = redirect && redirect.startsWith('/') && !redirect.startsWith('//') && !redirect.includes('\\') ? redirect : '/home';
+        window.location.href = safeRedirectPath(searchParams.get('redirect')) ?? '/home';
         return; // Don't update state — the page will fully reload
       } else if (result.needsVerification) {
         window.location.href = `/verify-email?email=${encodeURIComponent(values.email.trim().toLowerCase())}`;

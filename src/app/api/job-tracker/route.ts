@@ -17,7 +17,7 @@ const createSchema = z.object({
   company_name: z.string().min(1, 'Company name is required'),
   job_title: z.string().min(1, 'Job title is required'),
   job_description: z.string().optional(),
-  job_url: z.string().url().optional().or(z.literal('')),
+  job_url: z.string().url().regex(/^https?:\/\//i).optional().or(z.literal('')),
   salary: z.string().optional(),
   location: z.string().optional(),
   employment_type: z.string().optional(),

@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { SUPABASE_SIGN_IN_TIMEOUT_MS } from '@/lib/supabase/fetch-with-timeout';
 import { ensureProfile, toPublicUser } from '@/lib/auth/profile';
 import { validateEmail } from '@/lib/auth/utils';
+import { getClientIp, tooManyAttempts } from '@/lib/rate-limit';
 import type { AuthResponse, LoginCredentials } from '@/lib/auth/types';
 import { isAdminEmail } from '@/lib/admin';
 import { notifyAdminSignIn } from '@/lib/admin-audit';
@@ -16,7 +17,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { email, password } = body as LoginCredentials;
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
       return fail('Email and password are required', 400);
     }
 
@@ -24,6 +25,10 @@ export async function POST(request: NextRequest) {
     if (!validateEmail(normalizedEmail)) {
       return fail('Invalid email format', 400);
     }
+
+    // Slow down password guessing, on one account and from one place
+    const limited = await tooManyAttempts([[`login:email:${normalizedEmail}`, 10], [`login:ip:${getClientIp(request)}`, 30]]);
+    if (limited) return limited;
 
     const supabase = await createClient({ timeoutMs: SUPABASE_SIGN_IN_TIMEOUT_MS });
     const { data, error } = await supabase.auth.signInWithPassword({

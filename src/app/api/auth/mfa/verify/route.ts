@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   if (!isAdminEmail(auth.email)) return NextResponse.json({ success: false, error: 'forbidden' }, { status: 403 });
 
   // Guessing codes: 5 tries every 5 minutes
-  if (!rateLimit(`mfa:${auth.userId}`, { maxRequests: 5, windowMs: 5 * 60_000 }).success) {
+  if (!(await rateLimit(`mfa:${auth.userId}`, { maxRequests: 5, windowMs: 5 * 60_000 })).success) {
     return NextResponse.json({ success: false, error: 'rate_limited' }, { status: 429 });
   }
 

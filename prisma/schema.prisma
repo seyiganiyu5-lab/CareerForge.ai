@@ -411,3 +411,10 @@ model AdminAuditLog {
 
   @@index([created_at])
 }
+
+/// Attempt counters for rate limits, shared by every server (see src/lib/rate-limit.ts)
+model RateLimit {
+  key      String   @id
+  hits     Int
+  reset_at DateTime
+}
