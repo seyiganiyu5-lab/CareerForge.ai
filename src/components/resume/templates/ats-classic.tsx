@@ -3,7 +3,6 @@ import type { SectionKey } from '@/types/resume';
 import {
   formatDate,
   formatDateRange,
-  formatDateRangeRaw,
   getContactItems,
   getVisibleSections,
   getSectionLabel,
@@ -289,7 +288,7 @@ export default function AtsClassic({ data, customization }: TemplateComponentPro
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: entryGap }}>
         {entries.map((edu) => {
-          const dateRange = formatDateRangeRaw(edu.startDate, edu.endDate, lang);
+          const dateRange = formatDateRange(edu.startDate, edu.endDate, !!edu.current, lang);
           return (
             <div key={edu.id}>
               <div style={rowLayout}>
