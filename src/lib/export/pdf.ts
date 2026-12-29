@@ -64,22 +64,17 @@ export async function exportToPDF({
       format: 'a4' as const,
       orientation: 'portrait' as const,
     },
-    pagebreak: {
-      mode: ['avoid-all', 'css', 'legacy'],
-      before: '.page-break-before',
-      after: '.page-break-after',
-      avoid: [
-        'tr', 'td', 'li',
-        'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
-        'p', 'blockquote',
-      ],
-    },
+    // Page breaks are placed by placePageBreaks() below
+    pagebreak: { mode: [] },
   };
 
   if (onProgress) onProgress(0);
 
   await withCaptureClone(element, async (clone) => {
     opt.margin = moveVerticalPaddingToPageMargins(clone);
+    const [top, left, bottom, right] = opt.margin;
+    // Same page height html2pdf slices the picture at, in CSS px of the clone
+    placePageBreaks(clone, (clone.offsetWidth * (297 - top - bottom)) / (210 - left - right));
     let runs: TextRun[] = [];
     let pageWidthPx = 794;
     await html2pdfFn()
@@ -126,6 +121,78 @@ function moveVerticalPaddingToPageMargins(clone: HTMLElement): [number, number, 
     el.style.marginBottom = '0';
   }
   return [top * MM_PER_PX, 0, bottom * MM_PER_PX, 0];
+}
+
+const KEEP_WITH_NEXT_PX = 48; // a heading needs about two lines of what follows on its page
+const MAX_UNSPLIT_SHARE = 0.35; // blocks taller than this share of a page may be split
+const MIN_ITEM_PX = 40; // a child at least this tall counts as an item of a list
+
+/**
+ * Move small blocks that would be cut by a page break to the next page.
+ * html2pdf's "avoid-all" also did that for whole sections, so a Projects
+ * section a little taller than the space left jumped to page 2 in one piece
+ * and left page 1 half empty. Here only small blocks (one job, one project,
+ * a paragraph, a bullet) stay whole, and a heading stays with the start of
+ * what it introduces; a long section continues across the break.
+ */
+/**
+ * Whether a block should move to the next page whole rather than be cut:
+ * small, and not a list of several items (a list may break between items).
+ */
+function keepWhole(el: HTMLElement, pageHeight: number): boolean {
+  if (el.getBoundingClientRect().height > pageHeight * MAX_UNSPLIT_SHARE) return false;
+  const items = Array.from(el.children).filter((c) => c.getBoundingClientRect().height >= MIN_ITEM_PX);
+  return items.length < 2;
+}
+
+function nextInFlow(el: HTMLElement, root: HTMLElement): HTMLElement | null {
+  let e: HTMLElement | null = el;
+  while (e && e !== root && !e.nextElementSibling) e = e.parentElement;
+  return e && e !== root ? (e.nextElementSibling as HTMLElement | null) : null;
+}
+
+/** The first block with text after `el` that would be kept whole (skipping decorative lines). */
+function firstUnitAfter(el: HTMLElement, root: HTMLElement, pageHeight: number): HTMLElement | null {
+  let next = nextInFlow(el, root);
+  while (next) {
+    if (!next.textContent?.trim()) next = nextInFlow(next, root);
+    else if (keepWhole(next, pageHeight) || !next.firstElementChild) return next;
+    else next = next.firstElementChild as HTMLElement;
+  }
+  return null;
+}
+
+function stacksVertically(style: CSSStyleDeclaration): boolean {
+  if (style.display === 'block' || style.display === 'list-item') return true;
+  return style.display === 'flex' && style.flexDirection === 'column' && style.flexWrap === 'nowrap';
+}
+
+function placePageBreaks(root: HTMLElement, pageHeight: number) {
+  const origin = root.getBoundingClientRect().top;
+  for (const el of Array.from(root.querySelectorAll<HTMLElement>('*'))) {
+    const parent = el.parentElement;
+    // A spacer only pushes content down predictably in a top-to-bottom flow:
+    // normal blocks, or a flex column (how many templates stack their items)
+    if (!parent || !stacksVertically(getComputedStyle(parent))) continue;
+    if (getComputedStyle(el).position === 'absolute') continue;
+    const rect = el.getBoundingClientRect(); // measured again each time: earlier spacers move it
+    if (rect.height === 0) continue;
+    const top = rect.top - origin;
+    const pageTop = Math.floor(top / pageHeight) * pageHeight;
+    if (top - pageTop < 1) continue; // already starts a page
+    const isHeading = /^H[1-6]$/.test(el.tagName);
+    let end = rect.bottom - origin;
+    if (isHeading) {
+      // Keep the heading on the same page as the first item under it
+      const unit = firstUnitAfter(el, root, pageHeight);
+      end = unit && keepWhole(unit, pageHeight) ? unit.getBoundingClientRect().bottom - origin : end + KEEP_WITH_NEXT_PX;
+    }
+    if (end <= pageTop + pageHeight) continue; // fits on this page
+    if (!isHeading && !keepWhole(el, pageHeight)) continue;
+    const spacer = document.createElement('div');
+    spacer.style.height = `${pageTop + pageHeight - top}px`;
+    parent.insertBefore(spacer, el);
+  }
 }
 
 // html2pdf.js is a CJS module; the default export may be nested under .default
