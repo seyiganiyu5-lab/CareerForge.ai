@@ -96,6 +96,7 @@ export default function Combination({ data, customization }: TemplateComponentPr
               color: '#111827',
               margin: 0,
               lineHeight: 1.2,
+              flexShrink: 0,
               textAlign: customization.headerAlignment as
                 | 'left' | 'center' | 'right',
             }}
@@ -111,8 +112,9 @@ export default function Combination({ data, customization }: TemplateComponentPr
                 color: '#6b7280',
                 margin: 0,
                 textAlign: 'right',
-                flexShrink: 0,
-                whiteSpace: 'nowrap',
+                // Wrap onto more lines instead of running off the page
+                minWidth: 0,
+                overflowWrap: 'anywhere',
               }}
             >
               {contactItems.join('  ·  ')}
