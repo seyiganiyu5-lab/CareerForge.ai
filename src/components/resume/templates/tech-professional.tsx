@@ -109,7 +109,7 @@ export default function TechProfessional({ data, customization }: TemplateCompon
                       color: entry.isLink ? customization.accentColor : '#374151',
                       textDecoration: 'none',
                       fontWeight: 400,
-                      wordBreak: 'break-all',
+                      overflowWrap: 'anywhere',
                     }}
                   >
                     {cleanUrl(entry.value)}

@@ -31,6 +31,23 @@ export interface ExportPDFOptions {
  *   ✅ Long resumes → auto-multi-page via html2pdf
  */
 
+/**
+ * html2canvas measures where text sits on its line with a 1×1 test <img>
+ * next to sample text. Tailwind's base styles make every <img> a block, which
+ * pushes that test image onto its own line: every word was then drawn too low
+ * (text sinking to the bottom of skill tags) and list bullets too high.
+ * It measures in this page's own document, so the fix goes there during capture.
+ * Returns a function that removes it.
+ */
+function fixTextBaseline(): () => void {
+  const style = document.createElement('style');
+  style.textContent = 'img[src^="data:image/gif;base64,R0lGOD"] { display: inline !important; }';
+  document.head.appendChild(style);
+  return () => style.remove();
+}
+
+const CAPTURE = { scale: 2, useCORS: true, logging: false, windowWidth: 794 };
+
 export async function exportToPDF({
   element,
   filename = 'resume.pdf',
@@ -41,13 +58,7 @@ export async function exportToPDF({
     margin: 0,
     filename,
     image: { type: 'jpeg', quality: 0.95 },
-    html2canvas: {
-      scale: 2,
-      useCORS: true,
-      logging: false,
-      // Ensure the entire element is captured, regardless of height
-      windowWidth: 794,
-    },
+    html2canvas: CAPTURE,
     jsPDF: {
       unit: 'mm' as const,
       format: 'a4' as const,
@@ -149,9 +160,11 @@ async function withCaptureClone<T>(element: HTMLElement, capture: (clone: HTMLEl
     requestAnimationFrame(() => requestAnimationFrame(() => r()))
   );
 
+  const undoBaselineFix = fixTextBaseline();
   try {
     return await capture(clone);
   } finally {
+    undoBaselineFix();
     clone.remove();
     document.body.style.overflow = prevOverflow;
   }
@@ -167,7 +180,7 @@ export async function exportToImage({ element, filename = 'resume.jpg' }: { elem
     return html2pdfFn()
       .set({
         image: { type: 'jpeg', quality: 0.95 },
-        html2canvas: { scale: 2, useCORS: true, logging: false, windowWidth: 794, backgroundColor: '#ffffff' },
+        html2canvas: { ...CAPTURE, backgroundColor: '#ffffff' },
       })
       .from(clone)
       .outputImg('datauristring');

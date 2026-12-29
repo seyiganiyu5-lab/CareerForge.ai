@@ -45,6 +45,8 @@ export function getVisibleSections(
   sectionOrder: SectionKey[]
 ): SectionKey[] {
   return sectionOrder.filter(key => {
+    // The name and contact details are drawn by each template's header, not as a section
+    if (key === 'personalInfo') return false;
     if (hiddenSections.includes(key)) return false;
     return sectionHasContent(data, key);
   });
