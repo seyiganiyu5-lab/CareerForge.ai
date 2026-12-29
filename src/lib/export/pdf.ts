@@ -55,7 +55,7 @@ export async function exportToPDF({
 }: ExportPDFOptions): Promise<void> {
   // ── html2pdf options ─────────────────────────────────────────────
   const opt = {
-    margin: 0,
+    margin: [0, 0, 0, 0] as [number, number, number, number], // [top, left, bottom, right] in mm, set below
     filename,
     image: { type: 'jpeg', quality: 0.95 },
     html2canvas: CAPTURE,
@@ -79,6 +79,7 @@ export async function exportToPDF({
   if (onProgress) onProgress(0);
 
   await withCaptureClone(element, async (clone) => {
+    opt.margin = moveVerticalPaddingToPageMargins(clone);
     let runs: TextRun[] = [];
     let pageWidthPx = 794;
     await html2pdfFn()
@@ -94,12 +95,37 @@ export async function exportToPDF({
       .toPdf()
       .get('pdf')
       .then((pdf: JsPdfLike) => {
-        addInvisibleText(pdf, runs, pageWidthPx);
+        addInvisibleText(pdf, runs, pageWidthPx, opt.margin[0], opt.margin[2]);
         pdf.save(filename);
       });
   });
 
   if (onProgress) onProgress(100);
+}
+
+const MM_PER_PX = 25.4 / 96;
+
+/**
+ * The template's top and bottom padding is the page's white margin. Left in
+ * the picture, it only appeared at the top of page 1 and the bottom of the
+ * last page, and it counted as content: a CV whose text fit on one page could
+ * still spill its bottom margin (and the last section's spacing) onto an
+ * empty second page, and page 2 started at the very edge. Turn it into PDF
+ * page margins instead, so every page gets them, and drop the trailing
+ * spacing after the last line.
+ */
+function moveVerticalPaddingToPageMargins(clone: HTMLElement): [number, number, number, number] {
+  const page = (clone.firstElementChild as HTMLElement | null) ?? clone;
+  const style = getComputedStyle(page);
+  const top = parseFloat(style.paddingTop) || 0;
+  const bottom = parseFloat(style.paddingBottom) || 0;
+  page.style.paddingTop = '0';
+  page.style.paddingBottom = '0';
+  // Margins are invisible: removing the ones below the last line changes nothing on the page
+  for (let el = page.lastElementChild as HTMLElement | null; el; el = el.lastElementChild as HTMLElement | null) {
+    el.style.marginBottom = '0';
+  }
+  return [top * MM_PER_PX, 0, bottom * MM_PER_PX, 0];
 }
 
 // html2pdf.js is a CJS module; the default export may be nested under .default
@@ -283,11 +309,12 @@ function toPdfText(text: string): string {
   return out;
 }
 
-function addInvisibleText(pdf: JsPdfLike, runs: TextRun[], pageWidthPx: number) {
+function addInvisibleText(pdf: JsPdfLike, runs: TextRun[], pageWidthPx: number, marginTopMm: number, marginBottomMm: number) {
   const pageWidthMm = pdf.internal.pageSize.getWidth();
   const pageHeightMm = pdf.internal.pageSize.getHeight();
   const mmPerPx = pageWidthMm / pageWidthPx;
-  const pageHeightPx = pageHeightMm / mmPerPx;
+  // Height of the part of each page the picture is drawn in, between the margins
+  const pageHeightPx = (pageHeightMm - marginTopMm - marginBottomMm) / mmPerPx;
   const pageCount = pdf.getNumberOfPages();
   pdf.setFont('helvetica', 'normal');
 
@@ -306,7 +333,7 @@ function addInvisibleText(pdf: JsPdfLike, runs: TextRun[], pageWidthPx: number) 
     const targetWidth = run.width * mmPerPx;
     const horizontalScale = naturalWidth > 0 ? targetWidth / naturalWidth : 1;
 
-    pdf.text(text, run.x * mmPerPx, (run.y - page * pageHeightPx) * mmPerPx, {
+    pdf.text(text, run.x * mmPerPx, marginTopMm + (run.y - page * pageHeightPx) * mmPerPx, {
       baseline: 'top',
       renderingMode: 'invisible',
       horizontalScale,
