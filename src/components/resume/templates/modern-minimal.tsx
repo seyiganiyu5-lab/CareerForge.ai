@@ -3,7 +3,6 @@ import type { SectionKey } from '@/types/resume';
 import {
   formatDate,
   formatDateRange,
-  formatDateRangeRaw,
   getContactItems,
   getVisibleSections,
   getSectionLabel,
@@ -251,7 +250,7 @@ export default function ModernMinimal({ data, customization }: TemplateComponent
     return (
       <div style={{ display: 'flex', flexDirection: 'column' as const, gap: itemGap }}>
         {entries.map((edu) => {
-          const dateRange = formatDateRangeRaw(edu.startDate, edu.endDate, lang);
+          const dateRange = formatDateRange(edu.startDate, edu.endDate, !!edu.current, lang);
           const degreeLine = [edu.degree, edu.fieldOfStudy].filter(Boolean).join(` ${T.in} `);
           return (
             <div key={edu.id}>

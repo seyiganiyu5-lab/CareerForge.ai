@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useTranslations } from '@/i18n/provider';
 
 interface EducationFormProps {
@@ -32,7 +33,7 @@ export function EducationForm({ resumeData, setResumeData }: EducationFormProps)
     }));
   };
 
-  const updateItem = (id: string, field: string, value: string) => {
+  const updateItem = (id: string, field: string, value: string | boolean) => {
     setResumeData((prev) => ({
       ...prev,
       education: prev.education.map((e) =>
@@ -132,8 +133,19 @@ export function EducationForm({ resumeData, setResumeData }: EducationFormProps)
                     type="month"
                     value={item.endDate}
                     onChange={(e) => updateItem(item.id, 'endDate', e.target.value)}
+                    disabled={item.current}
                     className="mt-1.5 font-body"
                   />
+                  <div className="mt-2 flex items-center gap-2">
+                    <Checkbox
+                      id={`studying-${item.id}`}
+                      checked={!!item.current}
+                      onCheckedChange={(checked) => updateItem(item.id, 'current', !!checked)}
+                    />
+                    <Label htmlFor={`studying-${item.id}`} className="font-body text-sm font-normal">
+                      {t('currentlyStudyHere')}
+                    </Label>
+                  </div>
                 </div>
                 <div>
                   <Label className="font-body">{t('grade')}</Label>

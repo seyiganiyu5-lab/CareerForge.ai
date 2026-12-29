@@ -37,7 +37,7 @@ export function createWorkExperience(): WorkExperience {
 }
 
 export function createEducation(): Education {
-  return { id: uid(), school: '', degree: '', fieldOfStudy: '', location: '', startDate: '', endDate: '', grade: '' };
+  return { id: uid(), school: '', degree: '', fieldOfStudy: '', location: '', startDate: '', endDate: '', current: false, grade: '' };
 }
 
 export function createSkill(name = '', type: 'technical' | 'soft' = 'technical', proficiency?: string): Skill {

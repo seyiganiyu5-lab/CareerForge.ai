@@ -36,6 +36,8 @@ export interface Education {
   location: string;
   startDate: string;
   endDate: string;
+  /** Still studying here: the CV shows "Present" instead of the end date */
+  current?: boolean;
   grade: string;
 }
 

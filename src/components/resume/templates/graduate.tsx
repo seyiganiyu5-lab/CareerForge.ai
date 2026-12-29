@@ -3,7 +3,6 @@ import type { SectionKey } from '@/types/resume';
 import {
   formatDate,
   formatDateRange,
-  formatDateRangeRaw,
   getContactItems,
   getVisibleSections,
   getSectionLabel,
@@ -253,7 +252,7 @@ function renderEducation(data: TemplateComponentProps['data'], customization: Te
               {edu.degree}{edu.fieldOfStudy ? ` ${T.in} ${edu.fieldOfStudy}` : ''}
             </h3>
             <span style={{ fontSize: `${fs * 0.85}px`, color: '#6b7280', whiteSpace: 'nowrap', flexShrink: 0 }}>
-              {formatDateRangeRaw(edu.startDate, edu.endDate, lang)}
+              {formatDateRange(edu.startDate, edu.endDate, !!edu.current, lang)}
             </span>
           </div>
 

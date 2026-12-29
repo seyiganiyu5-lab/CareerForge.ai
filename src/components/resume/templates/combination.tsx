@@ -2,7 +2,6 @@ import type { TemplateComponentProps } from '@/types/template';
 import {
   formatDate,
   formatDateRange,
-  formatDateRangeRaw,
   getContactItems,
   getVisibleSections,
   getSectionLabel,
@@ -358,9 +357,10 @@ export default function Combination({ data, customization }: TemplateComponentPr
             {data.education
               .filter(e => e.school || e.degree)
               .map(edu => {
-                const dateRange = formatDateRangeRaw(
+                const dateRange = formatDateRange(
                   edu.startDate,
                   edu.endDate,
+                  !!edu.current,
                   lang,
                 );
                 return (

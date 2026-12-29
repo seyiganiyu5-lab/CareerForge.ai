@@ -24,16 +24,6 @@ export function formatDateRange(start: string, end: string, current: boolean, la
   return `${s} – ${e}`;
 }
 
-/** Format a date range as "Jan 2024 – Mar 2026". Used for education. */
-export function formatDateRangeRaw(start: string, end: string, lang: DocLanguage = 'en'): string {
-  const s = formatDate(start, lang);
-  const e = formatDate(end, lang);
-  if (!s && !e) return '';
-  if (!s) return e;
-  if (!e) return s;
-  return `${s} – ${e}`;
-}
-
 // ─── Contact Items ────────────────────────────────────────────
 
 export function getContactItems(info: PersonalInfo): string[] {

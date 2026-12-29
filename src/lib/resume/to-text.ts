@@ -51,6 +51,7 @@ export function resumeDataToText(data: ResumeData): string {
       if (e.location) parts.push(e.location);
       if (e.startDate) parts.push(e.startDate);
       if (e.endDate) parts.push(e.endDate);
+      else if (e.current) parts.push('Present');
       if (e.grade) parts.push(e.grade);
     }
   }

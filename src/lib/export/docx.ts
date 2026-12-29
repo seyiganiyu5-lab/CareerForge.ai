@@ -236,7 +236,7 @@ function buildEducation(data: ResumeData, lang: DocLanguage): Paragraph[] {
     if (edu.grade) degreeParts.push(`${T.gpa}: ${edu.grade}`);
 
     const degreeStr = degreeParts.join(', ');
-    const dateStr = dateRange(edu.startDate, edu.endDate, false, lang);
+    const dateStr = dateRange(edu.startDate, edu.endDate, !!edu.current, lang);
 
     const degreeChildren: TextRun[] = [
       new TextRun({ text: degreeStr, italics: true, size: 21, font: 'Calibri' }),
